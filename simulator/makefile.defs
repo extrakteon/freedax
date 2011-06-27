@@ -1,8 +1,10 @@
 # The main Makefile definitions
 
-FRHOME = Enter freeda path here
-TSRC = Enter Trilinos source path here
-TLIB = Enter Trilinos library path here
+FRHOME = /home/e7koffe/freeda/freeda-2.0
+#TSRC = /opt/
+#TLIB = /usr/lib
+TSRC = /opt/trilinos-10.0.2-Source/packages
+TLIB = /opt/trilinos-10.0.2-Source/LINUX_SERIAL/packages
 
 # Name of compilers and utilities
 MAKE = make

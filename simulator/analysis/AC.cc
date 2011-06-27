@@ -86,6 +86,109 @@ void AC::run(Circuit* cir)
   }
   report(MESSAGE, msg);
 
+
+  // ----------------------------------------------------------------------
+  // ------------- TEST of infly modification of param values
+  // ----------------------------------------------------------------------
+
+  // construct two vectors containing a map of the optimization variables, example:
+  // v_element = [0 1 1 1 2 3 4 5]
+  // v_param   = [0 0 1 2 0 1 0 0]
+  // a third vector contains the parameter values:
+  // v_param_value = [1.0e-12 1.0 2.0 ... ]
+  
+  const unsigned VOPT_MAX_NPARAM = 30;
+
+  unsigned vopt_element_id[VOPT_MAX_NPARAM];
+  unsigned vopt_param[VOPT_MAX_NPARAM];
+  DenseDoubleVector vopt_param_vec;
+  Element* vopt_element[VOPT_MAX_NPARAM];
+
+  // static test code
+  const unsigned opt_nparam = 3;
+  
+  vopt_param_vec.resize(opt_nparam);
+  
+  vopt_element_id[0] = 1;
+  vopt_param[0] = 0;
+  vopt_param_vec[0] = 100e-3;
+  vopt_element_id[1] = 2;
+  vopt_param[1] = 0;
+  vopt_param_vec[1] = 100e-15;
+  vopt_element_id[2] = 3;
+  vopt_param[2] = 0;
+  vopt_param_vec[2] = 10e3;
+  
+  // end static test code
+
+  
+  // get a map of parameters to element pointers
+  unsigned voptID = 0;
+  ElemFlag my_mask = 0;
+  for (voptID = 0; voptID < opt_nparam; voptID++)
+    {
+
+      unsigned elemID = 0;
+      // Loop thru all selected elements in circuit and store element pointers in vector 
+      my_cir->setFirstElement(my_mask);
+      Element* my_elem = my_cir->nextElement();
+      
+      while(my_elem)
+	{
+	  
+	  // if elementID matches element of parameter store pointer to element
+	  if (elemID == vopt_element_id[voptID])
+	    {
+	      vopt_element[voptID] = my_elem;	      
+	      break;
+	    }
+
+	  // get next element pointer
+	  my_elem = my_cir->nextElement();
+	  elemID++;
+	}  
+    }
+
+
+  // dump the parameters to output
+  ParamType p_type;
+  const char *parameterName;
+  for (voptID = 0; voptID < opt_nparam; voptID++)
+    {
+      Element* my_elem = vopt_element[voptID];
+      my_elem->getParamSpec(vopt_param[voptID], p_type, parameterName);
+      
+      sprintf(msg, "*** x[%d]=%s:%s ***", voptID, my_elem->getInstanceName().c_str(), parameterName );
+      report(MESSAGE, msg);
+
+    }
+
+
+  /*
+
+      sprintf(msg, "*** %s : %d ***", my_elem->getInstanceName().c_str(), my_elem->getNumberOfParams() );
+      report(MESSAGE, msg);
+
+      if (my_elem->getInstanceName() == "vsource:v1")
+	{
+	  sprintf(msg, "*** FOUND! ***" );
+	  report(MESSAGE, msg);
+	  
+	  double tmp=2.0;
+	  my_elem->setParam(1, &tmp, TR_DOUBLE) ;
+	  
+	}
+
+   */
+
+  // modify the transconductance
+  //my_cir->getElement("Vccs:g1");
+  //double g=10e-3;
+  //my_elem->setParam("g", &g, TR_DOUBLE) ;
+
+
+  // ---- END TEST
+
   // ----------------------------------------------------------------------
   // -------------- Build MNAM and solve at each frequency
   // ----------------------------------------------------------------------

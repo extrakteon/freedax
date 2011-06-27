@@ -69,8 +69,13 @@ class FreqMNAM
   void solve(const unsigned& findex, DenseComplexVector& result);
 
   // Solve one matrix for a given source vector
-  void solve(const unsigned& findex, const DenseComplexVector& sourceV,
-    DenseComplexVector& result);
+  void solve(const unsigned& findex, const DenseComplexVector& sourceV, DenseComplexVector& result);
+ 
+  // Solve one matrix and the adjoint for a given source vector
+  void solve(const unsigned& findex, const DenseComplexVector& sourceV, DenseComplexVector& result, DenseComplexVector& adjoint_result);
+
+  // Solve one matrix and the adjoint for given source vectors
+  void solve(const unsigned& findex, const ComplexDenseMatrix& sourceV, ComplexDenseMatrix& result, ComplexDenseMatrix& adjoint_result);
 
   //--------------------------------------------------------------
   // Methods to fill the matrices used by the elements
@@ -151,6 +156,9 @@ class FreqMNAM
   // The source vectors
   DenseComplexVector** sourceV_vec;
   
+  // Multiple source vectors
+  ComplexDenseMatrix** sourceV_matrix;
+
   // Amesos info
   Epetra_LinearProblem Problem;
   Amesos_BaseSolver * Solver;

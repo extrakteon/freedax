@@ -364,7 +364,7 @@ void FreqMNAM::solve(const unsigned& findex, DenseComplexVector& result)
   SerialCommunicator Comm2;
   ProcessorMap Map2(dimension*2, 0, Comm2);
   
-  // X and B must also be twice the size, because they contain 
+  // x and B must also be twice the size, because they contain 
   // real components only
   DistributedDoubleVector X(Map2);
   DistributedDoubleVector B(Map2);
@@ -454,6 +454,157 @@ DenseComplexVector& result)
   }
 }
   
+// ------------------------------------------------------------
+// It solves a matrix system and its adjoint for a given source vector
+// The solution is stored in the result vector.
+// Here the size of the result vector is set to the value 'dimension'
+// ------------------------------------------------------------
+void FreqMNAM::solve(const unsigned& findex, const DenseComplexVector& sourceV,
+		     DenseComplexVector& result, DenseComplexVector& adjoint_result)
+{
+  assert(findex < freq_vec.length());
+  assert(sourceV.length() == dimension);
+  // Check dimension of result vector(s)
+  if (result.length() != dimension)
+    result.resize(dimension);
+  if (adjoint_result.length() != dimension)
+    adjoint_result.resize(dimension);
+  
+  SerialCommunicator Comm2;
+  ProcessorMap Map2(dimension*2, 0, Comm2);
+  
+  // X and B must also be twice the size, because they contain 
+  // real components only
+  DistributedDoubleVector X(Map2);
+  DistributedDoubleVector B(Map2);
+  
+  for (int i = 0; i < dimension; i++)
+  {
+    B[i] = sourceV[i].real();
+    B[i+dimension] = sourceV[i].imag();
+  }
+
+  // have to factorize first before solving
+  Problem.SetOperator(&*A[findex]);
+  Problem.SetLHS(&X);
+  Problem.SetRHS(&B);
+  const char * SolverType = "Klu";
+  Solver = Factory.Create(SolverType, Problem);
+  // perform factorization ...
+  int ierr = Solver->NumericFactorization();
+  if (ierr > 0)
+  {
+    cerr << "**Problem factoring the MNAM!**" << endl;
+    exit(1);
+  }
+
+  // ... and back substitution to put solution into X
+  Solver->Solve();
+  
+  // copy the solution from X into result
+  for (int i = 0; i < dimension; i++)
+  {
+    result[i].real() = X[i];
+    result[i].imag() = X[i+dimension];
+  }
+
+  // ... perform the back substitution on the transpose
+  
+  Teuchos::ParameterList ParamList;
+  ParamList.set("UseTranspose", True);  
+  Solver->SetParameters(ParamList);
+  
+  Solver->Solve();
+  
+  // copy the adjoint solution from X into adjoint_result
+  for (int i = 0; i < dimension; i++)
+  {
+    adjoint_result[i].real() = X[i];
+    adjoint_result[i].imag() = X[i+dimension];
+  }
+  
+
+
+
+}
+  
+// ------------------------------------------------------------
+// It solves a matrix system and its adjoint for given source vectors
+// The solution is stored in the result vectors.
+// Here the size of the result vector is set to the value 'dimension'
+// ------------------------------------------------------------
+void FreqMNAM::solve(const unsigned& findex, const ComplexDenseMatrix& sourceV,
+		     ComplexDenseMatrix& result, ComplexDenseMatrix& adjoint_result)
+{
+  assert(findex < freq_vec.length());
+  assert(sourceV.length() == dimension);
+  // Check dimension of result vector(s)
+  // TODO: add more checking
+  if (result.numRows() != dimension)
+    result.resize(dimension);
+  if (adjoint_result.numRows() != dimension)
+    adjoint_result.resize(dimension);
+  
+  unsigned number_of_vectors = result.numCols();
+  
+  SerialCommunicator Comm2;
+  ProcessorMap Map2N(dimension*2*number_of_vectors, 0, Comm2);
+  
+  // X and B must also be twice the size, because they contain 
+  // real components only
+  // TODO fix contructor
+  DistributedDoubleMultiVector X(Map2N, number_of_vectors);
+  DistributedDoubleMultiVector B(Map2N, number_of_vectors);
+  
+  for (int i = 0; i < dimension; i++)
+  {
+    B[i] = sourceV[i].real();
+    B[i+dimension] = sourceV[i].imag();
+  }
+
+  // have to factorize first before solving
+  Problem.SetOperator(&*A[findex]);
+  Problem.SetLHS(&X);
+  Problem.SetRHS(&B);
+  const char * SolverType = "Klu";
+  Solver = Factory.Create(SolverType, Problem);
+  // perform factorization ...
+  int ierr = Solver->NumericFactorization();
+  if (ierr > 0)
+  {
+    cerr << "**Problem factoring the MNAM!**" << endl;
+    exit(1);
+  }
+
+  // ... and back substitution to put solution into X
+  Solver->Solve();
+  
+  // copy the solution from X into result
+  for (int i = 0; i < dimension; i++)
+  {
+    result[i].real() = X[i];
+    result[i].imag() = X[i+dimension];
+  }
+
+  // ... perform the back substitution on the transpose
+  
+  Teuchos::ParameterList ParamList;
+  ParamList.set("UseTranspose", True);  
+  Solver->SetParameters(ParamList);
+  
+  Solver->Solve();
+  
+  // copy the adjoint solution from X into adjoint_result
+  for (int i = 0; i < dimension; i++)
+  {
+    adjoint_result[i].real() = X[i];
+    adjoint_result[i].imag() = X[i+dimension];
+  }
+  
+
+
+
+}
 
 // ------------------------------------------------------------
 // Method to fill the source vectors
