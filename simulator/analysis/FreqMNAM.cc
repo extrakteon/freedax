@@ -409,7 +409,7 @@ void FreqMNAM::solve(const unsigned& findex, DenseComplexVector& result)
 void FreqMNAM::solve(const unsigned& findex, const DenseComplexVector& sourceV,
 DenseComplexVector& result)
 {
-	assert(findex < freq_vec.length());
+  assert(findex < freq_vec.length());
   assert(sourceV.length() == dimension);
   // Check dimension of result vector
   if (result.length() != dimension)
@@ -484,12 +484,13 @@ void FreqMNAM::solve(const unsigned& findex, const DenseComplexVector& sourceV,
     B[i+dimension] = sourceV[i].imag();
   }
 
-  // have to factorize first before solving
+  // define linear problem
   Problem.SetOperator(&*A[findex]);
   Problem.SetLHS(&X);
   Problem.SetRHS(&B);
   const char * SolverType = "Klu";
   Solver = Factory.Create(SolverType, Problem);
+  
   // perform factorization ...
   int ierr = Solver->NumericFactorization();
   if (ierr > 0)
@@ -509,10 +510,23 @@ void FreqMNAM::solve(const unsigned& findex, const DenseComplexVector& sourceV,
   }
 
   // ... perform the back substitution on the transpose
+  Solver->SetUseTranspose(true);
   
-  Teuchos::ParameterList ParamList;
-  ParamList.set("UseTranspose", true);  
-  Solver->SetParameters(ParamList);
+  // perform symbolic factorization ...
+  int ierr = Solver->SymbolicFactorization();
+  if (ierr > 0)
+  {
+    cerr << "**Problem factoring the MNAM!**" << endl;
+    exit(1);
+  }
+  
+  // perform numeric factorization ...
+  int ierr = Solver->NumericFactorization();
+  if (ierr > 0)
+  {
+    cerr << "**Problem factoring the MNAM!**" << endl;
+    exit(1);
+  }
   
   Solver->Solve();
   
@@ -523,9 +537,6 @@ void FreqMNAM::solve(const unsigned& findex, const DenseComplexVector& sourceV,
     adjoint_result[i].imag() = X[i+dimension];
   }
   
-
-
-
 }
 
 /*
