@@ -511,7 +511,7 @@ void FreqMNAM::solve(const unsigned& findex, const DenseComplexVector& sourceV,
   // ... perform the back substitution on the transpose
   
   Teuchos::ParameterList ParamList;
-  ParamList.set("UseTranspose", True);  
+  ParamList.set("UseTranspose", true);  
   Solver->SetParameters(ParamList);
   
   Solver->Solve();
@@ -527,6 +527,8 @@ void FreqMNAM::solve(const unsigned& findex, const DenseComplexVector& sourceV,
 
 
 }
+
+/*
   
 // ------------------------------------------------------------
 // It solves a matrix system and its adjoint for given source vectors
@@ -605,6 +607,7 @@ void FreqMNAM::solve(const unsigned& findex, const ComplexDenseMatrix& sourceV,
 
 
 }
+*/
 
 // ------------------------------------------------------------
 // Method to fill the source vectors

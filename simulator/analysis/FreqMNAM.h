@@ -75,7 +75,7 @@ class FreqMNAM
   void solve(const unsigned& findex, const DenseComplexVector& sourceV, DenseComplexVector& result, DenseComplexVector& adjoint_result);
 
   // Solve one matrix and the adjoint for given source vectors
-  void solve(const unsigned& findex, const ComplexDenseMatrix& sourceV, ComplexDenseMatrix& result, ComplexDenseMatrix& adjoint_result);
+  //  void solve(const unsigned& findex, const ComplexDenseMatrix& sourceV, ComplexDenseMatrix& result, ComplexDenseMatrix& adjoint_result);
 
   //--------------------------------------------------------------
   // Methods to fill the matrices used by the elements
