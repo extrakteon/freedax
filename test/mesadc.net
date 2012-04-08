@@ -1,0 +1,20 @@
+**** Test netlist for ResistorMesa, dc simulation****
+
+.dc sweep="vsource:v1" start=0 stop=10 step=0.2
+
+resistormesa:tr1 2 3 100 "tref" rlf0 = 4.0 vlf0 = 10.0 
+resistor:r1 1 2 r = 1e-3
+vsource:v1 1 0
+
+resistor:r2 3 0 r = 1e-3
+
+resistor:rth 100 101 r = 1e-3
+vsource:t1 101 "tref" vdc = 27
+
+.ref "tref"
+
+.out plot term 2 vt in "mesa.v"
+.out plot element "vsource:v1" 0 it in "mesa.i"
+.out plot term 100 vt in "mesa.t"
+
+.end

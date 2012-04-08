@@ -72,15 +72,15 @@ SVHB::SVHB() : Analysis(&ainfo, pinfo, n_par)
   paramvalue[1] = &fundamental;
   paramvalue[2] = &(oversample_par = 1);
   paramvalue[3] = &(steps_par = 0);
-  //paramvalue[4] = &(diff_par = 0);
-  paramvalue[4] = &(verbosity_par = 1);
-  paramvalue[5] = &(fundamental2 = zero);
-  paramvalue[6] = &(n_freqs2 = 0);
-  paramvalue[7] = &(regrowth = false);
-  paramvalue[8] = &(n_fund = 0);
-  paramvalue[9] = &(f_step = zero);
-  paramvalue[10] = &(step_init = 0);
-  paramvalue[11] = &(max_cfreq = zero);
+  paramvalue[4] = &(diff_par = 0);
+  paramvalue[5] = &(verbosity_par = 1);
+  paramvalue[6] = &(fundamental2 = zero);
+  paramvalue[7] = &(n_freqs2 = 0);
+  paramvalue[8] = &(regrowth = false);
+  paramvalue[9] = &(n_fund = 0);
+  paramvalue[10] = &(f_step = zero);
+  paramvalue[11] = &(step_init = 0);
+  paramvalue[12] = &(max_cfreq = zero);
 
   my_cir = NULL;
   tape_flag = false;
@@ -104,10 +104,8 @@ void SVHB::run(Circuit* cir)
   if (!isSet(&n_freqs) || !isSet(&fundamental))
     report(FATAL, "Both n_freqs and fundamental must be specified");
   //Check that the number of tones and index for each are consistent
-  if (isSet(&n_freqs2) && !isSet(&fundamental2) ||
-		!isSet(&n_freqs2) && isSet(&fundamental2))
-	report(FATAL,
-	"Both n_freqs2 and fundamental2 must be set");
+  if ((!isSet(&n_freqs2) && isSet(&fundamental2)) || (isSet(&n_freqs2) && !isSet(&fundamental2)))
+      report(FATAL, "Both n_freqs2 and fundamental2 must be set");
   // Check consistency of other paramenters
   if (n_freqs2 || regrowth)
 	{

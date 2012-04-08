@@ -1,4 +1,4 @@
-#!bash
+#!/bin/bash
 #
 # This script generates the files:
 #                                 element_headers.h

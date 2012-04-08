@@ -17,7 +17,7 @@ echo "*"
 echo "****************************************************"
 
 cd fftw-2.1.5
-./configure
+CC=gcc-4.4 ./configure
 make 
 if [ "$?" = 2 ]; then
   echo "***FFTW compilation failed"

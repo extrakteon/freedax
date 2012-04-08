@@ -202,6 +202,8 @@ if (elem_type == ResistorPhyPoly::getNetlistName())
   new_elem = new ResistorPhyPoly(iname);
 if (elem_type == ResistorT::getNetlistName())
   new_elem = new ResistorT(iname);
+if (elem_type == ResistorMesa::getNetlistName())
+  new_elem = new ResistorMesa(iname);
 if (elem_type == StrainGauge::getNetlistName())
   new_elem = new StrainGauge(iname);
 if (elem_type == ThermalBlock::getNetlistName())

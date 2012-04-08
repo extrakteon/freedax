@@ -1,0 +1,4699 @@
+
+analysis/AC.cc,177
+const unsigned AC::n_par 13,153
+ItemInfo AC::ainfo 16,207
+ParmInfo AC::pinfo[AC::pinfo25,354
+AC::AC(34,599
+AC::~AC(44,799
+void AC::run(49,872
+void AC::doOutput(233,5867
+
+analysis/AC.h,513
+#define AC_h 7,149
+class AC 13,222
+  static const char* getNetlistName(AC::getNetlistName25,383
+  Circuit* my_cir;AC::my_cir38,584
+  DenseDoubleVector f_vec;AC::f_vec40,625
+  DenseComplexVector* result_vec;AC::result_vec42,682
+  static ItemInfo ainfo;AC::ainfo47,797
+  static const unsigned n_par;AC::n_par50,865
+  double f_start;AC::f_start53,922
+  double f_stop;AC::f_stop54,940
+  int n_freqs;AC::n_freqs55,957
+  bool logsweep;AC::logsweep56,972
+  static ParmInfo pinfo[AC::pinfo59,1045
+
+analysis/Analysis.cc,52
+Analysis::Analysis(3,23
+Analysis::~Analysis(9,151
+
+analysis/Analysis.h,49
+#define Analysis_h 5,104
+class Analysis 11,206
+
+analysis/anMain.cc,149
+#define ANALYSIS_TYPES 25,548
+Analysis *analysis analysis34,745
+void anMain(36,773
+Analysis* createAnalysis(68,1382
+void printACatalog(96,2113
+
+analysis/anMain.o,36
+ <HEAD><TITLE>fREEDA(fREEDA9,5324
+
+analysis/CircVector.cc,195
+CircVector::CircVector(3,25
+CircVector::~CircVector(17,377
+DenseDoubleVector& CircVector::getCurrent(22,430
+DenseDoubleVector& CircVector::getPrevious(27,507
+void CircVector::advance(36,728
+
+analysis/CircVector.h,211
+#define CircVector_h 7,246
+class CircVector12,317
+  unsigned curr_pos;CircVector::curr_pos27,679
+  DenseDoubleVector* circ_vec;CircVector::circ_vec31,769
+  unsigned list_size;CircVector::list_size34,827
+
+analysis/DC.cc,382
+const unsigned DC::n_par 39,737
+ItemInfo DC::ainfo 42,791
+ParmInfo DC::pinfo[DC::pinfo51,931
+DC::DC(62,1301
+DC::~DC(78,1625
+void DC::run(84,1670
+double DC::getBias(226,6042
+double DC::getBias(503,15435
+double DC::solveDC(766,24247
+void DC::clean(827,26289
+void DC::func_ev(835,26383
+void DC::jacobian(853,26874
+void DC::updateUI(923,28596
+void DC::doOutput(948,29186
+
+analysis/DC.h,1563
+#define DC_h 7,106
+class DC 18,265
+  static const char* getNetlistName(DC::getNetlistName29,446
+  Circuit* cir;DC::cir64,1538
+  int n_states,DC::n_states67,1592
+  int n_states, n_sec_states;DC::n_sec_states67,1592
+  DenseIntVector cns,DC::cns68,1622
+  DenseIntVector cns, nss;DC::nss68,1622
+  int max_n_states;DC::max_n_states70,1764
+  ElementVector elem_vec;DC::elem_vec72,1823
+  FreqMNAM* mnam;DC::mnam74,1870
+  IntDenseMatrix T;DC::T76,1910
+  DoubleDenseMatrix Msv;DC::Msv78,1960
+  DenseDoubleVector Ssv;DC::Ssv79,1985
+  DenseDoubleVector* Usweep;DC::Usweep81,2030
+  DenseDoubleVector* Xsweep;DC::Xsweep82,2059
+  DenseDoubleVector* Vsweep;DC::Vsweep83,2088
+  DenseDoubleVector* Isweep;DC::Isweep84,2117
+  int nsteps;DC::nsteps85,2146
+  DenseDoubleVector Xw,DC::Xw88,2179
+  DenseDoubleVector Xw, Xw1;DC::Xw188,2179
+  DenseDoubleVector Vw;DC::Vw89,2208
+  DenseDoubleVector Iw;DC::Iw90,2232
+  TimeDomainSV* tdsv;DC::tdsv92,2286
+  bool allocflag;DC::allocflag94,2310
+  unsigned nrow;DC::nrow95,2328
+  string sweep;DC::sweep97,2398
+  double vstart,DC::vstart98,2414
+  double vstart, vstop,DC::vstop98,2414
+  double vstart, vstop, vstep,DC::vstep98,2414
+  double vstart, vstop, vstep, gcomp;DC::gcomp98,2414
+  int deriv;DC::deriv99,2452
+  static ItemInfo ainfo;DC::ainfo102,2492
+  static const unsigned n_par;DC::n_par105,2560
+  static ParmInfo pinfo[DC::pinfo108,2619
+  Teuchos::RCP<Nox_Interface> interface;DC::interface110,2649
+  Teuchos::RCP<NOX::Solver::Generic> solver;DC::solver111,2690
+
+analysis/Euler.cc,701
+NLEuler::NLEuler(3,20
+NLEuler::NLEuler(14,225
+NLEuler::NLEuler(24,396
+double NLEuler::derivX(34,566
+double NLEuler::deriv2X(39,680
+double NLEuler::getdx_dtFactor(45,830
+double NLEuler::getd2x_dt2Factor(50,880
+double NLEuler::delayX(55,933
+double NLEuler::getDelayXFactor(106,2308
+void NLEuler::getNSamples(148,3269
+double NLEuler::derivY(154,3340
+double NLEuler::deriv(161,3522
+void NLEuler::changeStep(166,3601
+void NLEuler::predictX(173,3678
+void NLEuler::predictU(187,4077
+LEuler::LEuler(199,4411
+LEuler::~LEuler(214,4829
+void LEuler::buildMd(222,4931
+void LEuler::buildSf(249,5773
+void LEuler::buildSf(267,6257
+void LEuler::multiply(276,6471
+void LEuler::changeStep(304,6983
+
+analysis/Euler.h,877
+#define Euler_h 5,104
+class NLEuler 11,195
+  virtual ~NLEuler(NLEuler::~NLEuler18,470
+  CircVector *cX,NLEuler::cX36,1155
+  CircVector *cX, *cU,NLEuler::cU36,1155
+  CircVector *cX, *cU, *cY;NLEuler::cY36,1155
+  CircVector *cTime;NLEuler::cTime37,1183
+  double a,NLEuler::a39,1223
+  double a, a2;NLEuler::a239,1223
+class LEuler 42,1243
+  TimeMNAM *mnam;LEuler::mnam55,1657
+  CircVector *cU;LEuler::cU56,1675
+  DoubleSparseColMatrix * M1;LEuler::M157,1693
+  DoubleSparseColMatrix * M1p;LEuler::M1p58,1723
+  double * rowValExtract;LEuler::rowValExtract59,1754
+  int * colIndExtract;LEuler::colIndExtract60,1780
+  DenseDoubleVector s2;LEuler::s261,1803
+  int size;LEuler::size62,1828
+  double a,LEuler::a64,1855
+  double a,temp;LEuler::temp64,1855
+  int col_count,LEuler::col_count65,1873
+  int col_count,row_index;LEuler::row_index65,1873
+
+analysis/FreqDomainSV.cc,443
+void allocArray(3,27
+void deleteArray(19,492
+FreqDomainSV::FreqDomainSV(32,694
+FreqDomainSV::~FreqDomainSV(182,5629
+void FreqDomainSV::build_delGamma1(235,6883
+void FreqDomainSV::buildJac(263,7560
+void FreqDomainSV::addJac(292,8247
+void FreqDomainSV::freq2Time(318,8837
+void FreqDomainSV::time2Freq(336,9369
+void FreqDomainSV::time2FreqAdd(356,9922
+const void FreqDomainSV::deriv(376,10482
+const void FreqDomainSV::delay(398,11062
+
+analysis/FreqDomainSV.h,5627
+#define FreqDomainSV_h 6,155
+class FreqDomainSV11,228
+  inline void setNFreqs(FreqDomainSV::setNFreqs18,367
+  inline const int noSamples(FreqDomainSV::noSamples24,459
+  inline void transformX(FreqDomainSV::transformX31,608
+  inline void evaldX_dt(FreqDomainSV::evaldX_dt37,713
+  inline void transformdX_dt(FreqDomainSV::transformdX_dt59,1339
+  inline void evald2X_dt2(FreqDomainSV::evald2X_dt265,1457
+  inline void transformd2X_dt2(FreqDomainSV::transformd2X_dt288,2107
+  inline void evalDelX(FreqDomainSV::evalDelX94,2215
+  inline void transformDelX(FreqDomainSV::transformDelX116,2860
+  inline DenseDoubleVector& getx(FreqDomainSV::getx122,2976
+  inline DenseDoubleVector& getdx_dt(FreqDomainSV::getdx_dt128,3084
+  inline DenseDoubleVector& getd2x_dt2(FreqDomainSV::getd2x_dt2134,3204
+  inline DenseDoubleVector& getDelx(FreqDomainSV::getDelx140,3319
+  inline DenseDoubleVector& vp(FreqDomainSV::vp146,3435
+  inline DenseDoubleVector& ip(FreqDomainSV::ip152,3544
+  void transformvp(FreqDomainSV::transformvp158,3658
+  void transformip(FreqDomainSV::transformip164,3766
+  inline DenseDoubleVector& Jvp(FreqDomainSV::Jvp170,3883
+  inline DenseDoubleVector& Jip(FreqDomainSV::Jip175,3983
+  inline DenseDoubleVector& Jvpdx_dt(FreqDomainSV::Jvpdx_dt180,4083
+  inline DenseDoubleVector& Jipdx_dt(FreqDomainSV::Jipdx_dt185,4189
+  inline DenseDoubleVector& Jvpd2x_dt2(FreqDomainSV::Jvpd2x_dt2190,4295
+  inline DenseDoubleVector& Jipd2x_dt2(FreqDomainSV::Jipd2x_dt2195,4404
+  inline DenseDoubleVector& JvpDelx(FreqDomainSV::JvpDelx200,4513
+  inline DenseDoubleVector& JipDelx(FreqDomainSV::JipDelx205,4620
+  inline void buildJ(FreqDomainSV::buildJ211,4765
+  inline void addJ(FreqDomainSV::addJ218,4973
+  inline void addJdx_dt(FreqDomainSV::addJdx_dt224,5129
+  inline void addJd2x_dt2(FreqDomainSV::addJd2x_dt2230,5294
+  inline void addJDelx(FreqDomainSV::addJDelx236,5465
+  inline DenseDoubleVector& getX(FreqDomainSV::getX258,6260
+  inline const DenseDoubleVector& getdX_dt(FreqDomainSV::getdX_dt264,6383
+  inline const DenseDoubleVector& getd2X_dt2(FreqDomainSV::getd2X_dt2269,6470
+  inline const DenseDoubleVector& getDelX(FreqDomainSV::getDelX274,6560
+  inline DenseDoubleVector& getVp(FreqDomainSV::getVp280,6668
+  inline DenseDoubleVector& getIp(FreqDomainSV::getIp285,6746
+  inline DoubleDenseMatrix& getJacVp(FreqDomainSV::getJacVp291,6864
+  inline DoubleDenseMatrix& getJacIp(FreqDomainSV::getJacIp296,6979
+  DenseDoubleVector omega;FreqDomainSV::omega317,7578
+  int max_calc;FreqDomainSV::max_calc319,7650
+  int nuf2;FreqDomainSV::nuf2320,7666
+  int nosamples;FreqDomainSV::nosamples322,7706
+  double norm_f;FreqDomainSV::norm_f324,7761
+  int max_nstates;FreqDomainSV::max_nstates326,7841
+  rfftw_plan pf2t,FreqDomainSV::pf2t329,7876
+  rfftw_plan pf2t, pt2f;FreqDomainSV::pt2f329,7876
+  double *fd_p;FreqDomainSV::fd_p330,7901
+  double **Xf,FreqDomainSV::Xf333,7933
+  double **Xf, **xt,FreqDomainSV::xt333,7933
+  double **Xf, **xt, **dXf,FreqDomainSV::dXf333,7933
+  double **Xf, **xt, **dXf, **dxt;FreqDomainSV::dxt333,7933
+  double **d2Xf,FreqDomainSV::d2Xf334,7968
+  double **d2Xf, **d2xt;FreqDomainSV::d2xt334,7968
+  double **delXf,FreqDomainSV::delXf335,7993
+  double **delXf, **delxt;FreqDomainSV::delxt335,7993
+  double **Vpf,FreqDomainSV::Vpf336,8020
+  double **Vpf, **vpt,FreqDomainSV::vpt336,8020
+  double **Vpf, **vpt, **Ipf,FreqDomainSV::Ipf336,8020
+  double **Vpf, **vpt, **Ipf, **ipt;FreqDomainSV::ipt336,8020
+  DenseDoubleVector **mv_Xf,FreqDomainSV::mv_Xf340,8159
+  DenseDoubleVector **mv_Xf, **mv_xt,FreqDomainSV::mv_xt340,8159
+  DenseDoubleVector **mv_Xf, **mv_xt, **mv_dXf,FreqDomainSV::mv_dXf340,8159
+  DenseDoubleVector **mv_Xf, **mv_xt, **mv_dXf, **mv_dxt;FreqDomainSV::mv_dxt340,8159
+  DenseDoubleVector **mv_d2Xf,FreqDomainSV::mv_d2Xf341,8217
+  DenseDoubleVector **mv_d2Xf, **mv_d2xt;FreqDomainSV::mv_d2xt341,8217
+  DenseDoubleVector **mv_delXf,FreqDomainSV::mv_delXf342,8259
+  DenseDoubleVector **mv_delXf, **mv_delxt;FreqDomainSV::mv_delxt342,8259
+  DenseDoubleVector **mv_Vpf,FreqDomainSV::mv_Vpf343,8303
+  DenseDoubleVector **mv_Vpf, **mv_vpt,FreqDomainSV::mv_vpt343,8303
+  DenseDoubleVector **mv_Vpf, **mv_vpt, **mv_Ipf,FreqDomainSV::mv_Ipf343,8303
+  DenseDoubleVector **mv_Vpf, **mv_vpt, **mv_Ipf, **mv_ipt;FreqDomainSV::mv_ipt343,8303
+  DenseDoubleVector *mv_jvp,FreqDomainSV::mv_jvp345,8364
+  DenseDoubleVector *mv_jvp, *mv_jip,FreqDomainSV::mv_jip345,8364
+  DenseDoubleVector *mv_jvp, *mv_jip, *mv_jdvp,FreqDomainSV::mv_jdvp345,8364
+  DenseDoubleVector *mv_jvp, *mv_jip, *mv_jdvp, *mv_jdip;FreqDomainSV::mv_jdip345,8364
+  DenseDoubleVector *mv_jd2vp,FreqDomainSV::mv_jd2vp346,8422
+  DenseDoubleVector *mv_jd2vp, *mv_jd2ip,FreqDomainSV::mv_jd2ip346,8422
+  DenseDoubleVector *mv_jd2vp, *mv_jd2ip, *mv_jdelvp,FreqDomainSV::mv_jdelvp346,8422
+  DenseDoubleVector *mv_jd2vp, *mv_jd2ip, *mv_jdelvp, *mv_jdelip;FreqDomainSV::mv_jdelip346,8422
+  double **JacVp,FreqDomainSV::JacVp348,8489
+  double **JacVp, **JacIp;FreqDomainSV::JacIp348,8489
+  DoubleDenseMatrix **mv_JacVp,FreqDomainSV::mv_JacVp349,8516
+  DoubleDenseMatrix **mv_JacVp, **mv_JacIp;FreqDomainSV::mv_JacIp349,8516
+  double *Gamma1,FreqDomainSV::Gamma1351,8561
+  double *Gamma1, *dGamma1,FreqDomainSV::dGamma1351,8561
+  double *Gamma1, *dGamma1, *d2Gamma1,FreqDomainSV::d2Gamma1351,8561
+  double *Gamma1, *dGamma1, *d2Gamma1, *delGamma1,FreqDomainSV::delGamma1351,8561
+  double *Gamma1, *dGamma1, *d2Gamma1, *delGamma1, *TempMat;FreqDomainSV::TempMat351,8561
+
+analysis/FreqMNAM.cc,544
+using std::cout;3,42
+using std::endl;4,59
+using std::cerr;5,76
+FreqMNAM::FreqMNAM(11,238
+FreqMNAM::~FreqMNAM(141,4846
+void FreqMNAM::FillComplete(152,5198
+void FreqMNAM::buildA(169,5671
+void FreqMNAM::setFreqIndex(226,7504
+void FreqMNAM::setElement(237,7869
+void FreqMNAM::setAdmittance(277,9531
+void FreqMNAM::setQuad(297,10402
+void FreqMNAM::setOnes(316,11220
+void FreqMNAM::getSource(341,12071
+void FreqMNAM::solve(357,12723
+void FreqMNAM::solve(409,14254
+void FreqMNAM::solve(462,15844
+void FreqMNAM::addToSource(626,20336
+
+analysis/FreqMNAM.h,1295
+#define FreqMNAM_h 4,70
+class FreqMNAM15,303
+  inline unsigned getFVecDim(FreqMNAM::getFVecDim30,789
+  inline double getFreq(FreqMNAM::getFreq36,907
+  inline DenseDoubleVector getFreqVec(FreqMNAM::getFreqVec42,1032
+  inline const double& getFreq(FreqMNAM::getFreq51,1216
+  inline unsigned getDim(FreqMNAM::getDim60,1488
+  inline void setSource(FreqMNAM::setSource98,3160
+  std::vector< Teuchos::RCP< Epetra_CrsMatrix > > Areal;FreqMNAM::Areal120,4085
+  std::vector< Teuchos::RCP< Epetra_CrsMatrix > > Aimag;FreqMNAM::Aimag121,4142
+  std::vector< Teuchos::RCP< Epetra_CrsMatrix > > A;FreqMNAM::A122,4199
+  inline void addElem(FreqMNAM::addElem128,4355
+  DenseDoubleVector freq_vec;FreqMNAM::freq_vec138,4647
+  unsigned current_findex;FreqMNAM::current_findex141,4711
+  unsigned dimension;FreqMNAM::dimension144,4768
+  ElemFlag mymask;FreqMNAM::mymask147,4845
+  Circuit* my_circuit;FreqMNAM::my_circuit150,4918
+  ElementVector elem_vec;FreqMNAM::elem_vec154,5052
+  DenseComplexVector** sourceV_vec;FreqMNAM::sourceV_vec157,5103
+  ComplexDenseMatrix** sourceV_matrix;FreqMNAM::sourceV_matrix160,5171
+  Epetra_LinearProblem Problem;FreqMNAM::Problem163,5228
+  Amesos_BaseSolver * Solver;FreqMNAM::Solver164,5260
+  Amesos Factory;FreqMNAM::Factory165,5290
+
+analysis/integMethod.h,474
+#define integMethod_h 5,119
+class NLIntegMethod10,196
+	virtual ~NLIntegMethod(NLIntegMethod::~NLIntegMethod14,251
+  virtual void store(NLIntegMethod::store41,1489
+  virtual void predictX(NLIntegMethod::predictX42,1515
+  virtual void predictU(NLIntegMethod::predictU43,1601
+class LIntegMethod46,1690
+	virtual ~LIntegMethod(LIntegMethod::~LIntegMethod50,1743
+  virtual void buildSf(LIntegMethod::buildSf55,1982
+  virtual void store(LIntegMethod::store59,2210
+
+analysis/iohb.c,552
+#define _SP_base 213,8536
+int readHB_info(228,8865
+int readHB_header(293,11625
+int readHB_mat_double(366,14787
+int readHB_newmat_double(512,20676
+int readHB_aux_double(543,22006
+int readHB_newaux_double(708,28146
+int writeHB_mat_double(732,29152
+int readHB_mat_char(914,35776
+int readHB_newmat_char(1060,41669
+int readHB_aux_char(1107,43760
+int readHB_newaux_char(1275,50218
+int writeHB_mat_char(1315,51921
+int ParseIfmt(1489,57986
+int ParseRfmt(1508,58593
+char* substr(1575,60663
+void upcase(1591,61038
+void IOHBTerminate(1600,61188
+
+analysis/iohb.h,20
+#define IOHB_H2,15
+
+analysis/Makefile,11
+SRCS 5,52
+
+analysis/MergedMatrix.cc,71
+MergedMatrix::MergedMatrix(3,27
+MergedMatrix::~MergedMatrix(126,2675
+
+analysis/MergedMatrix.h,798
+#define MergedMatrix_h 8,140
+class MergedMatrix11,193
+  inline const int& getNNZ(MergedMatrix::getNNZ20,371
+  inline void getSizes(MergedMatrix::getSizes26,467
+  inline const int setColumn(MergedMatrix::setColumn34,651
+  inline void resetRow(MergedMatrix::resetRow49,1026
+  inline int getNext(MergedMatrix::getNext58,1242
+  DenseDoubleVector **v1;MergedMatrix::v168,1564
+  DenseDoubleVector **v2;MergedMatrix::v269,1590
+  DenseIntVector **iv;MergedMatrix::iv70,1616
+  DenseIntVector **typev;MergedMatrix::typev71,1639
+  int nnz;MergedMatrix::nnz72,1665
+  int nnz1;MergedMatrix::nnz173,1676
+  int nnz2;MergedMatrix::nnz274,1688
+  int cols;MergedMatrix::cols75,1700
+  int current_col;MergedMatrix::current_col76,1712
+  int current_idx;MergedMatrix::current_idx77,1731
+
+analysis/Nox_Interface.cc,575
+Nox_Interface::Nox_Interface(29,605
+Nox_Interface::~Nox_Interface(168,4577
+bool Nox_Interface::computeF(176,4692
+bool Nox_Interface::computeJacobian(186,4977
+bool Nox_Interface::computePreconditioner(204,5429
+NOX::StatusTest::StatusType Nox_Interface::evaluate(214,5771
+Teuchos::RCP<DistributedDoubleVector> Nox_Interface::getSolution(222,5954
+Teuchos::RCP<DoubleSparseColMatrix> Nox_Interface::getJacobian(227,6054
+bool Nox_Interface::createGraph(232,6143
+bool Nox_Interface::initializeSoln(236,6233
+DoubleSparseColMatrix * Nox_Interface::CreateJacobian(242,6349
+
+analysis/Nox_Interface.h,1802
+#define TEST_EPETRA_1DFEM_INTERFACE_EPETRANEW_H4,86
+namespace NOX 23,624
+  namespace Parameter NOX::Parameter24,640
+class Nox_Interface 30,719
+  string method;Nox_Interface::method62,1996
+  int direction;Nox_Interface::direction63,2022
+  double ftol;Nox_Interface::ftol64,2066
+  int maxit;Nox_Interface::maxit65,2103
+  static Teuchos::RCP<Nox_Interface> interface;Nox_Interface::interface66,2134
+  double* x_svtran;Nox_Interface::x_svtran68,2208
+  double* FVec_svtran;Nox_Interface::FVec_svtran69,2228
+  enum TargetObjectType Nox_Interface::TargetObjectType79,2486
+  enum TargetObjectType {FUNCTION,Nox_Interface::TargetObjectType::FUNCTION79,2486
+  enum TargetObjectType {FUNCTION, JACOBIAN}Nox_Interface::TargetObjectType::JACOBIAN79,2486
+  int NumGlobalElements;Nox_Interface::NumGlobalElements80,2532
+  int NumMyElements;Nox_Interface::NumMyElements81,2586
+  int MyPID;Nox_Interface::MyPID82,2656
+  int NumProc;Nox_Interface::NumProc83,2700
+  int n_states;Nox_Interface::n_states84,2755
+  double xmin;Nox_Interface::xmin86,2774
+  double xmax;Nox_Interface::xmax87,2789
+  double factor;Nox_Interface::factor88,2804
+  Epetra_Comm* Comm;Nox_Interface::Comm90,2841
+  Epetra_Map* StandardMap;Nox_Interface::StandardMap91,2862
+  Epetra_Map* OverlapMap;Nox_Interface::OverlapMap92,2890
+  Epetra_Import* Importer;Nox_Interface::Importer93,2916
+  Teuchos::RCP<DistributedDoubleVector> initialSolution;Nox_Interface::initialSolution94,2943
+  DistributedDoubleVector * rhs;Nox_Interface::rhs96,3001
+  Epetra_CrsGraph* Graph;Nox_Interface::Graph97,3034
+  Teuchos::RCP<DoubleSparseColMatrix> jacobian;Nox_Interface::jacobian98,3060
+  Teuchos::RCP<DistributedDoubleVector> xptr;Nox_Interface::xptr99,3108
+  OFunction_Nox* of;Nox_Interface::of102,3202
+
+analysis/OFunction_Nox.h,228
+#define OFunction_Nox_h 4,99
+class OFunction_Nox8,154
+  OFunction_Nox(OFunction_Nox::OFunction_Nox11,186
+  virtual ~OFunction_Nox(OFunction_Nox::~OFunction_Nox12,207
+  virtual void jacobian(OFunction_Nox::jacobian14,295
+
+analysis/slist.cc,80
+Sllist new_sllist(3,20
+Sllist insert_sllist(14,167
+void sllist_print(97,1863
+
+analysis/slist.h,188
+#define _SLIST_H_2,18
+using namespace std;5,57
+typedef struct sllist8,98
+  struct sllist* next;10,122
+  double val;11,145
+  int row;12,159
+  int col;13,170
+} *Sllist;Sllist14,181
+
+analysis/slist.o,28
+ÇD$,D$2,411
+ÇD$,D$3,438
+
+analysis/SVHB.cc,414
+const unsigned SVHB::n_par 33,555
+ItemInfo SVHB::ainfo 36,612
+ParmInfo SVHB::pinfo[SVHB::pinfo45,776
+SVHB::SVHB(69,1795
+SVHB::~SVHB(90,2362
+void SVHB::run(94,2381
+void SVHB::create_svHBdata(242,6620
+void SVHB::destroy_svHBdata(374,10811
+double SVHB::solve(391,11106
+void SVHB::func_ev(925,32934
+void SVHB::calc_output(991,34743
+void SVHB::createFvec(1054,36460
+doublev_t SVHB::createOmega(1128,38636
+
+analysis/SVHB.h,3041
+#define SvHB_h 11,229
+#define TRUE 40,766
+#define FALSE 41,781
+class SVHB 45,832
+  static const char* getNetlistName(SVHB::getNetlistName56,1049
+  Teuchos::RCP<Nox_Interface> interface;SVHB::interface80,1609
+  Teuchos::RCP<NOX::Solver::Generic> solver;SVHB::solver81,1650
+  Circuit* my_cir;SVHB::my_cir165,4180
+  ElementVector elem_vec;SVHB::elem_vec168,4239
+  int max_n_states;SVHB::max_n_states171,4327
+  bool tape_flag;SVHB::tape_flag174,4401
+  FreqDomainSV* fdsv;SVHB::fdsv177,4456
+  typedef struct svHB_optionsSVHB::svHB_options182,4636
+    int numtones;SVHB::svHB_options::numtones184,4669
+    doublev_t tone;SVHB::svHB_options::tone185,4736
+    integerv_t h;SVHB::svHB_options::h186,4802
+    int oversample;SVHB::svHB_options::oversample187,4872
+    int steps;SVHB::svHB_options::steps188,4940
+    int diff;SVHB::svHB_options::diff189,4998
+    int verbosity;SVHB::svHB_options::verbosity190,5076
+  } svHB_options_t;SVHB::svHB_options_t191,5144
+  typedef struct svHB_dataSVHB::svHB_data196,5270
+    int n_states;SVHB::svHB_data::n_states198,5300
+    int NoFreqPoints;SVHB::svHB_data::NoFreqPoints199,5359
+    int NoSamples;SVHB::svHB_data::NoSamples200,5423
+    doublev_t Omega;SVHB::svHB_data::Omega201,5499
+    doublev_t FreqV_P;SVHB::svHB_data::FreqV_P202,5566
+    FreqMNAM* mnam;SVHB::svHB_data::mnam203,5625
+    dcxm_t T;SVHB::svHB_data::T204,5702
+    int sysdim;SVHB::svHB_data::sysdim205,5766
+    dcxm_t svSource;SVHB::svHB_data::svSource206,5835
+    dcxmv_t svMatrix;SVHB::svHB_data::svMatrix207,5913
+  } svHB_data_t;SVHB::svHB_data_t208,5982
+  typedef struct svHB_work_spaceSVHB::svHB_work_space210,6000
+    dcxm_t JvecU,SVHB::svHB_work_space::JvecU212,6036
+		JvecI,SVHB::svHB_work_space::JvecI213,6087
+		Jtmp,SVHB::svHB_work_space::Jtmp214,6136
+		U_NL,SVHB::svHB_work_space::U_NL215,6177
+		I_NL,SVHB::svHB_work_space::I_NL216,6228
+		U_L;SVHB::svHB_work_space::U_L217,6279
+  } svHB_work_space_t;SVHB::svHB_work_space_t218,6327
+  svHB_data_t *svHBdata;SVHB::svHBdata220,6351
+  svHB_options_t *svHBopt;SVHB::svHBopt222,6377
+  svHB_work_space_t *svHBws;SVHB::svHBws224,6405
+  static ItemInfo ainfo;SVHB::ainfo229,6515
+  static const unsigned n_par;SVHB::n_par232,6583
+  int n_freqs,SVHB::n_freqs235,6640
+  int n_freqs, n_freqs2;SVHB::n_freqs2235,6640
+  double fundamental,SVHB::fundamental236,6665
+  double fundamental, fundamental2;SVHB::fundamental2236,6665
+  int oversample_par,SVHB::oversample_par237,6701
+  int oversample_par, steps_par,SVHB::steps_par237,6701
+  int oversample_par, steps_par, diff_par,SVHB::diff_par237,6701
+  int oversample_par, steps_par, diff_par, verbosity_par,SVHB::verbosity_par237,6701
+  int oversample_par, steps_par, diff_par, verbosity_par, step_init;SVHB::step_init237,6701
+  bool regrowth;SVHB::regrowth238,6770
+  int n_fund;SVHB::n_fund239,6787
+  double f_step,SVHB::f_step240,6801
+  double f_step, max_cfreq;SVHB::max_cfreq240,6801
+  static ParmInfo pinfo[SVHB::pinfo243,6857
+
+analysis/SVHB.o,48
+ ------------------------------ Step 670,58953
+
+analysis/SVHB_phys.cc,213
+int SVHB::createT(21,450
+void SVHB::destroyT(116,3426
+void SVHB::get_U_and_I(122,3498
+void SVHB::jacobian(200,5761
+void SVHB::doOutput(389,11744
+void SVHB::createWs(527,15682
+void SVHB::destroyWs(544,16245
+
+analysis/SVTran2.cc,420
+using std::cout;2,21
+using std::endl;3,38
+const unsigned SVTran2::n_par 48,982
+ItemInfo SVTran2::ainfo 52,1043
+ParmInfo SVTran2::pinfo[SVTran2::pinfo62,1251
+SVTran2::SVTran2(79,2081
+void SVTran2::run(95,2504
+void SVTran2::buildMsv(673,21137
+void SVTran2::updateU(735,23058
+void SVTran2::func_ev(767,23993
+void SVTran2::updateVInl(794,24756
+void SVTran2::jacobian(817,25265
+void SVTran2::doOutput(885,26846
+
+analysis/SVTran2.h,2208
+#define SVTran2_h 2,18
+class SVTran2 29,597
+  ~SVTran2(SVTran2::~SVTran233,674
+  static const char* getNetlistName(SVTran2::getNetlistName40,876
+  Circuit * cir;SVTran2::cir67,1540
+  int ls_size;SVTran2::ls_size70,1620
+  int list_size;SVTran2::list_size74,1728
+  int n_states,SVTran2::n_states77,1777
+  int n_states, n_sec_states,SVTran2::n_sec_states77,1777
+  int n_states, n_sec_states, max_n_states;SVTran2::max_n_states77,1777
+  IntDenseMatrix T;SVTran2::T80,1848
+  ElementVector elem_vec;SVTran2::elem_vec83,1928
+  DenseIntVector cns,SVTran2::cns86,2008
+  DenseIntVector cns, nss;SVTran2::nss86,2008
+  TimeDomainSV * tdsv;SVTran2::tdsv89,2073
+  int n_tsteps;SVTran2::n_tsteps92,2129
+  CircVector *cU;SVTran2::cU95,2180
+  CircVector *cX;SVTran2::cX96,2230
+  CircVector *cY;SVTran2::cY97,2267
+  CircVector *cVnl;SVTran2::cVnl98,2314
+  CircVector *cInl;SVTran2::cInl99,2357
+  DenseDoubleVector Ssv,SVTran2::Ssv101,2401
+  DenseDoubleVector Ssv, sf,SVTran2::sf101,2401
+  DenseDoubleVector Ssv, sf, vL;SVTran2::vL101,2401
+  DoubleDenseMatrix Msv;SVTran2::Msv102,2434
+  DoubleDenseMatrix Minv,SVTran2::Minv103,2459
+  DoubleDenseMatrix Minv, Tc,SVTran2::Tc103,2459
+  DoubleDenseMatrix Minv, Tc, Ssv_temp;SVTran2::Ssv_temp103,2459
+  DistributedDoubleVector * lhs_v;SVTran2::lhs_v108,2666
+  DistributedDoubleVector * rhs_v;SVTran2::rhs_v109,2701
+  Epetra_LinearProblem LinProblem;SVTran2::LinProblem112,2769
+  Amesos_BaseSolver * LinSolver;SVTran2::LinSolver113,2804
+  Amesos LinFactory;SVTran2::LinFactory114,2837
+  static ItemInfo ainfo;SVTran2::ainfo118,2918
+  static const unsigned n_par;SVTran2::n_par121,2987
+  double h,SVTran2::h124,3044
+  double h, tf,SVTran2::tf124,3044
+  double h, tf, nst,SVTran2::nst124,3044
+  double h, tf, nst, gcomp;SVTran2::gcomp124,3044
+  int deriv,SVTran2::deriv125,3072
+  int deriv, int_method,SVTran2::int_method125,3072
+  int deriv, int_method, out_steps;SVTran2::out_steps125,3072
+  bool opt,SVTran2::opt126,3108
+  bool opt, verbose;SVTran2::verbose126,3108
+  int memscheme;SVTran2::memscheme131,3401
+  string lsm;SVTran2::lsm132,3418
+  static ParmInfo pinfo[SVTran2::pinfo135,3483
+
+analysis/SVTran2.o,13
+D364,281625
+
+analysis/SVTran.cc,595
+using std::cout;2,20
+using std::endl;3,37
+#define MAX(13,179
+#define MIN(14,221
+const unsigned SVTran::n_par 26,639
+ItemInfo SVTran::ainfo 30,699
+ParmInfo SVTran::pinfo[SVTran::pinfo41,987
+SVTran::SVTran(65,2146
+void SVTran::run(86,2719
+void SVTran::func_ev(766,19327
+void SVTran::eval_L(777,19527
+void SVTran::eval_NL(793,19639
+void SVTran::updateVInl(900,21855
+int SVTran::solve_L(943,22789
+void SVTran::build_M(1051,25136
+void SVTran::build_A_matrix(1140,27358
+void SVTran::build_b_vector(1217,29330
+void SVTran::doOutput(1305,31466
+void SVTran::PredictNewStep(1410,34126
+
+analysis/SVTran.h,4965
+#define SVTran_h 2,17
+class SVTran 31,820
+		~SVTran(SVTran::~SVTran35,874
+    static const char* getNetlistName(SVTran::getNetlistName42,1077
+		Circuit * cir;SVTran::cir91,2413
+		int ls_size;SVTran::ls_size94,2493
+		int list_size;SVTran::list_size98,2601
+		int n_states,SVTran::n_states101,2650
+		int n_states, n_sec_states,SVTran::n_sec_states101,2650
+		int n_states, n_sec_states, max_n_states;SVTran::max_n_states101,2650
+		IntDenseMatrix T;SVTran::T104,2721
+		ElementVector elem_vec;SVTran::elem_vec107,2801
+		DenseIntVector cns,SVTran::cns110,2881
+		DenseIntVector cns, nss;SVTran::nss110,2881
+		TimeDomainSV * tdsv;SVTran::tdsv113,2944
+		int nt;SVTran::nt116,2998
+		LIntegMethod * l_im;SVTran::l_im120,3011
+		NLIntegMethod * nl_im;SVTran::nl_im121,3034
+		LIntegMethod * l_im2;SVTran::l_im2122,3059
+		NLIntegMethod * nl_im2;SVTran::nl_im2123,3083
+		CircVector *cU;SVTran::cU126,3144
+		CircVector *cX;SVTran::cX127,3194
+		CircVector *cY;SVTran::cY128,3231
+		CircVector *cVnl;SVTran::cVnl129,3278
+		CircVector *cInl;SVTran::cInl130,3321
+		CircVector *cTimestep;SVTran::cTimestep131,3364
+		CircVector *cTime;SVTran::cTime132,3389
+		DenseDoubleVector sf,SVTran::sf134,3411
+		DenseDoubleVector sf, vL;SVTran::vL134,3411
+		DoubleDenseMatrix * Tc_matrix;SVTran::Tc_matrix136,3440
+		DoubleDenseMatrix * Tct_matrix;SVTran::Tct_matrix137,3473
+		DoubleSparseColMatrix * M_array[SVTran::M_array138,3510
+		DoubleSparseColMatrix * M_array2[SVTran::M_array2139,3548
+		map<SVTran::map140,3587
+		map<int, DoubleSparseColMatrix> M_map;SVTran::M_map140,3587
+		map<SVTran::map141,3628
+		map<int, DoubleSparseColMatrix> M_map2;SVTran::M_map2141,3628
+		map<SVTran::map143,3671
+		map<int,DoubleSparseColMatrix>::iterator M_map_iter;SVTran::M_map_iter143,3671
+		DoubleSparseColMatrix * M_ptr;SVTran::M_ptr145,3727
+		DoubleSparseColMatrix * A_matrix;SVTran::A_matrix150,3927
+		DistributedDoubleVector * lhs_v;SVTran::lhs_v151,3963
+		DistributedDoubleVector * rhs_v;SVTran::rhs_v152,3998
+		Epetra_LinearProblem LinProblem;SVTran::LinProblem157,4199
+		Amesos_BaseSolver * LinSolver;SVTran::LinSolver158,4234
+		Amesos LinFactory;SVTran::LinFactory159,4267
+		static ItemInfo ainfo;SVTran::ainfo163,4348
+		static const unsigned n_par;SVTran::n_par166,4417
+		DoubleDenseMatrix* vnl_matrix;SVTran::vnl_matrix169,4481
+		DoubleDenseMatrix* inl_matrix;SVTran::inl_matrix170,4514
+		DoubleDenseMatrix* Jv_matrix;SVTran::Jv_matrix172,4548
+		DoubleDenseMatrix* Ji_matrix;SVTran::Ji_matrix173,4580
+		DoubleDenseMatrix* U_matrix;SVTran::U_matrix177,4716
+		DoubleDenseMatrix* X_matrix;SVTran::X_matrix178,4747
+		DenseDoubleVector X_vector;SVTran::X_vector183,4946
+		DenseDoubleVector X_vector_last_iter;SVTran::X_vector_last_iter184,4976
+		DenseDoubleVector X_vector_last_tstep;SVTran::X_vector_last_tstep185,5016
+		DenseDoubleVector X_vector_first_int;SVTran::X_vector_first_int186,5057
+		DenseDoubleVector U_vector;SVTran::U_vector188,5098
+		DenseDoubleVector U_vector_last_iter;SVTran::U_vector_last_iter189,5128
+		DenseDoubleVector U_vector_last_tstep;SVTran::U_vector_last_tstep190,5168
+		DenseDoubleVector U_vector_first_int;SVTran::U_vector_first_int191,5209
+		double* Integ_predX;SVTran::Integ_predX194,5251
+		double* Integ_predU;SVTran::Integ_predU195,5274
+		double eerror_X,SVTran::eerror_X198,5318
+		double eerror_X,eerror_U,SVTran::eerror_U198,5318
+		double eerror_X,eerror_U,residual;SVTran::residual198,5318
+		int throwaway;SVTran::throwaway199,5355
+		int Max_NewtonRaphson_itr;SVTran::Max_NewtonRaphson_itr200,5372
+		double h,SVTran::h204,5428
+		double h, tf,SVTran::tf204,5428
+		double h, tf, nst,SVTran::nst204,5428
+		double h, tf, nst, gcomp,SVTran::gcomp204,5428
+		double h, tf, nst, gcomp,abstol,SVTran::abstol204,5428
+		double h, tf, nst, gcomp,abstol, reltol,SVTran::reltol204,5428
+		double h, tf, nst, gcomp,abstol, reltol, tsteptol,SVTran::tsteptol204,5428
+		double h, tf, nst, gcomp,abstol, reltol, tsteptol, tsmin,SVTran::tsmin204,5428
+		double h, tf, nst, gcomp,abstol, reltol, tsteptol, tsmin, tsmax;SVTran::tsmax204,5428
+		int deriv,SVTran::deriv205,5495
+		int deriv, int_method,SVTran::int_method205,5495
+		int deriv, int_method, out_steps,SVTran::out_steps205,5495
+		int deriv, int_method, out_steps, tstep_method;SVTran::tstep_method205,5495
+		bool opt;SVTran::opt206,5545
+		int changestep,SVTran::changestep207,5557
+		int changestep, cktorder,SVTran::cktorder207,5557
+		int changestep, cktorder, itypes,SVTran::itypes207,5557
+		int changestep, cktorder, itypes, t_step_exp;SVTran::t_step_exp207,5557
+		double prev_timestep,SVTran::prev_timestep209,5622
+		double prev_timestep, new_timestep,SVTran::new_timestep209,5622
+		double prev_timestep, new_timestep, orig_timestep;SVTran::orig_timestep209,5622
+		int max_iter;SVTran::max_iter212,5721
+		static ParmInfo pinfo[SVTran::pinfo214,5764
+
+analysis/SVTr.cc,433
+using std::cout;2,18
+using std::endl;3,35
+const unsigned SVTr::n_par 43,814
+ItemInfo SVTr::ainfo 46,871
+ParmInfo SVTr::pinfo[SVTr::pinfo55,1052
+SVTr::SVTr(81,2220
+SVTr::~SVTr(102,2876
+void SVTr::run(106,2895
+void SVTr::buildMsv(600,19028
+void SVTr::filterMsv(682,21215
+void SVTr::iDFTMsv(712,21816
+void SVTr::func_ev(781,23601
+void SVTr::updateUI(810,24564
+void SVTr::jacobian(833,25128
+void SVTr::doOutput(901,26974
+
+analysis/SVTr.h,1900
+#define SVTr_h 9,187
+class SVTr 20,345
+  static const char* getNetlistName(SVTr::getNetlistName32,532
+  const ElemFlag mnam_mask;SVTr::mnam_mask61,1207
+  const ElemFlag nle_mask;SVTr::nle_mask62,1235
+  Circuit* cir;SVTr::cir65,1284
+  int n_freqs;SVTr::n_freqs68,1353
+  DenseDoubleVector f_vec;SVTr::f_vec70,1390
+  double fstep;SVTr::fstep72,1437
+  DenseDoubleVector t_vec;SVTr::t_vec74,1470
+  int n_tsteps;SVTr::n_tsteps77,1570
+  int nt;SVTr::nt79,1618
+  int n_states,SVTr::n_states82,1666
+  int n_states, n_sec_states;SVTr::n_sec_states82,1666
+  DenseIntVector cns,SVTr::cns83,1696
+  DenseIntVector cns, nss;SVTr::nss83,1696
+  int max_n_states;SVTr::max_n_states85,1838
+  ElementVector elem_vec;SVTr::elem_vec87,1899
+  DenseDoubleVector* Msv;SVTr::Msv89,1945
+  DenseDoubleVector p_conv;SVTr::p_conv91,2000
+  IntDenseMatrix T;SVTr::T93,2073
+  CircVector* cX;SVTr::cX95,2115
+  CircVector* cY;SVTr::cY96,2133
+  CircVector* cU;SVTr::cU97,2151
+  CircVector* cI;SVTr::cI98,2169
+  DoubleDenseMatrix MI_NL;SVTr::MI_NL101,2286
+  DoubleDenseMatrix MU_NL;SVTr::MU_NL102,2313
+  TimeDomainSV* tdsv;SVTr::tdsv105,2371
+  static ItemInfo ainfo;SVTr::ainfo110,2474
+  static const unsigned n_par;SVTr::n_par113,2542
+  int verbosity;SVTr::verbosity116,2599
+  double tstop;SVTr::tstop117,2616
+  double tstep;SVTr::tstep118,2632
+  int n_freqs_net;SVTr::n_freqs_net119,2648
+  double gcomp;SVTr::gcomp120,2667
+  double tolerance;SVTr::tolerance121,2683
+  double filter_freq;SVTr::filter_freq122,2703
+  int n_samples;SVTr::n_samples123,2725
+  int ntest;SVTr::ntest124,2742
+  double imp_tol;SVTr::imp_tol125,2755
+  bool check_imp;SVTr::check_imp126,2773
+  int out_steps;SVTr::out_steps127,2791
+  bool opt;SVTr::opt128,2808
+  bool adjust;SVTr::adjust129,2820
+  int deriv;SVTr::deriv130,2835
+  static ParmInfo pinfo[SVTr::pinfo133,2876
+
+analysis/TimeDomainSV.cc,212
+TimeDomainSV::TimeDomainSV(3,27
+TimeDomainSV::TimeDomainSV(16,398
+TimeDomainSV::TimeDomainSV(34,848
+void TimeDomainSV::setBase(53,1266
+void TimeDomainSV::setTime(65,1515
+void TimeDomainSV::cleanJac(81,1848
+
+analysis/TimeDomainSV.h,2237
+#define TimeDomainSV_h 6,150
+class TimeDomainSV11,229
+  ~TimeDomainSV(TimeDomainSV::~TimeDomainSV24,558
+  inline const bool& DC(TimeDomainSV::DC28,617
+  inline const bool& firstTime(TimeDomainSV::firstTime33,674
+  inline const double& getdt(TimeDomainSV::getdt38,746
+  inline const double& getCurrentTime(TimeDomainSV::getCurrentTime43,811
+  inline const int& getIndex(TimeDomainSV::getIndex48,891
+  inline const double& getX(TimeDomainSV::getX53,953
+  inline const double getdX_dt(TimeDomainSV::getdX_dt58,1038
+  inline const double getd2X_dt2(TimeDomainSV::getd2X_dt266,1186
+  inline const double getDelayedX(TimeDomainSV::getDelayedX74,1337
+  inline double getdY_dt(TimeDomainSV::getdY_dt82,1514
+  inline double& u(TimeDomainSV::u90,1682
+  inline double& i(TimeDomainSV::i95,1755
+  inline const double& getdx_dtFactor(TimeDomainSV::getdx_dtFactor105,2042
+  inline const double& getd2x_dt2Factor(TimeDomainSV::getd2x_dt2Factor111,2138
+  inline double getDelayFactor(TimeDomainSV::getDelayFactor117,2226
+  inline DoubleDenseMatrix& getJu(TimeDomainSV::getJu128,2499
+	inline DoubleDenseMatrix& getJi(TimeDomainSV::getJi133,2561
+  inline NLIntegMethod* getIM(TimeDomainSV::getIM139,2657
+  inline void clearflag(TimeDomainSV::clearflag149,2905
+  inline void setIBase(TimeDomainSV::setIBase154,2965
+  double a;TimeDomainSV::a167,3309
+  double a2;TimeDomainSV::a2168,3321
+  bool dc;TimeDomainSV::dc171,3385
+  bool first_time;TimeDomainSV::first_time175,3482
+  int nt;TimeDomainSV::nt178,3519
+  double tstep;TimeDomainSV::tstep181,3546
+  double currentTime;TimeDomainSV::currentTime184,3582
+  int ibase;TimeDomainSV::ibase187,3638
+  int jbase;TimeDomainSV::jbase189,3708
+  int cns;TimeDomainSV::cns191,3760
+  int nss;TimeDomainSV::nss193,3820
+  double *x;TimeDomainSV::x196,3870
+  double *vnl;TimeDomainSV::vnl197,3883
+  double *inl;TimeDomainSV::inl198,3898
+  double *x_b,TimeDomainSV::x_b200,3958
+  double *x_b, *vnl_b,TimeDomainSV::vnl_b200,3958
+  double *x_b, *vnl_b, *inl_b;TimeDomainSV::inl_b200,3958
+  DoubleDenseMatrix Ju,TimeDomainSV::Ju203,4014
+  DoubleDenseMatrix Ju, Ji;TimeDomainSV::Ji203,4014
+  NLIntegMethod* nl_im;TimeDomainSV::nl_im206,4111
+
+analysis/TimeMNAM.cc,120
+TimeMNAM::TimeMNAM(4,42
+TimeMNAM::~TimeMNAM(94,2509
+void TimeMNAM::getSource(102,2599
+void TimeMNAM::print(117,3036
+
+analysis/TimeMNAM.h,1605
+#define TimeMNAM_h 5,102
+class TimeMNAM 11,203
+  Sllist Lhead,TimeMNAM::Lhead17,295
+  Sllist Lhead, clist,TimeMNAM::clist17,295
+  Sllist Lhead, clist, nlist;TimeMNAM::nlist17,295
+  inline const unsigned& getDim(TimeMNAM::getDim24,546
+  inline void getMatrices(TimeMNAM::getMatrices30,626
+  inline void setMElement(TimeMNAM::setMElement44,1086
+  inline void setMAdmittance(TimeMNAM::setMAdmittance51,1233
+  inline void setMQuad(TimeMNAM::setMQuad64,1529
+  inline void setMOnes(TimeMNAM::setMOnes78,1878
+  inline void setMpElement(TimeMNAM::setMpElement102,2456
+  inline void setMpAdmittance(TimeMNAM::setMpAdmittance112,2656
+  inline void setMpQuad(TimeMNAM::setMpQuad135,3173
+  inline void setMpOnes(TimeMNAM::setMpOnes149,3527
+  inline void setSource(TimeMNAM::setSource178,4352
+  inline void addToSource(TimeMNAM::addToSource186,4550
+  inline const double& getTime(TimeMNAM::getTime198,4809
+  inline void FillComplete(TimeMNAM::FillComplete204,4921
+  inline void addElem(TimeMNAM::addElem214,5069
+  unsigned dimension;TimeMNAM::dimension223,5303
+  double curr_time;TimeMNAM::curr_time226,5345
+  ElemFlag mymask;TimeMNAM::mymask229,5421
+  Circuit* my_circuit;TimeMNAM::my_circuit232,5495
+  ElementVector elem_vec;TimeMNAM::elem_vec236,5628
+  ElementVector source_elem_vec;TimeMNAM::source_elem_vec237,5654
+  DenseDoubleVector *sourceV;TimeMNAM::sourceV240,5712
+  DoubleSparseColMatrix *M,TimeMNAM::M243,5767
+  DoubleSparseColMatrix *M, *Mp;TimeMNAM::Mp243,5767
+  double * rowVal;TimeMNAM::rowVal245,5854
+  int * colInd;TimeMNAM::colInd246,5873
+
+analysis/TimeMNAM.o,308
+‹T$p‰T$‰$ÿÑƒD$<‹D$<;D$T’À„Àu¿ë‰Ó‰ÆD$0‰$èüÿÿÿ‰ð‰ÚëD$0‰$èüÿÿÿë‰Ó‰ÆD$ ‰$èüÿÿÿ‰ð‰ÚëD$ ‰$èüÿÿÿ$èüÿÿ3,1766
+‹T$p‰T$‰$ÿÑƒD$<‹D$<;D$T’À„Àu¿ë‰Ó‰ÆD$0‰$èüÿÿÿ‰ð‰ÚëD$0‰$èüÿÿÿë‰Ó‰ÆD$ ‰$èüÿÿÿ‰ð‰ÚëD$ ‰$èüÿÿÿ$èüÿÿ5,3058
+‹T$0‰T$‰$ÿT$0‰T$‰$6,3797
+‹T$0‰T$‰$ÿÑƒD$‹D$;D$D$6,3797
+
+analysis/Tincidence.cc,28
+void buildTIncidence(7,224
+
+analysis/Trapezoidal.cc,939
+NLTrapezoidal::NLTrapezoidal(3,26
+NLTrapezoidal::NLTrapezoidal(17,385
+NLTrapezoidal::NLTrapezoidal(32,778
+double NLTrapezoidal::derivX(45,1116
+double NLTrapezoidal::deriv2X(51,1250
+double NLTrapezoidal::getdx_dtFactor(57,1404
+double NLTrapezoidal::getd2x_dt2Factor(62,1460
+double NLTrapezoidal::delayX(68,1592
+double NLTrapezoidal::derivY(120,3079
+double NLTrapezoidal::getDelayXFactor(127,3280
+void NLTrapezoidal::changeStep(169,4266
+void NLTrapezoidal::getNSamples(176,4362
+double NLTrapezoidal::deriv(182,4439
+void NLTrapezoidal::predictX(187,4531
+void NLTrapezoidal::predictU(199,4873
+void NLTrapezoidal::store(211,5213
+LTrapezoidal::LTrapezoidal(229,5658
+LTrapezoidal::~LTrapezoidal(245,6133
+void LTrapezoidal::buildMd(253,6247
+void LTrapezoidal::buildSf(285,7171
+void LTrapezoidal::buildSf(303,7651
+void LTrapezoidal::multiply(312,7870
+void LTrapezoidal::changeStep(339,8391
+void LTrapezoidal::store(344,8457
+
+analysis/Trapezoidal.h,1269
+#define Trapezoidal_h 5,116
+class NLTrapezoidal 11,213
+  virtual ~NLTrapezoidal(NLTrapezoidal::~NLTrapezoidal19,512
+  CircVector *cX,NLTrapezoidal::cX38,1224
+  CircVector *cX, *cY;NLTrapezoidal::cY38,1224
+  CircVector *cTime;NLTrapezoidal::cTime39,1247
+  CircVector *cU;NLTrapezoidal::cU40,1268
+  DenseDoubleVector xpn,NLTrapezoidal::xpn41,1286
+  DenseDoubleVector xpn, ypn;NLTrapezoidal::ypn41,1286
+  DenseDoubleVector xsn;NLTrapezoidal::xsn42,1316
+  double a,NLTrapezoidal::a44,1356
+  double a, a2,NLTrapezoidal::a244,1356
+  double a, a2, da;NLTrapezoidal::da44,1356
+class LTrapezoidal 47,1380
+  TimeMNAM *mnam;LTrapezoidal::mnam63,1840
+  DoubleSparseColMatrix * M1;LTrapezoidal::M164,1858
+  DoubleSparseColMatrix * M1p;LTrapezoidal::M1p65,1888
+  double * rowValExtract;LTrapezoidal::rowValExtract66,1919
+  int * colIndExtract;LTrapezoidal::colIndExtract67,1945
+  CircVector *cU;LTrapezoidal::cU68,1968
+  DenseDoubleVector upn;LTrapezoidal::upn69,1986
+  DenseDoubleVector s2;LTrapezoidal::s270,2011
+  int size;LTrapezoidal::size71,2035
+  double a,LTrapezoidal::a73,2062
+  double a,temp;LTrapezoidal::temp73,2062
+  int col_count,LTrapezoidal::col_count74,2080
+  int col_count,row_index;LTrapezoidal::row_index74,2080
+
+compat/cx_dcomp.c,373
+dcx_t Cx_DComplex(20,234
+dcx_t Cx_DConjugate(33,367
+dcx_t Cx_DNegative(44,505
+dcx_t Cx_DInv(58,699
+double Cx_DAbs(71,1004
+dcx_t Cx_DAdd(114,1637
+dcx_t Cx_DSub(133,1856
+dcx_t Cx_DMult(153,2096
+dcx_t Cx_DDiv(196,3068
+dcx_t Cx_DExp(224,3558
+dcx_t Cx_DCosh(242,3768
+dcx_t Cx_DSinh(258,3981
+dcx_t Cx_DTanh(275,4196
+dcx_t Cx_DSqrt(309,4848
+double Cx_DAng(408,6688
+
+compat/cx_dcomp.o,96
+zÇDzÇ2,2801
+zÇDzÇ3,2893
+zÇDzÇ4,2986
+zÇDzÇ5,3797
+zÇDzÇ6,3889
+zÇDzÇ7,3982
+
+compat/dcx.h,401
+#define	DCMPLX(32,714
+#define	DCON(33,753
+#define	DNEG(34,791
+#define	DADD(35,828
+#define	DMULT(36,863
+#define	DMUL(37,899
+#define	DSUB(38,935
+#define DDIV(39,970
+#define DEXP(40,1005
+#define DTANH(41,1037
+#define DSINH(42,1070
+#define DCOSH(43,1103
+#define DSQRT(44,1136
+#define DABS(45,1169
+#define DINV(46,1201
+#define DANG(47,1233
+#define DLOG10(49,1266
+#define DCXPRINT(56,1329
+
+compat/dsp.c,1692
+#define PI 11,73
+#define RAD2DEG 15,128
+#define hypot(23,273
+void Dsp_DoublevCopy(29,375
+void Dsp_DoublevLastCopy(40,735
+void Dsp_DoublevRepeatCopy(55,1228
+void Dsp_TimeRepeatCopy(81,1906
+void Dsp_Double2DoublevCopy(97,2115
+void Dsp_Doublev2Dcxv(104,2205
+void Dsp_DoublevAdd(107,2306
+void Dsp_DoublevSub(110,2409
+void Dsp_DoublevMult(113,2512
+void Dsp_DoublevDiv(116,2616
+void Dsp_DoublevSclAdd(122,2748
+void Dsp_DoublevSclSub(125,2848
+void Dsp_DoublevSclMult(128,2948
+void Dsp_DoublevSclDiv(131,3049
+void Dsp_DoublevRecip(137,3184
+void Dsp_DoublevNeg(140,3275
+void Dsp_DoublevDB(143,3359
+void Dsp_DoublevDB10(146,3455
+void Dsp_DoublevRad2Deg(149,3553
+void Dsp_DoublevDeg2Rad(152,3650
+void Dsp_DoublevAbs(155,3747
+void Dsp_DoublevMinLmt(158,3836
+void Dsp_DoublevMaxLmt(161,3969
+void Dsp_DoublevLog(164,4102
+void Dsp_DoublevLog10(167,4190
+void Dsp_DoublevExp(170,4282
+void Dsp_DoublevExp10(173,4370
+void Dsp_DoublevSum(177,4467
+void Dsp_DcxvReal(198,5064
+void Dsp_DcxvImag(201,5151
+void Dsp_DcxvMag(204,5238
+void Dsp_DcxvDB(207,5338
+void Dsp_DcxvDB10(210,5451
+void Dsp_DcxvPrinPhase(213,5566
+void Dsp_DcxvContPhase(225,5780
+void Dsp_DcxvCopy(257,6322
+void Dsp_DcxvLastCopy(264,6508
+void Dsp_DcxvRepeatCopy(279,6989
+void Dsp_Dcx2DcxvCopy(293,7194
+void Dsp_DcxvNeg(299,7272
+void Dsp_DcxvRecip(302,7378
+void Dsp_DcxvConj(309,7546
+void Dsp_DcxvAdd(312,7652
+void Dsp_DcxvSub(315,7787
+void Dsp_DcxvMult(318,7922
+void Dsp_DcxvDiv(324,8096
+void Dsp_DcxvSclAdd(334,8365
+void Dsp_DcxvSclSub(337,8495
+void Dsp_DcxvSclMult(340,8625
+void Dsp_DcxvSclDiv(346,8792
+void Dsp_DoublevFFT(363,9184
+void Dsp_DcxvInvFFT(398,10108
+void Dsp_LPBwthRsp(435,10866
+
+compat/dsp.o,93
+‰‹J‰H‹J‰HJ‰H‹J‰H4,2872
+‰‹J‰H‹J‰H‹R‰PƒD$‹D$;D$¾‹D$DD$¾‹D$4,2872
+
+compat/equation.c,2230
+#define 	DTR	55,1426
+#define 	PI	56,1496
+  PLUS,66,1682
+  MINUS,67,1704
+  UNARY_PLUS,68,1727
+  UNARY_MINUS,69,1753
+  MULTIPLY,70,1780
+  DIVIDE,71,1805
+  POW,72,1830
+  AND,73,1860
+  OR,74,1881
+  NOT,75,1901
+  XOR,76,1921
+  SIN,82,2053
+  COS,83,2082
+  TAN,84,2111
+  ASIN,85,2140
+  ACOS,86,2171
+  ATAN,87,2202
+  SINH,88,2233
+  COSH,89,2258
+  TANH,90,2283
+  EXP,91,2308
+  ASINH,92,2338
+  ACOSH,93,2365
+  ATANH,94,2392
+  ABS,95,2419
+  SQRT,96,2442
+  LOG,97,2467
+  LOG10,98,2490
+  SIGN,99,2517
+  DUPLICATE,100,2542
+  LEFT_PAREN,102,2630
+  RIGHT_PAREN,103,2644
+}	Operator;104,2659
+#define		LN_MAXREAL	119,2898
+#define		MAXREAL	120,2923
+#define		MINREAL	121,2949
+typedef	double		Operand;124,2977
+static	Operand value,126,3003
+static	Operand value, value1;126,3003
+  OPERATOR,130,3050
+  FUNCTION,131,3062
+  OPERAND,132,3074
+  DELIMITER,133,3085
+  END_OF_EXPR134,3098
+}	TType;135,3112
+  ASSIGN139,3138
+}	Delimiter;140,3147
+  TType	type;144,3179
+    Operator operator;147,3206
+    Operand operand;148,3229
+    Delimiter delimiter;149,3250
+  } val;150,3275
+}	Token;151,3284
+#define		TOStype	163,3575
+#define		TOSisFUNCTION	164,3625
+#define		TOS	165,3690
+#define		EMPTY	166,3732
+#define		push_function(168,3752
+static char *input_buf;input_buf170,3797
+static Operand	operand_stack[operand_stack172,3822
+static int	operand_sp;173,3864
+static Operator	operator_stack[operator_stack175,3888
+static int	operator_sp;176,3932
+static int	err_flag;178,3957
+static int	charCount,179,3978
+static int	charCount, oldCharCount;179,3978
+int strdiff(187,4063
+int expr(194,4220
+static void push_operator(409,9748
+static void push_operand(419,9899
+static Operator pop_operator(428,10044
+static Operand pop_operand(439,10203
+static int precedence(450,10352
+static void evaluate(481,10852
+static Token get_token(647,14842
+static int ispunctuation(833,19786
+static void get_text(856,20147
+static int isdigit_or_dot(900,21169
+static void skip_space(908,21276
+static char get_byte(925,21479
+static char peek_byte(935,21605
+void init_equation(940,21656
+void free_equation(945,21683
+int equation(950,21739
+static void fatal_error(1017,23156
+void Eq_DumpSymbolTable(1031,23339
+
+compat/equation.h,26
+#define		STACK_SIZE	2,17
+
+compat/generic.h,1412
+  int	size;14,148
+  int	*v;v15,160
+} genericIntV_t, *genericIntV_Pt;genericIntV_Pt16,211
+  int	size;19,263
+  double	*v;v20,275
+} genericDoubleV_t, *genericDoubleV_Pt;genericDoubleV_Pt21,334
+  int	size;24,392
+  genericDoubleV_Pt dv_P;26,454
+} genericDoubleVectors_t, *genericDoubleVectors_Pt;genericDoubleVectors_Pt27,482
+  int	size;30,552
+  char	**v;v31,564
+} genericStringV_t, *genericStringV_Pt;genericStringV_Pt32,626
+  int	i;35,683
+  long	l;36,692
+  float	f;37,702
+  double	d;38,713
+  char	c;39,725
+  char	*s;s40,735
+  char	**s_A;s_A41,746
+  dcx_t	x;42,760
+  VOIDPTR	v;43,771
+  genericIntV_t iv;44,784
+  genericDoubleV_t dv;45,804
+  genericDoubleVectors_t dvv;46,827
+  genericStringV_t sv;47,857
+} generic_t, *generic_Pt;generic_Pt48,880
+#define GEN_TYPE_NONE 50,907
+#define GEN_TYPE_INT 51,931
+#define GEN_TYPE_LONG 52,954
+#define GEN_TYPE_FLOAT 53,978
+#define GEN_TYPE_DOUBLE 54,1003
+#define GEN_TYPE_CHAR 55,1029
+#define GEN_TYPE_STRING 56,1053
+#define GEN_TYPE_STRING_A 57,1079
+#define GEN_TYPE_COMPLEX 58,1107
+#define GEN_TYPE_VOID_PTR 59,1135
+#define GEN_TYPE_INT_VECTOR 60,1163
+#define GEN_TYPE_DOUBLE_VECTOR 61,1235
+#define GEN_TYPE_STRING_VECTOR 62,1312
+#define GEN_TYPE_BOOLEAN 63,1389
+#define GEN_TYPE_ENUM 65,1508
+#define GEN_TYPE_VARIABLE_USAGE 67,1624
+#define GEN_TYPE_SYMBOL_TABLE 71,1806
+#define GEN_TYPE_DOUBLE_VECTOR_OF_VECTORS 72,1869
+
+compat/graphID.h,440
+#define graphID_h 6,244
+  unsigned val;10,304
+  short type;11,320
+} gr_Id_t, *gr_Id_Pt;gr_Id_Pt12,334
+enum GR_Type 14,357
+enum GR_Type {GR_ID_NO_VAL=GR_ID_NO_VAL14,357
+enum GR_Type {GR_ID_NO_VAL=0, GR_ID_NO_TYPE=14,357
+enum GR_Type {GR_ID_NO_VAL=0, GR_ID_NO_TYPE=0, GR_ID_TERM_TYPE,14,357
+  GR_ID_NODE_TYPE,15,421
+  GR_ID_NODE_TYPE, GR_ID_CKTID_TYPE,15,421
+  GR_ID_SUBCKT_TYPE,16,459
+  GR_ID_SUBCKT_TYPE, GR_ID_TOP_TYPE16,459
+
+compat/in_interp.c,124
+int In_Ipoltn(25,351
+void In_Cspline(58,1066
+void In_Csplint(111,2157
+void floatHunt(156,2984
+void doubleHunt(215,3878
+
+compat/in_interp.o,40
+‹D$,D$2,1797
+‹D$,‰D$$ë‹D$$ë2,1797
+
+compat/Makefile,11
+SRCS 5,71
+
+compat/ml.c,3639
+#define MAXIT 78,2353
+#define EULER 79,2373
+#define FPMIN 80,2410
+#define MACHEPS 81,2432
+#define CHECK_TEMP_DOUBLE_P1(100,2714
+#define CHECK_TEMP_DOUBLE_P(102,2813
+#define CHECK_TEMP_INT_P(104,2909
+static  double *mlTemp_Double_P mlTemp_Double_P107,2995
+static  int mlTemp_Double_size 108,3035
+static  double *mlTemp_Double_P1 mlTemp_Double_P1109,3071
+static  int mlTemp_Double_size1 110,3112
+static  int *mlTemp_Int_P mlTemp_Int_P111,3149
+static  int mlTemp_Int_size 112,3183
+int *Mlib_INewVec(Mlib_INewVec130,3445
+void Mlib_IFreeVec(139,3602
+integerm_t Mlib_INewMat(150,3746
+integerm_t Mlib_INewArray(170,4144
+void Mlib_IFreeArray(196,4731
+void Mlib_IFreeMat(208,4902
+void Mlib_ITypeVec(220,5098
+dcxm_t Mlib_CNewMat(278,6861
+dcxmv_t Mlib_CNew3DMat(301,7219
+void Mlib_CFree3DMat(330,7745
+dcxsmv_t Mlib_CNewSparse3DMat(345,8035
+void Mlib_CFreeSparse3DMat(368,8461
+void Mlib_CFreeMat(387,8784
+dcxv_t Mlib_CNewVec(399,8955
+void Mlib_CFreeVec(409,9121
+void Mlib_CCopyMat(421,9266
+void Mlib_CCopyVec(439,9569
+dcx_t Mlib_CMult(458,9801
+void Mlib_CAddMat(477,10016
+void Mlib_CSubMat(500,10415
+void Mlib_CSubVec(523,10812
+void Mlib_CScalVec(545,11155
+double Mlib_CMagVec(559,11353
+double Mlib_CMaxVec(583,11746
+dcx_t	Mlib_CInfNormVec(605,12138
+void Mlib_ConjTransp(627,12462
+void Mlib_CScalMat(650,12864
+void Mlib_CMultMat(677,13358
+void Mlib_CMultMatV(725,14249
+void Mlib_CMultVec(774,15248
+void Mlib_CMultVecRec(819,16054
+void Mlib_CMultVecRecTrans(865,16896
+void Mlib_CInv(912,17772
+void Mlib_CInvV(986,19306
+void Mlib_CExpGL(1078,21412
+void Mlib_CExp(1139,22727
+void Mlib_CTypeMat(1187,24855
+void Mlib_CType3DMat(1221,25666
+void Mlib_CFprint3DMat(1255,26484
+void Mlib_CFprintMat(1312,27750
+void Mlib_CTypeVec(1370,29048
+void Mlib_CFprintVec(1395,29594
+void Mlib_CElementFlip(1440,30554
+#define FCABS2(1477,32177
+#define SWAP(1478,32233
+void Mlib_CReduce(1480,32288
+#undef SWAP1538,33752
+#undef FCABS21539,33764
+void Mlib_CLUdcomp(1550,34033
+void Mlib_CLUsolve(1654,36315
+doublem_t Mlib_DNewMat(1698,37284
+doublemv_t Mlib_DNew3DMat(1721,37656
+doublemm_t Mlib_DNew4DMat(1749,38239
+dcxmm_t Mlib_CNew4DMat(1786,39040
+doublev_t Mlib_DNewVec(1822,39855
+void Mlib_DFreeMat(1832,40006
+void Mlib_DFree3DMat(1844,40185
+void Mlib_DFree4DMat(1857,40400
+void Mlib_FFree4DMat(1872,40646
+void Mlib_DFreeVec(1886,40875
+void Mlib_DTypeMat(1898,41041
+void Mlib_DTypeVec(1934,42731
+void Mlib_DFprintMat(1978,44121
+void Mlib_DFprintVec(2027,45140
+double Mlib_DVecxVec(2065,45866
+double Mlib_DMagVec(2085,46105
+void Mlib_DSubVec(2102,46372
+void Mlib_DCopyPartVec(2119,46657
+void Mlib_DCopyVec(2136,46998
+void Mlib_DScalxVec(2149,47200
+void Mlib_DMatxVec(2165,47416
+void Mlib_DInv(2188,47691
+void LUDcmp(2228,48433
+void LUBackSubst(2301,49717
+double Mlib_DLog10(2335,50307
+floatv_t Mlib_FNewVec(2351,50561
+void Mlib_FFreeVec(2362,50714
+floatm_t Mlib_FNewMat(2375,50887
+void Mlib_FFreeMat(2397,51238
+floatmv_t Mlib_FNew3DMat(2411,51408
+void Mlib_FFree3DMat(2438,51975
+floatmm_t Mlib_FNew4DMat(2452,52178
+charm_t Mlib_CharNewMat(2494,53097
+void Mlib_CharFreeMat(2517,53439
+integermv_t Mlib_INew3DMat(2530,53601
+integermm_t Mlib_INew4DMat(2559,54123
+void Mlib_IFree3DMat(2593,54863
+void Mlib_IFree4DMat(2606,55083
+double expint(2616,55265
+#undef MAXIT2683,56404
+#undef MACHEPS2684,56417
+#undef FPMIN2685,56432
+#undef EULER2686,56445
+void IAddToList(2697,56737
+void IFreeList(2718,57238
+void ml_Init(2737,57600
+void ml_CleanUp(2747,57753
+void ml_ResizeTempDouble_P(2754,57907
+void ml_ResizeTempDouble_P1(2761,58083
+void ml_ResizeTempInt_P(2767,58263
+
+compat/ml.h,43
+#define Mlib_H12,131
+#define	TINY	26,397
+
+compat/ml.o,304
+‰‹J‰H‹J‰HJ‰H‹J‰H8,1461
+‰‹J‰H‹J‰H‹R‰PƒD$‹D$;D$ |¯ƒD$‹D$8,1461
+‰‹J‰H‹J‰HJ‰H‹J‰H9,1552
+‰‹J‰H‹J‰H‹R‰PƒD$‹D$;D$|ÅƒÄÃƒì‹D$ÝD$D$ÝD$9,1552
+‰‹J‰H‹J‰H‹R‰PƒD$‹D$;D$|ÅƒÄÃƒì‹D$ÝD$ÝD$,ÞÉÝD$$ÝD$4ÞÉÞéÝ$ÝD$D$$ÝD$4ÞÉÞéÝ$ÝD$9,1552
+‹D$H;D$H10,3265
+
+compat/mltypes.h,2564
+#define mltypes_h 7,75
+  float	re,10,113
+  float	re, im;10,113
+} cx_t, *cx_Pt;cx_Pt11,129
+  double	re,14,163
+  double	re, im;14,163
+} dcx_t, *dcx_Pt;dcx_Pt15,180
+typedef float *floatv_t,floatv_t17,199
+typedef float *floatv_t, **floatm_t,floatm_t17,199
+typedef float *floatv_t, **floatm_t, ***floatmv_t,floatmv_t17,199
+typedef float *floatv_t, **floatm_t, ***floatmv_t, ****floatmm_t;floatmm_t17,199
+typedef double *doublev_t,doublev_t18,265
+typedef double *doublev_t, **doublem_t,doublem_t18,265
+typedef double *doublev_t, **doublem_t, ***doublemv_t,doublemv_t18,265
+typedef double *doublev_t, **doublem_t, ***doublemv_t, ****doublemm_t;doublemm_t18,265
+typedef cx_t *cxv_t,cxv_t19,336
+typedef cx_t *cxv_t, **cxm_t,cxm_t19,336
+typedef cx_t *cxv_t, **cxm_t, ***cxmv_t;cxmv_t19,336
+typedef dcx_t *dcxv_t,dcxv_t20,377
+typedef dcx_t *dcxv_t, **dcxm_t,dcxm_t20,377
+typedef dcx_t *dcxv_t, **dcxm_t, ***dcxmv_t,dcxmv_t20,377
+  ***dcxsmv_t,dcxsmv_t21,422
+  ***dcxsmv_t, ****dcxmm_t;dcxmm_t21,422
+typedef int *integerv_t,integerv_t22,477
+typedef int *integerv_t, **integerm_t,integerm_t22,477
+typedef int *integerv_t, **integerm_t, ***integermv_t,integermv_t22,477
+typedef int *integerv_t, **integerm_t, ***integermv_t, ****integermm_t;integermm_t22,477
+typedef char *charv_t,charv_t23,549
+typedef char *charv_t, **charm_t,charm_t23,549
+typedef char *charv_t, **charm_t, ***charmv_t,charmv_t23,549
+typedef char *charv_t, **charm_t, ***charmv_t, ****charmm_t;charmm_t23,549
+typedef struct gurnt temp_dstruct;29,683
+typedef struct gurnt 30,718
+  int	size;31,741
+  short	matInUse,32,753
+    vecInUse;33,771
+  double 	 **mat;mat34,785
+  double   *vec;vec35,803
+  temp_dstruct *next,next36,820
+    *prior;prior37,842
+}delement;delement38,854
+typedef struct zweedot temp_cstruct;40,866
+typedef struct zweedot 41,903
+  int	size;42,928
+  short	matInUse,43,940
+    vecInUse;44,958
+  dcx_t	**mat;mat45,972
+  dcx_t    *vec;vec46,987
+  temp_cstruct *next,next47,1004
+    *prior;prior48,1026
+}celement;celement49,1038
+typedef struct thingy temp_istruct;51,1050
+typedef struct thingy 52,1086
+  int	size;53,1110
+  int	matInUse,54,1122
+    vecInUse;55,1138
+  int		**mat;mat56,1152
+  int		*vec;vec57,1166
+  temp_istruct *next,next58,1179
+    *prior;prior59,1201
+}ielement;ielement60,1213
+typedef struct int_link_list_struct 66,1267
+  int	x;67,1305
+  struct int_link_list_struct *next,next68,1314
+    *prior;prior69,1351
+}int_link_list_t, *int_link_list_Pt;int_link_list_Pt70,1363
+
+compat/standard.h,394
+typedef void *VOIDPTR;VOIDPTR3,18
+typedef const void *CONST_VOIDPTR;CONST_VOIDPTR5,42
+#define PI	8,89
+#define TWOPI	11,123
+#define RAD2DEG	12,152
+#define TRUE	13,183
+#define FALSE	14,199
+#define REALLYSMALL	15,216
+#define MAX_NAME_LEN	16,244
+#define MAX_STRING_LEN	17,270
+#define HASH_SIZE 18,298
+#define	IN55,1585
+#define OUT56,1596
+#define INOUT57,1608
+#define SHARED58,1622
+
+compat/st.c,1260
+int coercionBits 29,569
+static st_Table_Pt  tnt_P 37,770
+expression_Pt expressionList_head 39,805
+#define	TNT_SIZE 46,977
+#define NAMES 52,1042
+  char    *name;name55,1075
+  int	    num;56,1092
+} types[types57,1107
+int Hash(72,1442
+st_Entry_Pt LookupSym(89,1648
+st_Entry_Pt AddSym(117,2297
+st_Table_Pt St_NewTable(145,2841
+void St_DelTable(208,4178
+void St_CleanUpTable(248,5005
+void St_ListTable(302,6275
+void St_ListTableFree(340,7071
+static int SCompare(357,7388
+void St_SListTable(368,7601
+void St_SListTableFree(387,7959
+int St_GetSym(397,8176
+int St_DefSym(421,8605
+void FreeGval(452,9188
+int St_ReplSym(482,9596
+int St_DelSym(519,10286
+int St_MarkSym(563,11064
+st_Table_Pt St_GetTable(593,11575
+int St_ReadSym(619,12078
+void St_ReadSymFile(809,15765
+int St_CheckEmpty(837,16237
+int St_CheckAllMarked(867,16844
+void St_WriteSymFile(900,17477
+int St_GetSymAsInt(1010,19554
+int St_GetSymAsLong(1046,20205
+int St_GetSymAsBoolean(1095,21197
+int St_GetSymAsChar(1147,22296
+int St_GetSymAsFloat(1196,23323
+int St_GetSymAsDouble(1237,24111
+int St_GetSymAsString(1274,24794
+int St_GetSymAsVector(1337,26147
+int St_GetCount(1378,27015
+void St_DelAllSym(1388,27175
+int strcmpCI(1413,27605
+void strcpyCareFul(1432,27941
+
+compat/st.h,2467
+#define ST_MAX_VECTOR_LENGTH 8,66
+typedef struct usageIdStruct 61,2108
+  int     val,62,2139
+    type;70,2453
+  char	*tableName;tableName73,2569
+  char	*name;name78,2801
+  struct usageIdStruct *next_P;next_P81,2957
+} usageId_t, *usageId_Pt;usageId_Pt84,3122
+#define USAGE_ID_OPTIONS_TYPE	88,3230
+#define USAGE_ID_NO_TYPE	90,3312
+#define USAGE_ID_TERM_TYPE	91,3351
+#define USAGE_ID_ELEMENT_TYPE	92,3394
+#define USAGE_ID_SYMBOL_TABLE	93,3440
+#define USAGE_ID_ANALYSIS_TYPE	94,3475
+typedef struct sweep_str{sweep_str101,3564
+  double	initial,102,3590
+    final,103,3610
+    step,104,3621
+    current;105,3631
+  int	used;106,3677
+  int	sequence;107,3721
+  usageId_t id;109,3788
+  struct sweep_str	*next_sweep;next_sweep113,3943
+} sweep_t, *sweep_Pt;sweep_Pt114,4011
+typedef struct expression_str{expression_str124,4179
+  char *expression;expression125,4210
+  double	current;126,4253
+  int	used;127,4313
+  int	sequence;129,4412
+  usageId_t id;131,4479
+  *next_expression;next_expression135,4606
+} expression_t, *expression_Pt;expression_Pt136,4662
+typedef struct sweep_expression_str 141,4766
+    expression_t regular_expression;143,4815
+    sweep_t swp_expression;144,4852
+  } expression_to_be_evaluated;145,4880
+  struct sweep_expression_str *next_expression_to_be_evaluated;next_expression_to_be_evaluated146,4912
+} sweep_exp_t, *sweep_exp_Pt;sweep_exp_Pt147,4976
+typedef	struct st_EntryStruct 160,5293
+  char	name[name162,5326
+  int		type,163,5378
+    allocHere;164,5417
+  struct st_EntryStruct *next_P;next_P166,5496
+  generic_t	gval;167,5560
+  usageId_Pt  usage_P;168,5605
+  int         marker;170,5695
+} st_Entry_t, *st_Entry_Pt;st_Entry_Pt171,5758
+  char	name[name179,5840
+  int		size,181,5893
+    entryCt;182,5951
+  st_Entry_Pt	*tab_A;tab_A183,6010
+} st_Table_t, *st_Table_Pt;st_Table_Pt185,6074
+#define ST_COULDNT_COERCE 187,6103
+#define ST_SYM_READ_FMT_ERR 188,6132
+#define ST_AT_EOF	189,6163
+#define	ST_SYM_FOUND	190,6188
+#define ST_OK	191,6215
+#define ST_SYM_NOT_FOUND 192,6236
+#define ST_NULL_TABLE	193,6266
+#define ST_MAX_INPUT_LEN 195,6295
+#define ST_ALLOW_STRING_TO_INT 197,6339
+#define ST_ALLOW_STRING_TO_FLOAT 198,6377
+#define ST_ALLOW_STRING_TO_BOOLEAN 199,6417
+#define ST_ALLOW_STRING_TO_CHAR 200,6459
+#define ST_ALLOW_INT_TO_STRING 202,6499
+#define ST_ALLOW_FLOAT_TO_STRING 203,6537
+#define ST_ALLOW_CHAR_TO_STRING 204,6577
+#define ST_ALLOW_FLOAT_TO_INT 206,6617
+
+compat/st.o,69
+t#ƒt#4,1192
+t#ƒøt,ëg‹D$‰$èüÿÿÿëY‹D$‰$èüÿÿÿëK‹D$ ‰$è$4,1192
+
+compat/stuff.h,23
+#define stuff_h 9,306
+
+elements/create_dummy_elem.cc,4473
+elem_vector[elem_vector7,133
+elem_vector[elem_vector8,179
+elem_vector[elem_vector9,219
+elem_vector[elem_vector10,259
+elem_vector[elem_vector11,299
+elem_vector[elem_vector12,341
+elem_vector[elem_vector13,379
+elem_vector[elem_vector14,418
+elem_vector[elem_vector15,456
+elem_vector[elem_vector16,502
+elem_vector[elem_vector17,535
+elem_vector[elem_vector18,577
+elem_vector[elem_vector19,632
+elem_vector[elem_vector20,676
+elem_vector[elem_vector21,720
+elem_vector[elem_vector22,765
+elem_vector[elem_vector23,802
+elem_vector[elem_vector24,839
+elem_vector[elem_vector25,882
+elem_vector[elem_vector26,927
+elem_vector[elem_vector27,972
+elem_vector[elem_vector28,1017
+elem_vector[elem_vector29,1062
+elem_vector[elem_vector30,1102
+elem_vector[elem_vector31,1143
+elem_vector[elem_vector32,1184
+elem_vector[elem_vector33,1226
+elem_vector[elem_vector34,1266
+elem_vector[elem_vector35,1307
+elem_vector[elem_vector36,1349
+elem_vector[elem_vector37,1392
+elem_vector[elem_vector38,1435
+elem_vector[elem_vector39,1476
+elem_vector[elem_vector40,1524
+elem_vector[elem_vector41,1573
+elem_vector[elem_vector42,1609
+elem_vector[elem_vector43,1643
+elem_vector[elem_vector44,1681
+elem_vector[elem_vector45,1723
+elem_vector[elem_vector46,1766
+elem_vector[elem_vector47,1803
+elem_vector[elem_vector48,1841
+elem_vector[elem_vector49,1886
+elem_vector[elem_vector50,1926
+elem_vector[elem_vector51,1966
+elem_vector[elem_vector52,2007
+elem_vector[elem_vector53,2051
+elem_vector[elem_vector54,2090
+elem_vector[elem_vector55,2130
+elem_vector[elem_vector56,2171
+elem_vector[elem_vector57,2207
+elem_vector[elem_vector58,2244
+elem_vector[elem_vector59,2285
+elem_vector[elem_vector60,2332
+elem_vector[elem_vector61,2381
+elem_vector[elem_vector62,2419
+elem_vector[elem_vector63,2460
+elem_vector[elem_vector64,2500
+elem_vector[elem_vector65,2538
+elem_vector[elem_vector66,2576
+elem_vector[elem_vector67,2610
+elem_vector[elem_vector68,2644
+elem_vector[elem_vector69,2684
+elem_vector[elem_vector70,2724
+elem_vector[elem_vector71,2765
+elem_vector[elem_vector72,2806
+elem_vector[elem_vector73,2846
+elem_vector[elem_vector74,2887
+elem_vector[elem_vector75,2929
+elem_vector[elem_vector76,2969
+elem_vector[elem_vector77,3010
+elem_vector[elem_vector78,3048
+elem_vector[elem_vector79,3086
+elem_vector[elem_vector80,3124
+elem_vector[elem_vector81,3166
+elem_vector[elem_vector82,3214
+elem_vector[elem_vector83,3256
+elem_vector[elem_vector84,3298
+elem_vector[elem_vector85,3338
+elem_vector[elem_vector86,3379
+elem_vector[elem_vector87,3419
+elem_vector[elem_vector88,3460
+elem_vector[elem_vector89,3498
+elem_vector[elem_vector90,3536
+elem_vector[elem_vector91,3574
+elem_vector[elem_vector92,3616
+elem_vector[elem_vector93,3664
+elem_vector[elem_vector94,3713
+elem_vector[elem_vector95,3755
+elem_vector[elem_vector96,3797
+elem_vector[elem_vector97,3835
+elem_vector[elem_vector98,3874
+elem_vector[elem_vector99,3913
+elem_vector[elem_vector100,3950
+elem_vector[elem_vector101,3984
+elem_vector[elem_vector102,4025
+elem_vector[elem_vector103,4070
+elem_vector[elem_vector104,4115
+elem_vector[elem_vector105,4163
+elem_vector[elem_vector106,4205
+elem_vector[elem_vector107,4249
+elem_vector[elem_vector108,4295
+elem_vector[elem_vector109,4344
+elem_vector[elem_vector110,4392
+elem_vector[elem_vector111,4441
+elem_vector[elem_vector112,4491
+elem_vector[elem_vector113,4544
+elem_vector[elem_vector114,4598
+elem_vector[elem_vector115,4642
+elem_vector[elem_vector116,4690
+elem_vector[elem_vector117,4736
+elem_vector[elem_vector118,4781
+elem_vector[elem_vector119,4828
+elem_vector[elem_vector120,4868
+elem_vector[elem_vector121,4913
+elem_vector[elem_vector122,4960
+elem_vector[elem_vector123,4997
+elem_vector[elem_vector124,5035
+elem_vector[elem_vector125,5077
+elem_vector[elem_vector126,5116
+elem_vector[elem_vector127,5153
+elem_vector[elem_vector128,5191
+elem_vector[elem_vector129,5229
+elem_vector[elem_vector130,5268
+elem_vector[elem_vector131,5311
+elem_vector[elem_vector132,5351
+elem_vector[elem_vector133,5393
+elem_vector[elem_vector134,5432
+elem_vector[elem_vector135,5473
+elem_vector[elem_vector136,5515
+elem_vector[elem_vector137,5550
+elem_vector[elem_vector138,5587
+elem_vector[elem_vector139,5628
+elem_vector[elem_vector140,5669
+elem_vector[elem_vector141,5710
+
+elements/element_headers.h,54
+#define e_headers_h 8,119
+#define ELEM_TYPES 10,142
+
+elements/Makefile,10
+PWD 3,21
+
+elements/makefile.list,12
+SRCS 8,138
+
+elements/mkheaders.sh,291
+COUNT=9,235
+    let COUNT=11,262
+#define e_headers_h 25,497
+    echo "#include \""$ELEM".h\"" >> element_headers.h;h33,625
+COUNT=53,1066
+    ELEMTEMP=55,1093
+    let COUNT=57,1212
+    ELEMTEMP=74,1491
+    echo "  new_elem = new "$ELEMTEMP"(iname);" >> create_element.cc;cc76,1603
+
+lib/libanalysis.a,1184
+from 1292,555399
+been 1293,555471
+Context 1295,555534
+Hint:Hint1304,555716
+routines 1305,555788
+concrete 1306,555856
+use 1307,555926
+setting 1308,556001
+track 1309,556073
+from 1448,753119
+been 1449,753191
+Context 1451,753254
+Hint:Hint1460,753436
+routines 1461,753508
+concrete 1462,753576
+use 1463,753646
+setting 1464,753721
+track 1465,753793
+from 1664,1044951
+been 1665,1045023
+Context 1667,1045086
+Hint:Hint1676,1045268
+routines 1677,1045340
+concrete 1678,1045408
+use 1679,1045478
+setting 1680,1045553
+track 1681,1045625
+from 2511,1547863
+been 2512,1547935
+Context 2514,1547998
+Hint:Hint2523,1548180
+routines 2524,1548252
+concrete 2525,1548320
+use 2526,1548390
+setting 2527,1548465
+track 2528,1548537
+from 3260,2029811
+been 3261,2029883
+Context 3263,2029946
+Hint:Hint3272,2030128
+routines 3273,2030200
+concrete 3274,2030268
+use 3275,2030338
+setting 3276,2030413
+track 3277,2030485
+Total 4461,2506143
+Number 4463,2506179
+System 4465,2506211
+from 4481,2507775
+been 4482,2507847
+Context 4484,2507910
+Hint:Hint4493,2508092
+routines 4494,2508164
+concrete 4495,2508232
+use 4496,2508302
+setting 4497,2508377
+track 4498,2508449
+
+lib/libcompat.a,21
+Undefined 123,53075
+
+lib/libio.a,129
+LIST 39,31217
+element 261,122325
+Simple 263,122361
+Sanity 264,122405
+Usage:Usage553,280215
+$$1082,368512
+d	1088,368736
+
+lib/libnetwork.a,930
+G	1665,10062508
+F:F4816,12785304
+r:r6220,13917824
+H	8293,16192916
+j 8330,16193476
+B 9558,17399412
+n	10502,18534124
+b10512,18534300
+Invaid 13473,22083265
+RR19601,27042808
+n19603,27042840
+c:c19678,27044056
+$	23672,30641560
+d23678,30641624
+u	28347,32930877
+B	29107,33151077
+RR37029,39540500
+n37031,39540532
+c:c37106,39541748
+Q 38958,40505000
+Precomputation 43488,44564329
+Read 43499,44564425
+Precomputation 43817,44754909
+Read 43820,44754953
+Precomputation 43875,44824089
+Precomputation 43878,44824133
+Precomputation 43998,44879017
+Read 44000,44879057
+Precomputation 44097,44947369
+Precomputation 44100,44947413
+Precomputation 44370,45127329
+Read 44373,45127389
+Precomputation 44467,45212353
+Read 44471,45212421
+Precomputation 44515,45260633
+Precomputation 44518,45260677
+Precomputation 44549,45308977
+Precomputation 44552,45309021
+Terminal 44601,45367753
+Parameter 44603,45367953
+
+inout/an_arith.c,428
+#define hypot(18,272
+int An_Op_REAL(24,393
+int An_Op_DB20(47,908
+int An_Op_DB10(73,1510
+int An_Op_rad2deg(98,2026
+int An_Op_IMAG(129,2616
+int An_Op_CONJ(153,3134
+int An_Op_ABS(179,3754
+int An_Op_MAG(218,4767
+int An_Op_PRINPHASE(242,5308
+int An_Op_CONTPHASE(272,6005
+int An_Op_ADD(302,6678
+int An_Op_SUB(355,8046
+int An_Op_MULT(408,9412
+int An_Op_DIV(460,10724
+int An_Op_RECIP(511,11990
+int An_Op_NOOP(555,13075
+
+inout/an_dsp_op.c,399
+int An_Op_SMPLTIME(24,406
+int An_Op_SWEEPFREQ(58,1179
+int An_Op_LPBWFRQ(83,1768
+int An_Op_MAKESWEEP(114,2665
+int An_Op_MAKETIME(146,3502
+int An_Op_SMPLCVT(177,4185
+int An_Op_SWEEPCVT(207,4964
+int An_Op_ZEROPAD(236,5779
+int An_Op_GETLAST2N(277,6827
+int An_Op_FFT(321,7879
+int An_Op_INVFFT(383,9328
+int An_Op_CCONV(451,11079
+int An_Op_RECT2POLAR(520,12983
+int An_Op_POLAR2RECT(545,13599
+
+inout/an_math_op.c,73
+int An_Op_MINLMT(22,328
+int An_Op_MAXLMT(50,993
+int An_Op_SUM(80,1672
+
+inout/an_misc_op.c,351
+int An_Op_STRIPX(25,323
+int An_Op_SCALEX(51,885
+int An_Op_LAST(104,2153
+int An_Op_REPEAT(150,3453
+int An_Op_GETBIN(189,4571
+int An_Op_PACK(285,7269
+int An_Op_CAT(400,9857
+int An_Op_Resize_and_Copy(456,11098
+int An_Op_APPEND(485,11673
+int An_Op_PUSH(645,15164
+int An_Op_XY2CX(673,15731
+int An_Op_CX2XY(701,16411
+int An_Op_SYSTEM(728,16923
+
+inout/an_net_op.cc,158
+int An_Op_VT(26,504
+int An_Op_IT(74,1465
+int An_Op_UT(134,2746
+int An_Op_XT(191,3993
+int An_Op_VF(249,5221
+int An_Op_IF(300,6232
+int An_Op_XF(364,7587
+
+inout/an_optbl.c,96
+an_OpTbl_t an_OpTbl[an_OpTbl14,168
+int An_LookupOpNum(183,9391
+int An_LookupOpName(199,9714
+
+inout/an_optbl_net.cx,693
+{ "vt",	CAP_OP_VT,1,0
+{ "vt",	CAP_OP_VT,	ONE_ARG,1,0
+{ "vt",	CAP_OP_VT,	ONE_ARG,	TRUE,1,0
+{ "it",	CAP_OP_IT,3,113
+{ "it",	CAP_OP_IT,	TWO_ARG,3,113
+{ "it",	CAP_OP_IT,	TWO_ARG,	TRUE,3,113
+{ "ut",	CAP_OP_UT,5,227
+{ "ut",	CAP_OP_UT,	TWO_ARG,5,227
+{ "ut",	CAP_OP_UT,	TWO_ARG,	TRUE,5,227
+{ "xt",	CAP_OP_XT,7,341
+{ "xt",	CAP_OP_XT,	TWO_ARG,7,341
+{ "xt",	CAP_OP_XT,	TWO_ARG,	TRUE,7,341
+{ "vf",	CAP_OP_VF,9,455
+{ "vf",	CAP_OP_VF,	ONE_ARG,9,455
+{ "vf",	CAP_OP_VF,	ONE_ARG,	TRUE,9,455
+{ "if",	CAP_OP_IF,11,568
+{ "if",	CAP_OP_IF,	TWO_ARG,11,568
+{ "if",	CAP_OP_IF,	TWO_ARG,	TRUE,11,568
+{ "xf",	CAP_OP_XF,13,682
+{ "xf",	CAP_OP_XF,	TWO_ARG,13,682
+{ "xf",	CAP_OP_XF,	TWO_ARG,	TRUE,13,682
+
+inout/an_op_util.c,219
+double An_LinInterpPoint(29,685
+void An_LinInterpVec(69,1450
+dcx_t An_LinInterpCPoint(83,1745
+void An_LinInterpCVec(130,2594
+void An_CopyTimebase(145,2889
+int An_CompareTimebase(159,3143
+void An_Promote(188,3848
+
+inout/an_output.c,904
+#define OUTNUMFORM 19,329
+#define OUTNUMFORM 21,363
+static capOutReq_t *stack[stack24,400
+char *thisRequestName;thisRequestName25,431
+int stackDepth;26,454
+void An_CalcError(32,558
+int TypecheckOneArg(99,2101
+capOutReq_t *Pop(Pop108,2349
+capOutReq_t *Peek(Peek125,2747
+int GetOutReqVariable(142,3096
+int UpdateOutReqVariable(158,3404
+void FreeOutReq(172,3665
+capOutReq_t *ReadFile(ReadFile208,4457
+int WriteObj(366,8081
+void checkarg(478,10513
+int An_Op_WATCH(492,10709
+int An_Op_PLOT(589,13034
+int An_Op_READ(686,15170
+int An_COPY(697,15312
+static void Push(748,16616
+long ObjType2ArgType(759,16760
+static void PrintType(806,17759
+static void Typecheck(883,19601
+static int DoOneRequest(909,20191
+int An_initWatch(1004,22395
+int An_updateWatch(1029,22935
+int An_closeWatch(1035,22992
+int An_DoOutput(1042,23034
+int An_DoEndOutput(1066,23486
+int An_Op_WRITE(1095,24016
+
+inout/gnuplot.c,85
+#define GNUPLOT_COMMAND 13,183
+#define GNUPLOT_COMMAND 16,290
+void gnuplot(20,338
+
+inout/init_clean.cc,1313
+st_Table_Pt capOptionsT_P 25,484
+char *env_freeda_home;env_freeda_home36,804
+char *env_freeda_library;env_freeda_library37,827
+char *env_freeda_projects;env_freeda_projects38,853
+char *env_freeda_path;env_freeda_path39,880
+char *env_freeda_bin;env_freeda_bin40,903
+char *env_freeda_simulator;env_freeda_simulator41,925
+char *env_freeda_elements;env_freeda_elements42,953
+char *env_freeda_documentation;env_freeda_documentation43,980
+char *env_freeda_web_documentation;env_freeda_web_documentation44,1012
+char *env_freeda_browser;env_freeda_browser45,1048
+char spiceTitle[spiceTitle47,1075
+char inputFilename[inputFilename48,1148
+char outputFilename[outputFilename49,1181
+char plotFilename[plotFilename50,1215
+FILE* input_F;52,1280
+FILE* output_F;53,1295
+FILE* plotlist_F;54,1311
+spice_t spiceTable;56,1358
+int NoFreqPoints 60,1408
+int NoTimePoints 61,1430
+doublev_t FreqV_P 62,1452
+doublev_t TimeV_P 63,1478
+void Init(65,1505
+double* allocFreqV_P(134,3695
+void freeFreqV_P(142,3839
+double* allocTimeV_P(151,3991
+void freeTimeV_P(159,4135
+void minorCleanUp(168,4236
+void majorCleanUp(176,4360
+void SpiceDefault(215,5450
+void setUpEnvironmentVariablesCommon(265,7426
+int setUpEnvironmentVariables(287,8040
+void sanityCheck(329,9506
+void processCommandLine(386,10830
+
+inout/init_clean.o,29
+Sanity error found,30,38673
+
+inout/Makefile,11
+SRCS 5,73
+
+inout/oper.h,5333
+   int rank;6,54
+   dcxmv_t   dcxmv;7,67
+   } s_dcxmv_t, *s_dcxmv_t_Pt;s_dcxmv_t_Pt8,87
+   int rank;11,136
+   dcxm_t   dcxm;12,149
+   } s_dcxm_t, *s_dcxm_t_Pt;s_dcxm_t_Pt13,167
+   int rank;16,213
+   doublem_t   dm;17,226
+   } s_dm_t, *s_dm_t_Pt;s_dm_t_Pt18,245
+	gr_Id_t		tid;21,287
+	gr_Id_t		nid;22,302
+	gr_Id_t		eid;23,317
+	short		opType;24,332
+	char		*s;s25,348
+	int		i;26,359
+	double		d;27,368
+	dcx_t		dcx;28,380
+	doublev_t	dv;29,393
+	s_dm_t		s_dm;30,408
+	dcxv_t		dcxv;31,423
+	s_dcxm_t        s_dcxm;32,438
+	s_dcxmv_t       s_dcxmv;33,463
+	int		(*func)func34,489
+} capOutObj_t, *capOutObj_Pt;capOutObj_Pt35,506
+typedef struct capOutReqStruct 40,586
+	int		type;41,619
+	int		protect;42,654
+	capOutObj_t	obj;44,730
+	int		size;45,770
+	doublev_t	x;46,819
+	char 		*xName,xName48,893
+			*objName;objName49,937
+	struct capOutReqStruct *next;next51,982
+} capOutReq_t, *capOutReq_Pt;capOutReq_Pt52,1034
+typedef int (*ifunc)ifunc200,6600
+#define MAX_NO_OF_ARGS	201,6624
+	char	*name;name203,6666
+	int	opConst,204,6679
+		argCt,205,6693
+		retVal;206,6702
+	ifunc	func;207,6712
+	int	argMask[argMask208,6725
+        int     opPrecedence;209,6755
+} an_OpTbl_t;211,6824
+#define GET_OPERATOR_NAME(215,6870
+#define OPERATOR_PRECEDENCE(216,6943
+#define NO_ARG	219,7026
+#define ONE_ARG	220,7044
+#define ONE_ARG_RESULT_POINTER	221,7063
+#define ONE_OR_TWO_ARG 222,7102
+#define TWO_ARG	223,7130
+#define TWO_ARG_RESULT_POINTER	224,7149
+#define THREE_ARG	225,7188
+#define FOUR_ARG	226,7208
+#define	VAR_ARG	227,7227
+#define INT_ARG_TYPE	232,7281
+#define DOUBLE_ARG_TYPE	233,7315
+#define	DCX_ARG_TYPE	234,7352
+#define REAL_ARG_TYPE	235,7386
+#define NUM_ARG_TYPE	236,7421
+#define STRING_ARG_TYPE	238,7456
+#define DOUBLEV_ARG_TYPE	240,7494
+#define DCXV_ARG_TYPE	241,7531
+#define VECTOR_ARG_TYPE	242,7566
+#define	REAL_SV_ARG_TYPE	243,7603
+#define NUM_SV_ARG_TYPE	244,7675
+#define	DCX_SV_ARG_TYPE	245,7745
+#define	DOUBLEM_ARG_TYPE	246,7782
+#define DOUBLEMV_ARG_TYPE	247,7819
+#define DCXM_ARG_TYPE	248,7857
+#define DCXMV_ARG_TYPE	249,7892
+#define TERM_ARG_TYPE	251,7929
+#define NODE_ARG_TYPE	252,7964
+#define EDGE_ARG_TYPE	253,7999
+#define FILE_ARG_TYPE	255,8035
+#define	VAR_ARG_TYPE	256,8070
+#define FILENAME_ARG_TYPE	257,8104
+#define ANY_ARG_TYPE	259,8143
+#define	NO_ARG_TYPE	260,8177
+#define GEN_TYPE_OUTREQ_LIST 263,8213
+#define CAP_OBJ_NONEXISTENT 266,8312
+#define CAP_OBJ_TERM 267,8342
+#define CAP_OBJ_NODE 268,8365
+#define CAP_OBJ_EDGE 269,8388
+#define CAP_OBJ_DATAFILE 271,8412
+#define CAP_OBJ_FILENAME 272,8440
+#define CAP_OBJ_VAR 274,8469
+#define CAP_OBJ_OPER 276,8493
+#define CAP_OBJ_INT 278,8519
+#define CAP_OBJ_DOUBLE 279,8543
+#define CAP_OBJ_DCX 280,8570
+#define CAP_OBJ_DOUBLEV 281,8594
+#define CAP_OBJ_DCXV 282,8622
+#define CAP_OBJ_STRING 283,8647
+#define CAP_OBJ_DOUBLEM 285,8675
+#define CAP_OBJ_DOUBLEMV 286,8703
+#define CAP_OBJ_DCXM 287,8732
+#define CAP_OBJ_DCXMV 288,8757
+#define CAP_OBJ_FUNC 290,8784
+#define CAP_OP_NONE	298,8967
+#define CAP_OP_DUP	299,8989
+#define CAP_OP_GET	300,9011
+#define CAP_OP_PUT	301,9033
+#define CAP_OP_PULL 302,9055
+#define CAP_OP_PUSH 303,9082
+#define CAP_OP_CAT 304,9109
+#define CAP_OP_STRIPX	306,9136
+#define CAP_OP_PACK	307,9161
+#define CAP_OP_APPEND	308,9184
+#define CAP_OP_SYSTEM	311,9211
+#define CAP_OP_CRT_OUT	312,9236
+#define CAP_OP_WRITE	313,9262
+#define CAP_OP_PLOT	314,9286
+#define CAP_OP_READ	315,9309
+#define CAP_OP_VT 317,9333
+#define CAP_OP_IT 318,9355
+#define CAP_OP_UT 319,9377
+#define CAP_OP_XT 320,9399
+#define CAP_OP_VF 322,9422
+#define CAP_OP_IF 323,9444
+#define CAP_OP_XF 324,9466
+#define CAP_OP_REAL 326,9489
+#define CAP_OP_IMAG 327,9513
+#define CAP_OP_MAG 328,9537
+#define CAP_OP_CONTPHASE 329,9560
+#define CAP_OP_PRINPHASE 330,9589
+#define CAP_OP_CONJ 331,9618
+#define CAP_OP_XY2CX 332,9642
+#define CAP_OP_CX2XY 333,9667
+#define CAP_OP_SCALEX 334,9692
+#define CAP_OP_RECIP 336,9719
+#define CAP_OP_NEG 337,9744
+#define CAP_OP_DB 338,9767
+#define CAP_OP_DB10 339,9789
+#define CAP_OP_RAD2DEG 340,9813
+#define CAP_OP_DEG2RAD 341,9840
+#define CAP_OP_ABS 342,9867
+#define CAP_OP_MINLMT 343,9890
+#define CAP_OP_MAXLMT 344,9916
+#define CAP_OP_ADD 346,9943
+#define CAP_OP_SUB 347,9966
+#define CAP_OP_MULT 348,9989
+#define CAP_OP_DIV 349,10013
+#define CAP_OP_DIFF 351,10037
+#define CAP_OP_DERIV 352,10061
+#define CAP_OP_SUM 353,10086
+#define CAP_OP_INTEG 354,10109
+#define CAP_OP_SMPLTIME 355,10134
+#define CAP_OP_SWEEPFREQ 356,10162
+#define CAP_OP_SMPLCVT 357,10191
+#define CAP_OP_SWEEPCVT 358,10218
+#define CAP_OP_MAKETIME 359,10246
+#define CAP_OP_MAKESWEEP 360,10274
+#define CAP_OP_REPEAT 361,10303
+#define CAP_OP_GETBIN 362,10329
+#define CAP_OP_IMPULSE 363,10355
+#define CAP_OP_FIMPULSE 364,10382
+#define CAP_OP_FFT 366,10411
+#define CAP_OP_INVFFT 367,10434
+#define CAP_OP_SCONV 368,10460
+#define CAP_OP_CCONV 369,10485
+#define CAP_OP_UPCCONV 370,10510
+#define CAP_OP_FCONV 371,10537
+#define CAP_OP_LAST 372,10562
+#define CAP_OP_RECT2POLAR 373,10586
+#define CAP_OP_POLAR2RECT 374,10616
+#define CAP_OP_ZEROPAD 375,10646
+#define CAP_OP_GETLAST2N 376,10673
+#define CAP_OP_LPBWFRQ 378,10703
+#define CAP_OP_IPD 379,10730
+#define CAP_OP_BIPD 380,10753
+#define CAP_OP_IPDINFO 381,10777
+#define CAP_OP_IPD_TM 382,10804
+
+inout/parser_functions.cc,3298
+char yylvalStr[yylvalStr29,663
+*lastNumberAsText;lastNumberAsText30,732
+char buf[buf31,751
+int tokType;35,803
+char thisId[thisId36,866
+thisElementType[thisElementType37,926
+thisElementName[thisElementName38,986
+thisModelName[thisModelName39,1046
+thisVariableName[thisVariableName40,1102
+*thisOutputName,thisOutputName41,1163
+thisModelType[thisModelType42,1180
+*sweepId;sweepId43,1211
+int usageType,44,1246
+int usageType,thisElementLevel;44,1246
+int usageVal;45,1341
+char *usageTableName;usageTableName46,1402
+char thisParent[thisParent47,1459
+char thisSubCkt[thisSubCkt48,1518
+char *lastText;lastText49,1586
+char *printHeader[printHeader51,1603
+int countV;52,1665
+int anType,53,1677
+int anType, spSyn,53,1677
+int anType, spSyn, isCurrent,53,1677
+int anType, spSyn, isCurrent, isVoltage;53,1677
+generic_t globalGval;55,1719
+sweep_Pt sweepList_head 58,1779
+int	  globalType;59,1808
+double	  sweepInitial_temp,60,1826
+double	  sweepInitial_temp, sweepFinal_temp,60,1826
+double	  sweepInitial_temp, sweepFinal_temp, sweepStep_temp;60,1826
+gr_Id_t thisTid;62,1888
+gr_Id_t thisNid;63,1928
+gr_Id_t thisTermList[thisTermList65,1965
+capOutReq_t *thisOutReqList=thisOutReqList66,2030
+int thisTermCount,68,2097
+thisListCount,69,2142
+nameIndex,70,2195
+thisLevel;71,2239
+double doubleVector[doubleVector73,2286
+char *stringVector_P[stringVector_P74,2379
+int vectorType 77,2508
+parameter_string_t   parameterList[parameterList79,2541
+int thisParameter;80,2603
+int noVectorElements 82,2623
+st_Table_t *thisSymT_P;thisSymT_P84,2710
+char inputBuf[inputBuf86,2801
+char *inputBufp inputBufp88,2861
+int lineNo 89,2922
+char tc 91,2967
+int sequence 92,3005
+gr_Id_t polyList[polyList97,3216
+int 	listType;99,3289
+double poly_coeff[poly_coeff103,3412
+int	number_poly_coeffs,104,3453
+polydimension;105,3510
+int	noElementsInList;107,3574
+void InitScan(123,4236
+int yyerror(131,4377
+void SymAssgnInt(137,4432
+void SymAssgnDouble(145,4568
+void SymAssgnString(153,4713
+void ClearOutReqList(162,4907
+void InitOutReqList(185,5328
+void AppendOutReqList(193,5527
+void AppendOutReqOperator(205,5910
+void AppendOutReqString(227,6568
+void DumpOutReqList(242,6890
+void SaveOutReqList(309,8892
+char *MakeSequence(MakeSequence318,9150
+void ErrMsg(328,9441
+void AddParameterUsage(408,11526
+void AddSymbolTableUsage(445,12388
+void AddAnalysisUsage(479,13153
+void AddVariableUsage(517,14048
+void DumpTable(548,14808
+void VariableIncorrect(681,18223
+void initElement(691,18422
+void checkLevel(702,18750
+void checkModel(737,19599
+void closeElement(776,20729
+void insertPolyParam(814,21776
+void initAnalysis(830,22340
+void closeAnalysis(837,22502
+int setupModels(854,22936
+void setItemParam(916,24591
+void EditParams(1024,27434
+void replaceElemParam(1100,29474
+void EditItemParams(1121,30079
+void replaceAnalysisParam(1194,32073
+Element* ConstrPrim(1213,32612
+int AddSubCkt(1287,34563
+gr_Id_t getTermNamed(1312,35383
+gr_Id_t getElemNamed(1327,35657
+gr_Id_t newTerm(1340,35931
+gr_Id_t newElem(1352,36296
+int popCircuit(1362,36543
+int pushCircuit(1368,36631
+void setupCircuits(1383,36956
+void setTermX(1397,37178
+void setTermY(1404,37339
+void setTermZ(1411,37527
+void setReference(1417,37674
+int Coerce(1428,37874
+
+inout/parser_functions.o,21
+'%s' table,41,19669
+
+inout/parserGlobals.h,29
+#define parserGlobals_h2,24
+
+inout/parser.h,416
+#define SPICE_TITLE_LEN 15,379
+#define MAX_TOK_LEN 16,449
+#define TERM_UNDEFINED 18,551
+#define GR_MAX_CONN	19,577
+#define YYMAXDEPTH 21,639
+#define MAX_SPICE_COMMAND_TOKENS 22,661
+#define INPUT_BUF_SIZE 23,698
+#define ST_COULDNT_COERCE 24,726
+#define ST_SYM_READ_FMT_ERR 25,755
+#define BUFSIZE1 26,786
+#define EOFTOKEN 28,834
+# define PRINTMAX 30,855
+  char s[s105,3139
+} parameter_string_t;106,3166
+
+inout/report.c,63
+void report(13,326
+void sepLine(39,872
+void newLine(47,1114
+
+inout/report.h,245
+#define report_h8,223
+enum ReportType 16,478
+enum ReportType {LOGFILE,LOGFILE16,478
+enum ReportType {LOGFILE, MESSAGE,16,478
+enum ReportType {LOGFILE, MESSAGE, WARNING,16,478
+enum ReportType {LOGFILE, MESSAGE, WARNING, FATAL}FATAL16,478
+
+inout/spice.h,3465
+#define SPICE_H13,229
+#define SPICE_SOURCE_SIN	14,245
+#define SPICE_SOURCE_PULSE	15,272
+#define SPICE_SOURCE_EXP	16,301
+#define SPICE_SOURCE_PWL	17,328
+#define SPICE_SOURCE_SFFM	18,355
+#define OPTIONS_DEFAULT_DEFL	20,384
+#define OPTIONS_DEFAULT_DEFW	21,421
+#define OPTIONS_DEFAULT_DEFAD	22,458
+#define OPTIONS_DEFAULT_DEFAS	23,490
+#define OPTIONS_DEFAULT_TNOM	24,522
+#define OPTIONS_DEFAULT_NUMDGT	25,554
+#define OPTIONS_DEFAULT_CPTIME	26,587
+#define OPTIONS_DEFAULT_LIMPTS	27,623
+#define OPTIONS_DEFAULT_ITL1	28,658
+#define OPTIONS_DEFAULT_ITL2	29,690
+#define OPTIONS_DEFAULT_ITL4	30,722
+#define OPTIONS_DEFAULT_ITL5	31,754
+#define OPTIONS_DEFAULT_RELTOL	32,788
+#define OPTIONS_DEFAULT_TRTOL	33,825
+#define OPTIONS_DEFAULT_ABSTOL	34,859
+#define OPTIONS_DEFAULT_CHGTOL	35,897
+#define OPTIONS_DEFAULT_VNTOL	36,937
+#define OPTIONS_DEFAULT_PIVREL	37,973
+#define OPTIONS_DEFAULT_GMIN	38,1011
+#define OPTIONS_DEFAULT_DIGFREQ 40,1048
+#define OPTIONS_DEFAULT_DIGDRVF 41,1086
+#define OPTIONS_DEFAULT_DIGDRVZ 42,1120
+#define OPTIONS_DEFAULT_DIGOVRDRV 43,1158
+#define OPTIONS_DEFAULT_DIGIOLVL 44,1194
+#define OPTIONS_DEFAULT_DIGMNTYMX 45,1229
+#define OPTIONS_DEFAULT_DIGMNTYSCALE 46,1265
+#define OPTIONS_DEFAULT_DIGTYMXSCALE 47,1306
+#define OPTIONS_DEFAULT_TNOM 48,1347
+#define OPTIONS_DEFAULT_WIDTH 49,1379
+  int NUNODS,58,1482
+    NCNODS,59,1496
+    NUMNOD,60,1508
+    NUMEL,61,1520
+    DIODES,62,1531
+    BJTS,63,1543
+    JFETS,64,1553
+    MFETS,65,1564
+    GASFETS,66,1575
+    NUMTEM,67,1588
+    ICVFLG,68,1600
+    JTRFLG,69,1612
+    JACFLG,70,1624
+    INOISE,71,1636
+    NOGO,72,1648
+    NSTOP,73,1658
+    NTTAR,74,1669
+    NTTBR,75,1680
+    NTTOV,76,1691
+    IFILL,77,1702
+    IOPS,78,1713
+    PERSPA,79,1723
+    NUMTTP,80,1735
+    NUMRTP,81,1747
+    NUMNIT,82,1759
+    MEMUSE,83,1771
+    MAXMEM,84,1783
+    COPYKNT;85,1795
+  double   READIN,86,1808
+    SETUP,87,1827
+    DCSWEEP,88,1838
+    BIASPNT,89,1851
+    MATSOL,90,1864
+    ACAN,91,1876
+    TRANAN,92,1886
+    OUTPUT,93,1898
+    LOAD,94,1910
+    OVERHEAD,95,1920
+    TOTAL_JOB_TIME;96,1934
+  int	   echo;101,2083
+  double	   gmin;102,2098
+} spice_t;103,2116
+#define SPICE_ANALYSIS_TRANSIENT	107,2156
+#define SPICE_ANALYSIS_BIAS_POINT	108,2191
+#define SPTR_BACKWARD_EULER	119,2478
+#define SPTR_TRAPEZOIDAL	120,2532
+#define SPTR_GEAR_TWO	121,2583
+#define SPTR_INIT_ZEROT	127,2664
+#define	SPTR_INIT_NORM	130,2831
+#define SPTR_INIT_STV0	133,2971
+#define	SPTR_INIT_TRAN	135,3067
+#define	SPTR_INIT_PRDCT	137,3167
+#define	SPTR_INIT_INIT	139,3253
+#define	SPTR_INIT_OFF	142,3409
+#define MaximumNumberOfStateVariables	148,3540
+typedef struct spiceTran 152,3658
+  double SPTR_StartTime;153,3685
+  double SPTR_Time;154,3710
+  double SPTR_DeltaT;155,3775
+  double SPTR_StopTime;156,3824
+  double SPTR_PrintTimeStep;157,3886
+  double SPTR_PrintSkipTime;158,3950
+  double SPTR_MaxTimeStep;159,4017
+  double SPTR_Tolerance;160,4080
+  double SPTR_OldDeltaT[SPTR_OldDeltaT162,4108
+  double SPTR_ThermlVoltge;165,4190
+  int	 SPTR_IntOrd;166,4265
+  int	 SPTR_IntMethod;167,4322
+  int	 SPTR_NoIterations;168,4376
+  int	 SPTR_NoForwardTimeSteps;169,4435
+  int	 SPTR_NoReverseTimeSteps;170,4499
+  double SPTR_AnalysisTime;171,4563
+} spiceTran_t;175,4641
+struct OptionTable{OptionTable180,4695
+  int IntegrationType;182,4716
+  double RELTOL;183,4739
+  double ABSTOL;184,4756
+  double CHGTOL;185,4773
+  double h;186,4790
+
+inout/tr2_parse.lex,2302
+#define	MAX_FILENAME_LEN 30,583
+#define IMPL_NAME_LEN 31,652
+#define MAX_SPICE_STRING_LEN 32,718
+#define MAX_SPICE_LINE_LEN 33,780
+#define SPICE_TITLE_LEN 34,840
+#define MAX_INCLUDE_DEPTH 36,896
+YY_BUFFER_STATE include_stack[include_stack37,926
+FILE* include_files[include_files38,976
+int include_stack_mylineno[include_stack_mylineno39,1016
+int include_stack_ptr 40,1063
+int no_print_line 41,1090
+#define RET(43,1138
+#define MIN(45,1173
+#undef RET48,1228
+#define RET(49,1239
+  static int	thisDepth 60,1640
+  int     	idIndex 62,1705
+#undef YY_INPUT97,2558
+#define YY_INPUT(98,2574
+#define PRINT_LINE 110,2912
+int yywrap(123,3111
+expon	137,3358
+			++mylineno;mylineno146,3570
+	        yylval.dval dval210,6073
+	        lastNumberAsText 211,6132
+	        yylval.dval dval216,6231
+	        lastNumberAsText 217,6290
+	        yylval.dval dval222,6389
+	        lastNumberAsText 223,6447
+	        yylval.dval dval228,6546
+	        lastNumberAsText 229,6604
+	        yylval.dval dval234,6717
+	        lastNumberAsText 235,6775
+	        yylval.dval dval240,6874
+	        lastNumberAsText 241,6931
+	        yylval.dval dval246,7032
+	        lastNumberAsText 247,7089
+	        yylval.dval dval252,7188
+	        lastNumberAsText 253,7245
+	        yylval.dval dval258,7344
+	        lastNumberAsText 259,7402
+<*>{lf}"+"	{ ++mylineno;mylineno358,10025
+<*>{lf}"*"	{ ++mylineno;mylineno361,10064
+		  ++mylineno;mylineno364,10157
+		  ++mylineno;mylineno367,10234
+		   include_stack[include_stack381,10632
+		   include_stack_mylineno[include_stack_mylineno382,10691
+		   yyin 383,10750
+		   include_files[include_files386,10843
+		   mylineno 388,10953
+		   include_stack[include_stack395,11179
+		   include_stack_mylineno[include_stack_mylineno396,11238
+		   char* libstring;399,11339
+		   libstring 400,11361
+		   yyin 405,11557
+		   include_files[include_files411,11757
+		   mylineno 413,11867
+void copy_yytext(437,12332
+void copy_yytext_string(460,12838
+void copy_yytext_to_white(503,13715
+double copy_yytext_return_base(534,14380
+int PrintCurrentLine(571,15196
+int PrintTextPointer(611,16041
+int ParseMessage(638,16584
+void ParseWarning(655,16942
+int ParseError(666,17141
+int PCleanUpFLEX(680,17450
+void str2lower(687,17561
+
+inout/variables.c,470
+int	variableSequence;21,290
+void v_addSweep(33,548
+double v_addExpression(88,2048
+void v_updateExpressionIds(140,3417
+void v_evaluateExpressions(162,4013
+int v_evaluateOneExpression(186,4698
+void v_updateSweepIds(213,5455
+void v_dumpSweeps(230,5896
+void v_dumpExpressions(250,6396
+void v_resetSweeps(275,7040
+void v_freeExpressions(288,7259
+void v_freeSweeps(306,7612
+void dumpUsage(324,7899
+int v_setupNextSweep(401,9692
+void v_updateVariables(433,10418
+
+network/ADInterface.cc,632
+bool ADInterface::SVWSstatus 5,102
+int ADInterface::aux_size 6,140
+double * ADInterface::x 7,172
+double * ADInterface::f 8,204
+ADInterface::ADInterface(10,237
+ADInterface::~ADInterface(19,517
+void ADInterface::allocSVWS(30,664
+void ADInterface::initializeAD(46,990
+void ADInterface::initializeAD(53,1157
+void ADInterface::initializeAD(61,1382
+void ADInterface::svTran(133,3514
+void ADInterface::deriv_svTran(182,4729
+void ADInterface::svHB_timeX(255,6793
+void ADInterface::svHB_getx(279,7360
+void ADInterface::svHB(300,7864
+void ADInterface::deriv_svHB(351,8982
+DenseDoubleVector ADInterface::getDelayVec(430,11405
+
+network/ADInterface.h,1043
+#define ADInterface_h 5,158
+typedef Sacado::Fad::DFad<double> AD;19,410
+class ADInterface 21,449
+  inline double getCurrentTime(ADInterface::getCurrentTime46,1097
+  unsigned my_nstates;ADInterface::my_nstates64,1684
+  DenseIntVector var,ADInterface::var65,1707
+  DenseIntVector var, dvar,ADInterface::dvar65,1707
+  DenseIntVector var, dvar, d2var,ADInterface::d2var65,1707
+  DenseIntVector var, dvar, d2var, t_var;ADInterface::t_var65,1707
+  DenseDoubleVector delay;ADInterface::delay66,1749
+  int d2const,ADInterface::d2const69,1814
+  int d2const, delconst;ADInterface::delconst69,1814
+  static double *x,ADInterface::x72,1904
+  static double *x, *f;ADInterface::f72,1904
+  static int aux_size;ADInterface::aux_size75,1967
+  bool taped;ADInterface::taped78,2050
+  int num_indep_ADvars,ADInterface::num_indep_ADvars79,2064
+  int num_indep_ADvars, num_dep_ADvars;ADInterface::num_dep_ADvars79,2064
+  static bool SVWSstatus;ADInterface::SVWSstatus82,2159
+  double currentTime;ADInterface::currentTime90,2384
+
+network/Circuit.cc,908
+ElementManager* Circuit::the_EM 4,69
+Circuit::Circuit(6,141
+Circuit::~Circuit(29,626
+unsigned Circuit::addElement(48,977
+void Circuit::removeElement(70,1538
+void Circuit::connect(87,1949
+Element* Circuit::getElement(102,2316
+Element* Circuit::getElement(116,2687
+void Circuit::setFirstElement(130,2986
+Element* Circuit::nextElement(136,3101
+unsigned Circuit::addTerminal(152,3533
+void Circuit::removeTerminal(166,3879
+void Circuit::setRefTerm(184,4319
+Terminal* Circuit::getTerminal(195,4496
+Terminal* Circuit::getTerminal(204,4720
+Terminal* Circuit::nextTerminal(213,4899
+void Circuit::check(222,5051
+void Circuit::init(235,5289
+void Circuit::checkReferences(256,5736
+void Circuit::checkTerms(317,7439
+void Circuit::expand(330,7753
+void Circuit::delUser(349,8180
+void Circuit::setConnection(355,8246
+Terminal* Circuit::getConnect(366,8508
+unsigned Circuit::getConnectIndex(372,8635
+
+network/Circuit.h,1694
+#define Circuit_h 6,151
+struct ltunsigned13,285
+  bool operator(15,305
+typedef std::map<unsigned,unsigned21,405
+typedef std::map<unsigned, Element*Element21,405
+typedef std::map<unsigned, Element*, ltunsigned> ElementMap;21,405
+typedef std::map<unsigned,unsigned22,466
+typedef std::map<unsigned, Terminal*Terminal22,466
+typedef std::map<unsigned, Terminal*, ltunsigned> TerminalMap;22,466
+class Circuit 24,530
+  inline unsigned getNumberOfElements(Circuit::getNumberOfElements56,1434
+  inline void setFirstTerminal(Circuit::setFirstTerminal80,2064
+  inline unsigned getNumberOfTerminals(Circuit::getNumberOfTerminals89,2250
+  void addXinstance(Circuit::addXinstance111,2957
+  inline bool isSubcircuit(Circuit::isSubcircuit124,3213
+  inline void addUser(Circuit::addUser130,3325
+  inline int getNumberOfUsers(Circuit::getNumberOfUsers139,3479
+  inline unsigned getNumberOfConnections(Circuit::getNumberOfConnections148,3677
+  TerminalVector ref_terms;Circuit::ref_terms162,4111
+  ElemFlag elem_mask;Circuit::elem_mask168,4254
+  static ElementManager * the_EM;Circuit::the_EM170,4277
+  Element* last_element;Circuit::last_element173,4374
+  TerminalMap term_set;Circuit::term_set177,4471
+  ElementMap elem_set;Circuit::elem_set180,4527
+  ElementMap::iterator current_element_it;Circuit::current_element_it183,4628
+  TerminalMap::iterator current_terminal_it;Circuit::current_terminal_it186,4751
+  ElementVector subckt_list;Circuit::subckt_list193,4968
+  bool flattened;Circuit::flattened196,5051
+  TerminalVector connect_term;Circuit::connect_term204,5273
+  bool subcircuit;Circuit::subcircuit208,5404
+  int used_by;Circuit::used_by211,5478
+
+network/CircuitManager.cc,639
+CircuitManager *the_CM the_CM4,59
+CircuitManager* CircuitManager::cm 6,122
+CircuitManager::CircuitManager(8,166
+CircuitManager::~CircuitManager(16,321
+CircuitManager* CircuitManager::getCircuitManager(25,515
+Circuit* CircuitManager::getCircuit(34,627
+Circuit* CircuitManager::getCircuit(48,995
+Circuit* CircuitManager::getSubCircuit(54,1108
+Circuit* CircuitManager::createCircuit(65,1414
+void CircuitManager::deleteCircuit(76,1662
+void CircuitManager::check(91,2024
+void CircuitManager::init(108,2331
+unsigned CircuitManager::push(128,2717
+unsigned CircuitManager::pop(152,3219
+Circuit* CircuitManager::getCurrent(162,3380
+
+network/CircuitManager.h,453
+#define CircuitManager_h 5,99
+typedef std::vector<Circuit*> CircuitVector;10,168
+class CircuitManager12,214
+  inline unsigned getNumberOfCircuits(CircuitManager::getNumberOfCircuits37,818
+  static CircuitManager* cm;CircuitManager::cm64,1413
+  Circuit* current_circuit;CircuitManager::current_circuit68,1528
+  CircuitVector circuit_list;CircuitManager::circuit_list71,1596
+  CircuitVector circuit_stack;CircuitManager::circuit_stack74,1671
+
+network/Circuit.o,53
+Ãƒì‹T$$‹D$ ‰Ñ)Á‰ÈÁøÁà‰D$‹D$ ‰D$‹DD$‹18,29243
+
+network/constants.cc,264
+const double zero 4,70
+const double one 5,94
+const double pi 8,195
+const double twopi 9,237
+const double deg2rad 10,267
+const double kBoltzman 12,322
+const double eCharge 14,381
+const double epsilon0 16,449
+const double mu0 18,517
+const double c0 20,579
+
+network/Element.cc,898
+Element::Element(3,22
+Element::~Element(26,554
+void Element::setNumTerms(37,795
+void Element::connect(44,951
+void Element::init(50,1049
+void Element::check(60,1328
+bool Element::checkConnect(74,1561
+bool Element::satisfies(86,1764
+unsigned Element::getNumberOfSecStates(95,1944
+unsigned Element::getExtraRC(103,2063
+void Element::getExtraRC(109,2210
+void Element::fillMNAM(115,2362
+void Element::fillMNAM(123,2522
+void Element::fillSourceV(130,2681
+void Element::setLastResult(137,2843
+void Element::getTimeInfo(144,3035
+void Element::getLocalRefIdx(151,3211
+void Element::setGroup(167,3764
+void Element::setNumberOfStates(184,4237
+void Element::svHB(189,4311
+void Element::deriv_svHB(195,4415
+void Element::svTran(201,4525
+void Element::deriv_svTran(207,4631
+void Element::svWav(213,4743
+void Element::deriv_svWav(219,4851
+DenseDoubleVector Element::getDelayVec(225,4965
+
+network/ElementData.cc,642
+ElementData::ElementData(3,26
+ElementData::~ElementData(17,395
+void ElementData::setRealI(28,576
+void ElementData::setRealI(35,759
+const DenseDoubleVector& ElementData::getRealI(42,947
+void ElementData::setRealU(48,1079
+void ElementData::setRealU(55,1261
+const DenseDoubleVector& ElementData::getRealU(62,1449
+void ElementData::setRealX(68,1581
+void ElementData::setRealX(75,1764
+const DenseDoubleVector& ElementData::getRealX(82,1952
+void ElementData::setPhasorI(88,2084
+const DenseComplexVector& ElementData::getPhasorI(95,2270
+void ElementData::setPhasorX(101,2405
+const DenseComplexVector& ElementData::getPhasorX(108,2591
+
+network/ElementData.h,387
+#define ElementData_h 5,123
+class ElementData10,195
+  unsigned numterms;ElementData::numterms54,1618
+  DenseDoubleVector * it_vv;ElementData::it_vv57,1670
+  DenseDoubleVector * ut_vv;ElementData::ut_vv59,1733
+  DenseDoubleVector * xt_vv;ElementData::xt_vv61,1823
+  DenseComplexVector * if_vv;ElementData::if_vv64,1888
+  DenseComplexVector * xf_vv;ElementData::xf_vv66,1959
+
+network/Element.h,1671
+#define Element_h 5,110
+typedef long unsigned ElemFlag;29,841
+  LINEAR ::LINEAR35,959
+  NONLINEAR ::NONLINEAR36,976
+  ONE_REF ::ONE_REF37,996
+  MULTI_REF ::MULTI_REF38,1014
+  TR_TIME_DOMAIN ::TR_TIME_DOMAIN39,1034
+  TR_FREQ_DOMAIN ::TR_FREQ_DOMAIN40,1059
+  SOURCE ::SOURCE41,1084
+  CONVOLUTION ::CONVOLUTION42,1101
+enum MNAMType 45,1126
+enum MNAMType {FREQ_DOMAIN,MNAMType::FREQ_DOMAIN45,1126
+enum MNAMType {FREQ_DOMAIN, TIME_DOMAIN}MNAMType::TIME_DOMAIN45,1126
+class Element 49,1244
+  inline unsigned getNumTerms(Element::getNumTerms71,1959
+  inline Terminal* getTerminal(Element::getTerminal83,2208
+  inline void setCircuit(Element::setCircuit90,2409
+  inline Circuit* getCircuit(Element::getCircuit97,2533
+  inline ElementData* getElemData(Element::getElemData110,2794
+  inline void noPropagate(Element::noPropagate138,3564
+  inline unsigned getNumberOfStates(Element::getNumberOfStates174,4830
+  int nx,Element::nx187,5142
+  int nx, ndx;Element::ndx187,5142
+  void setModelName(Element::setModelName206,5778
+  const char* getModelName(Element::getModelName211,5848
+  inline unsigned getTermCount(Element::getTermCount228,6252
+  inline void setFlags(Element::setFlags240,6626
+  Circuit* my_circuit;Element::my_circuit248,6750
+  bool black;Element::black252,6861
+  bool nopropagate;Element::nopropagate256,7027
+  unsigned my_nstates;Element::my_nstates259,7070
+  ElementData* elemdata;Element::elemdata264,7188
+  ElemFlag myflags;Element::myflags269,7348
+  unsigned numterms;Element::numterms276,7499
+  string model_name;Element::model_name280,7623
+typedef std::vector<Element*> ElementVector;285,7684
+
+network/ElementManager.cc,319
+ElementManager* ElementManager::em 9,196
+ElementManager::ElementManager(11,240
+ElementManager::~ElementManager(16,294
+ElementManager* ElementManager::getElementManager(22,388
+Element* ElementManager::createElement(29,498
+void ElementManager::printCatalog(45,896
+void ElementManager::printCatalogElement(194,5964
+
+network/ElementManager.h,115
+#define ElementManager_h 6,184
+class ElementManager12,272
+  static ElementManager* em;ElementManager::em30,730
+
+network/ElementManager.o,38
+ <HEAD><TITLE>fREEDA(fREEDA43,88064
+
+network/Element.o,49
+*** Warning: Should not call getDelayVec(2,5337
+
+network/GraphNode.cc,161
+unsigned GraphNode::next_id 3,24
+GraphNode::GraphNode(5,58
+GraphNode::~GraphNode(16,273
+void GraphNode::unlink(19,302
+GraphNode* GraphNode::getGNode(38,671
+
+network/GraphNode.h,418
+#define GraphNode_h 6,137
+class GraphNode 11,206
+  inline unsigned getId(GraphNode::getId14,255
+  inline void link(GraphNode::link25,428
+  inline unsigned getGraphNodeCount(GraphNode::getGraphNodeCount34,604
+  std::vector<GraphNode*> node_list;GraphNode::node_list44,793
+  unsigned node_idx;GraphNode::node_idx47,862
+  unsigned id;GraphNode::id50,906
+  static unsigned next_id;GraphNode::next_id52,941
+
+network/Instanciable.h,287
+#define Instanciable_h 6,170
+class Instanciable10,222
+  Instanciable(Instanciable::Instanciable13,252
+  ~Instanciable(Instanciable::~Instanciable18,321
+  inline string getInstanceName(Instanciable::getInstanceName21,371
+  string instance_name;Instanciable::instance_name28,484
+
+network/Makefile,11
+SRCS 5,54
+
+network/NetListItem.cc,413
+NetListItem::NetListItem(3,26
+NetListItem::~NetListItem(25,523
+void NetListItem::getParamSpec(49,1109
+ParamType NetListItem::askParamType(58,1313
+void NetListItem::getParamsFrom(73,1734
+void NetListItem::setParam(90,2173
+void NetListItem::getParamDesc(148,3940
+void NetListItem::setParam(300,7061
+bool NetListItem::isSet(320,7476
+bool NetListItem::isSet(332,7714
+void NetListItem::checkParams(339,7828
+
+network/NetListItem.h,1669
+#define NetListItem_h 6,141
+enum ParamType 26,894
+enum ParamType {TR_INT,TR_INT26,894
+enum ParamType {TR_INT, TR_LONG,26,894
+enum ParamType {TR_INT, TR_LONG, TR_FLOAT,26,894
+enum ParamType {TR_INT, TR_LONG, TR_FLOAT, TR_DOUBLE,26,894
+enum ParamType {TR_INT, TR_LONG, TR_FLOAT, TR_DOUBLE, TR_CHAR,26,894
+enum ParamType {TR_INT, TR_LONG, TR_FLOAT, TR_DOUBLE, TR_CHAR, TR_STRING,26,894
+	TR_COMPLEX,27,968
+	TR_COMPLEX, TR_BOOLEAN,27,968
+	TR_COMPLEX, TR_BOOLEAN, TR_INT_VECTOR,27,968
+	TR_COMPLEX, TR_BOOLEAN, TR_INT_VECTOR, TR_DOUBLE_VECTOR,27,968
+	TR_COMPLEX, TR_BOOLEAN, TR_INT_VECTOR, TR_DOUBLE_VECTOR, TR_INT_MATRIX,27,968
+  TR_DOUBLE_MATRIX}TR_DOUBLE_MATRIX28,1042
+#define DEFAULT_ADDRESS 30,1064
+struct ItemInfo 33,1170
+  const char* name;35,1189
+  const char* description;36,1233
+  const char* author;37,1293
+  const char* documentation;38,1341
+  const char* version;39,1394
+struct ParmInfo 43,1501
+  const char*      name;45,1520
+  const char*      comment;46,1572
+  ParamType  type;47,1642
+  bool       required;48,1693
+class NetListItem 52,1770
+  inline string getName(NetListItem::getName59,1917
+	inline string getDescription(NetListItem::getDescription64,1995
+	inline string getAuthor(NetListItem::getAuthor69,2085
+  inline string getDocumentation(NetListItem::getDocumentation74,2163
+  inline unsigned getNumberOfParams(NetListItem::getNumberOfParams85,2409
+  void ** paramvalue;NetListItem::paramvalue141,4110
+  ItemInfo* i_info;NetListItem::i_info147,4249
+  unsigned numparms;NetListItem::numparms154,4403
+  ParmInfo* param_desc;NetListItem::param_desc156,4458
+  bool* param_set;NetListItem::param_set158,4528
+
+network/Polynomial.cc,136
+Polynomial::Polynomial(3,25
+inline int Polynomial::getDimension(10,218
+AD Polynomial::findvalue(15,290
+AD Polynomial::subop(52,1067
+
+network/Polynomial.h,405
+#define Polynomial_h 2,21
+class Polynomial6,71
+  ~Polynomial(Polynomial::~Polynomial12,184
+  int contvoltvect_size Polynomial::contvoltvect_size24,395
+  int coeffvect_size Polynomial::coeffvect_size27,470
+  double* coefficient Polynomial::coefficient30,524
+  int f_internal,Polynomial::f_internal32,549
+  int f_internal,k_count;Polynomial::k_count32,549
+  AD value Polynomial::value34,616
+
+network/templates.cc,199
+_Select1st<_Select1st23,645
+_Select1st<pair<unsigned int const, Element *> >, ltunsigned,23,645
+_Select1st<_Select1st25,807
+_Select1st<pair<unsigned int const, Terminal *> >, ltunsigned,25,807
+
+network/templates.o,137
+Ã‹D$D$136,73483
+Ã‹D$Ãƒì,‹D$0‰$èüÿÿD$0‰$èüÿ136,73483
+Ã‹D$D$137,75667
+Ã‹D$Ãƒì,‹D$0‰$èüÿÿD$0‰$èüÿ137,75667
+LâL2487,337264
+
+network/Terminal.cc,155
+Terminal::Terminal(4,45
+Terminal::~Terminal(13,214
+bool Terminal::checkConnect(18,260
+void Terminal::setGroup(27,414
+void Terminal::propagate(52,1079
+
+network/TerminalData.h,578
+#define TerminalData_h 2,23
+class TerminalData6,77
+  TerminalData(TerminalData::TerminalData9,107
+  ~TerminalData(TerminalData::~TerminalData10,127
+  inline void setRealV(TerminalData::setRealV13,185
+  inline void setRealV(TerminalData::setRealV19,302
+  inline const DenseDoubleVector& getRealV(TerminalData::getRealV27,485
+  inline void setPhasorV(TerminalData::setPhasorV33,596
+  inline const DenseComplexVector& getPhasorV(TerminalData::getPhasorV40,752
+  DenseDoubleVector vt_v;TerminalData::vt_v47,870
+  DenseComplexVector vf_v;TerminalData::vf_v50,929
+
+network/Terminal.h,1351
+#define Terminal_h 2,19
+class Terminal 6,68
+  inline void attachElement(Terminal::attachElement14,198
+  inline void detachElement(Terminal::detachElement20,306
+  inline unsigned getNumberOfConnect(Terminal::getNumberOfConnect29,535
+  inline void setExtern(Terminal::setExtern35,650
+  inline bool isExternal(Terminal::isExternal41,749
+  inline void setRC(Terminal::setRC47,844
+  inline unsigned getRC(Terminal::getRC53,936
+  inline TerminalData* getTermData(Terminal::getTermData59,1024
+  inline unsigned getGroup(Terminal::getGroup68,1229
+  inline void noCheck(Terminal::noCheck79,1520
+  inline void setRef(Terminal::setRef86,1673
+  inline bool isRef(Terminal::isRef91,1731
+  inline void setX(Terminal::setX97,1843
+  inline double getX(Terminal::getX102,1895
+  inline void setY(Terminal::setY107,1950
+  inline double getY(Terminal::getY112,2002
+  inline void setZ(Terminal::setZ117,2057
+  inline double getZ(Terminal::getZ122,2109
+  unsigned my_group;Terminal::my_group130,2221
+  TerminalData* termdata;Terminal::termdata133,2266
+  unsigned myrow;Terminal::myrow136,2324
+  bool external;Terminal::external140,2441
+  double xpos,Terminal::xpos143,2485
+  double xpos, ypos,Terminal::ypos143,2485
+  double xpos, ypos, zpos;Terminal::zpos143,2485
+typedef std::vector<Terminal*> TerminalVector;148,2553
+
+containers.h,1158
+#define containers_h 4,74
+typedef std::complex<double> double_complex;24,442
+typedef Teuchos::SerialDenseVector<int,int30,663
+typedef Teuchos::SerialDenseVector<int,double> DenseDoubleVector;30,663
+typedef Teuchos::SerialDenseVector<int,int31,729
+typedef Teuchos::SerialDenseVector<int,int> DenseIntVector;31,729
+typedef Teuchos::SerialDenseVector<int,int32,789
+typedef Teuchos::SerialDenseVector<int,double_complex> DenseComplexVector;32,789
+typedef Epetra_Vector DistributedDoubleVector;35,903
+typedef Epetra_MultiVector DistributedDoubleMultiVector;36,950
+typedef std::vector<unsigned> UnsignedVector;39,1022
+typedef Epetra_CrsMatrix DoubleSparseColMatrix;45,1228
+typedef Epetra_SerialComm SerialCommunicator;46,1276
+typedef Epetra_Map ProcessorMap;47,1322
+typedef Teuchos::SerialDenseMatrix<int,int50,1407
+typedef Teuchos::SerialDenseMatrix<int,double> DoubleDenseMatrix;50,1407
+typedef Teuchos::SerialDenseMatrix<int,int51,1473
+typedef Teuchos::SerialDenseMatrix<int,int> IntDenseMatrix;51,1473
+typedef Teuchos::SerialDenseMatrix<int,int52,1533
+typedef Teuchos::SerialDenseMatrix<int,double_complex> ComplexDenseMatrix;52,1533
+
+freeda.h,102
+#define FREEDA_H 4,77
+const char* freeda_version=7,133
+Circuit* main_cir;11,233
+int maimed=12,252
+
+help.h,21
+#define help_h 2,15
+
+freeda.cc,97
+const char* freeda_version=27,590
+Circuit* main_cir;30,664
+int maimed 32,684
+int main(34,701
+
+help.cc,207
+using std::cout;18,399
+const char * fr_homepage 27,581
+void pCatalog(29,634
+void pCatalogElement(36,764
+void pHelpMessage(44,989
+void pVersion(66,1953
+void pLicence(78,2243
+void dumpOptions(109,3979
+
+lex.NPort_.c,6015
+#define  YY_INT_ALIGNED 4,
+#define yy_create_buffer 8,
+#define yy_delete_buffer 9,
+#define yy_flex_debug 10,
+#define yy_init_buffer 11,
+#define yy_flush_buffer 12,
+#define yy_load_buffer_state 13,
+#define yy_switch_to_buffer 14,
+#define yyin 15,
+#define yyleng 16,
+#define yylex 17,
+#define yylineno 18,
+#define yyout 19,
+#define yyrestart 20,
+#define yytext 21,
+#define yywrap 22,
+#define yyalloc 23,
+#define yyrealloc 24,
+#define yyfree 25,
+#define FLEX_SCANNER27,
+#define YY_FLEX_MAJOR_VERSION 28,
+#define YY_FLEX_MINOR_VERSION 29,
+#define YY_FLEX_SUBMINOR_VERSION 30,
+#define FLEX_BETA32,
+#define FLEXINT_H48,
+#define __STDC_LIMIT_MACROS 58,
+typedef int8_t flex_int8_t;62,
+typedef uint8_t flex_uint8_t;63,
+typedef int16_t flex_int16_t;64,
+typedef uint16_t flex_uint16_t;65,
+typedef int32_t flex_int32_t;66,
+typedef uint32_t flex_uint32_t;67,
+typedef signed char flex_int8_t;69,
+typedef short int flex_int16_t;70,
+typedef int flex_int32_t;71,
+typedef unsigned char flex_uint8_t;72,
+typedef unsigned short int flex_uint16_t;73,
+typedef unsigned int flex_uint32_t;74,
+#define INT8_MIN 78,
+#define INT16_MIN 81,
+#define INT32_MIN 84,
+#define INT8_MAX 87,
+#define INT16_MAX 90,
+#define INT32_MAX 93,
+#define UINT8_MAX 96,
+#define UINT16_MAX 99,
+#define UINT32_MAX 102,
+#define YY_USE_CONST112,
+#define YY_USE_CONST119,
+#define yyconst 125,
+#define yyconst127,
+#define YY_NULL 131,
+#define YY_SC_TO_UI(138,
+#define BEGIN 144,
+#define YY_START 150,
+#define YYSTATE 151,
+#define YY_STATE_EOF(154,
+#define YY_NEW_FILE 157,
+#define YY_END_OF_BUFFER_CHAR 159,
+#define YY_BUF_SIZE 168,
+#define YY_BUF_SIZE 170,
+#define YY_STATE_BUF_SIZE 176,
+#define YY_TYPEDEF_YY_BUFFER_STATE179,
+typedef struct yy_buffer_state *YY_BUFFER_STATE;YY_BUFFER_STATE180,
+#define EOB_ACT_CONTINUE_SCAN 187,
+#define EOB_ACT_END_OF_FILE 188,
+#define EOB_ACT_LAST_MATCH 189,
+    #define YY_LESS_LINENO(191,
+#define yyless(194,
+#define unput(207,
+#define YY_TYPEDEF_YY_SIZE_T210,
+typedef size_t yy_size_t;211,
+#define YY_STRUCT_YY_BUFFER_STATE215,
+struct yy_buffer_state216,
+	FILE *yy_input_file;yy_input_file218,
+	char *yy_ch_buf;yy_ch_buf220,
+	char *yy_buf_pos;yy_buf_pos221,
+	yy_size_t yy_buf_size;226,
+	int yy_n_chars;231,
+	int yy_is_our_buffer;237,
+	int yy_is_interactive;244,
+	int yy_at_bol;250,
+    int yy_bs_lineno;252,
+    int yy_bs_column;253,
+	int yy_fill_buffer;258,
+	int yy_buffer_status;260,
+#define YY_BUFFER_NEW 262,
+#define YY_BUFFER_NORMAL 263,
+#define YY_BUFFER_EOF_PENDING 274,
+static size_t yy_buffer_stack_top 280,
+static size_t yy_buffer_stack_max 281,
+static YY_BUFFER_STATE * yy_buffer_stack 282,
+#define YY_CURRENT_BUFFER 290,
+#define YY_CURRENT_BUFFER_LVALUE 297,
+static char yy_hold_char;300,
+static int yy_n_chars;301,
+int NPort_leng;302,
+static char *yy_c_buf_p yy_c_buf_p305,
+static int yy_init 306,
+static int yy_start 307,
+static int yy_did_buffer_switch_on_eof;312,
+#define YY_FLUSH_BUFFER 326,
+#define yy_new_buffer 336,
+#define yy_set_interactive(338,
+#define yy_set_bol(348,
+#define YY_AT_BOL(358,
+#define NPort_wrap(362,
+#define YY_SKIP_YYWRAP363,
+typedef unsigned char YY_CHAR;365,
+FILE *NPort_in NPort_in367,
+typedef int yy_state_type;369,
+int NPort_lineno 373,
+#define yytext_ptr 376,
+#define YY_DO_BEFORE_ACTION 386,
+#define YY_NUM_RULES 393,
+#define YY_END_OF_BUFFER 394,
+struct yy_trans_info397,
+	flex_int32_t yy_verify;399,
+	flex_int32_t yy_nxt;400,
+static yyconst flex_int16_t yy_accept[yy_accept402,
+static yyconst flex_int32_t yy_ec[yy_ec419,
+static yyconst flex_int32_t yy_meta[yy_meta451,
+static yyconst flex_int16_t yy_base[yy_base459,
+static yyconst flex_int16_t yy_def[yy_def476,
+static yyconst flex_int16_t yy_nxt[yy_nxt493,
+static yyconst flex_int16_t yy_chk[yy_chk543,
+static yy_state_type yy_last_accepting_state;593,
+static char *yy_last_accepting_cpos;yy_last_accepting_cpos594,
+int NPort__flex_debug 597,
+#define REJECT 602,
+#define yymore(603,
+#define YY_MORE_ADJ 604,
+#define YY_RESTORE_YY_MORE_OFFSET605,
+char *NPort_text;NPort_text606,
+#define INITIAL 628,
+#define PORT 629,
+#define SPECS 630,
+#define FREQ 631,
+#define ECOMPLEX 632,
+#define YY_EXTRA_TYPE 643,
+#define YY_READ_BUF_SIZE 713,
+#define YY_READ_BUF_SIZE 715,
+#define ECHO 724,
+#define YY_INPUT(731,
+#define yyterminate(768,
+#define YY_START_STACK_INCR 773,
+#define YY_FATAL_ERROR(778,
+#define YY_DECL_IS_OURS 787,
+#define YY_DECL 791,
+#define YY_USER_ACTION798,
+#define YY_BREAK 803,
+#define YY_RULE_SETUP 806,
+	case YY_END_OF_BUFFER:YY_END_OF_BUFFER1067,
+static int yy_get_next_buffer 1204,
+    static yy_state_type yy_get_previous_state 1338,
+    static yy_state_type yy_try_NUL_trans 1370,
+    static void yyunput 1393,
+    static int yyinput 1432,
+    void NPort_restart 1509,
+    void NPort__switch_to_buffer 1526,
+static void NPort__load_buffer_state 1557,
+    YY_BUFFER_STATE NPort__create_buffer 1571,
+    void NPort__delete_buffer 1599,
+    static void NPort__init_buffer 1618,
+    void NPort__flush_buffer 1646,
+void NPort_push_buffer_state 1675,
+void NPort_pop_buffer_state 1705,
+static void NPort_ensure_buffer_stack 1724,
+YY_BUFFER_STATE NPort__scan_buffer 1773,
+YY_BUFFER_STATE NPort__scan_string 1810,
+YY_BUFFER_STATE NPort__scan_bytes 1823,
+#define YY_EXIT_FAILURE 1854,
+static void yy_fatal_error 1857,
+#undef yyless1865,
+#define yyless(1866,
+int NPort_get_lineno 1885,
+FILE *NPort_get_in NPort_get_in1894,
+FILE *NPort_get_out NPort_get_out1902,
+int NPort_get_leng 1910,
+char *NPort_get_text NPort_get_text1919,
+void NPort_set_lineno 1928,
+void NPort_set_in 1940,
+void NPort_set_out 1945,
+int NPort_get_debug 1950,
+void NPort_set_debug 1955,
+static int yy_init_globals 1960,
+int NPort_lex_destroy 1989,
+static void yy_flex_strncpy 2015,
+static int yy_flex_strlen 2024,
+void *NPort_alloc NPort_alloc2034,
+void *NPort_realloc NPort_realloc2039,
+void NPort_free 2051,
+#define YYTABLES_NAME 2056,
+
+n/NPort/src/NPort.lex,344
+    NPort* thisNPort;6,
+    ComplexDenseMatrix* ymat_P;7,
+    double freq_factor;8,
+    double real_part;9,
+    unsigned row,10,
+    unsigned row, col;10,
+    unsigned linecount;11,
+    char serror[serror12,
+  } scan_NPort;13,
+YY_RULE_SETUP38,
+YY_RULE_SETUP49,
+YY_RULE_SETUP78,
+YY_RULE_SETUP98,
+case YY_STATE_EOF(133,
+ECHO;151,
+
+lex.NPortT_.c,6097
+#define  YY_INT_ALIGNED 4,
+#define yy_create_buffer 8,
+#define yy_delete_buffer 9,
+#define yy_flex_debug 10,
+#define yy_init_buffer 11,
+#define yy_flush_buffer 12,
+#define yy_load_buffer_state 13,
+#define yy_switch_to_buffer 14,
+#define yyin 15,
+#define yyleng 16,
+#define yylex 17,
+#define yylineno 18,
+#define yyout 19,
+#define yyrestart 20,
+#define yytext 21,
+#define yywrap 22,
+#define yyalloc 23,
+#define yyrealloc 24,
+#define yyfree 25,
+#define FLEX_SCANNER27,
+#define YY_FLEX_MAJOR_VERSION 28,
+#define YY_FLEX_MINOR_VERSION 29,
+#define YY_FLEX_SUBMINOR_VERSION 30,
+#define FLEX_BETA32,
+#define FLEXINT_H48,
+#define __STDC_LIMIT_MACROS 58,
+typedef int8_t flex_int8_t;62,
+typedef uint8_t flex_uint8_t;63,
+typedef int16_t flex_int16_t;64,
+typedef uint16_t flex_uint16_t;65,
+typedef int32_t flex_int32_t;66,
+typedef uint32_t flex_uint32_t;67,
+typedef signed char flex_int8_t;69,
+typedef short int flex_int16_t;70,
+typedef int flex_int32_t;71,
+typedef unsigned char flex_uint8_t;72,
+typedef unsigned short int flex_uint16_t;73,
+typedef unsigned int flex_uint32_t;74,
+#define INT8_MIN 78,
+#define INT16_MIN 81,
+#define INT32_MIN 84,
+#define INT8_MAX 87,
+#define INT16_MAX 90,
+#define INT32_MAX 93,
+#define UINT8_MAX 96,
+#define UINT16_MAX 99,
+#define UINT32_MAX 102,
+#define YY_USE_CONST112,
+#define YY_USE_CONST119,
+#define yyconst 125,
+#define yyconst127,
+#define YY_NULL 131,
+#define YY_SC_TO_UI(138,
+#define BEGIN 144,
+#define YY_START 150,
+#define YYSTATE 151,
+#define YY_STATE_EOF(154,
+#define YY_NEW_FILE 157,
+#define YY_END_OF_BUFFER_CHAR 159,
+#define YY_BUF_SIZE 168,
+#define YY_BUF_SIZE 170,
+#define YY_STATE_BUF_SIZE 176,
+#define YY_TYPEDEF_YY_BUFFER_STATE179,
+typedef struct yy_buffer_state *YY_BUFFER_STATE;YY_BUFFER_STATE180,
+#define EOB_ACT_CONTINUE_SCAN 187,
+#define EOB_ACT_END_OF_FILE 188,
+#define EOB_ACT_LAST_MATCH 189,
+    #define YY_LESS_LINENO(191,
+#define yyless(194,
+#define unput(207,
+#define YY_TYPEDEF_YY_SIZE_T210,
+typedef size_t yy_size_t;211,
+#define YY_STRUCT_YY_BUFFER_STATE215,
+struct yy_buffer_state216,
+	FILE *yy_input_file;yy_input_file218,
+	char *yy_ch_buf;yy_ch_buf220,
+	char *yy_buf_pos;yy_buf_pos221,
+	yy_size_t yy_buf_size;226,
+	int yy_n_chars;231,
+	int yy_is_our_buffer;237,
+	int yy_is_interactive;244,
+	int yy_at_bol;250,
+    int yy_bs_lineno;252,
+    int yy_bs_column;253,
+	int yy_fill_buffer;258,
+	int yy_buffer_status;260,
+#define YY_BUFFER_NEW 262,
+#define YY_BUFFER_NORMAL 263,
+#define YY_BUFFER_EOF_PENDING 274,
+static size_t yy_buffer_stack_top 280,
+static size_t yy_buffer_stack_max 281,
+static YY_BUFFER_STATE * yy_buffer_stack 282,
+#define YY_CURRENT_BUFFER 290,
+#define YY_CURRENT_BUFFER_LVALUE 297,
+static char yy_hold_char;300,
+static int yy_n_chars;301,
+int NPortT_leng;302,
+static char *yy_c_buf_p yy_c_buf_p305,
+static int yy_init 306,
+static int yy_start 307,
+static int yy_did_buffer_switch_on_eof;312,
+#define YY_FLUSH_BUFFER 326,
+#define yy_new_buffer 336,
+#define yy_set_interactive(338,
+#define yy_set_bol(348,
+#define YY_AT_BOL(358,
+#define NPortT_wrap(362,
+#define YY_SKIP_YYWRAP363,
+typedef unsigned char YY_CHAR;365,
+FILE *NPortT_in NPortT_in367,
+typedef int yy_state_type;369,
+int NPortT_lineno 373,
+#define yytext_ptr 376,
+#define YY_DO_BEFORE_ACTION 386,
+#define YY_NUM_RULES 393,
+#define YY_END_OF_BUFFER 394,
+struct yy_trans_info397,
+	flex_int32_t yy_verify;399,
+	flex_int32_t yy_nxt;400,
+static yyconst flex_int16_t yy_accept[yy_accept402,
+static yyconst flex_int32_t yy_ec[yy_ec422,
+static yyconst flex_int32_t yy_meta[yy_meta454,
+static yyconst flex_int16_t yy_base[yy_base462,
+static yyconst flex_int16_t yy_def[yy_def482,
+static yyconst flex_int16_t yy_nxt[yy_nxt502,
+static yyconst flex_int16_t yy_chk[yy_chk551,
+static yy_state_type yy_last_accepting_state;600,
+static char *yy_last_accepting_cpos;yy_last_accepting_cpos601,
+int NPortT__flex_debug 604,
+#define REJECT 609,
+#define yymore(610,
+#define YY_MORE_ADJ 611,
+#define YY_RESTORE_YY_MORE_OFFSET612,
+char *NPortT_text;NPortT_text613,
+#define INITIAL 636,
+#define PORT 637,
+#define SPECS 638,
+#define NCOEFFN 639,
+#define DATAN 640,
+#define NCOEFFD 641,
+#define DATAD 642,
+#define YY_EXTRA_TYPE 653,
+#define YY_READ_BUF_SIZE 723,
+#define YY_READ_BUF_SIZE 725,
+#define ECHO 734,
+#define YY_INPUT(741,
+#define yyterminate(778,
+#define YY_START_STACK_INCR 783,
+#define YY_FATAL_ERROR(788,
+#define YY_DECL_IS_OURS 797,
+#define YY_DECL 801,
+#define YY_USER_ACTION808,
+#define YY_BREAK 813,
+#define YY_RULE_SETUP 816,
+	case YY_END_OF_BUFFER:YY_END_OF_BUFFER1082,
+static int yy_get_next_buffer 1219,
+    static yy_state_type yy_get_previous_state 1353,
+    static yy_state_type yy_try_NUL_trans 1385,
+    static void yyunput 1408,
+    static int yyinput 1447,
+    void NPortT_restart 1524,
+    void NPortT__switch_to_buffer 1541,
+static void NPortT__load_buffer_state 1572,
+    YY_BUFFER_STATE NPortT__create_buffer 1586,
+    void NPortT__delete_buffer 1614,
+    static void NPortT__init_buffer 1633,
+    void NPortT__flush_buffer 1661,
+void NPortT_push_buffer_state 1690,
+void NPortT_pop_buffer_state 1720,
+static void NPortT_ensure_buffer_stack 1739,
+YY_BUFFER_STATE NPortT__scan_buffer 1788,
+YY_BUFFER_STATE NPortT__scan_string 1825,
+YY_BUFFER_STATE NPortT__scan_bytes 1838,
+#define YY_EXIT_FAILURE 1869,
+static void yy_fatal_error 1872,
+#undef yyless1880,
+#define yyless(1881,
+int NPortT_get_lineno 1900,
+FILE *NPortT_get_in NPortT_get_in1909,
+FILE *NPortT_get_out NPortT_get_out1917,
+int NPortT_get_leng 1925,
+char *NPortT_get_text NPortT_get_text1934,
+void NPortT_set_lineno 1943,
+void NPortT_set_in 1955,
+void NPortT_set_out 1960,
+int NPortT_get_debug 1965,
+void NPortT_set_debug 1970,
+static int yy_init_globals 1975,
+int NPortT_lex_destroy 2004,
+static void yy_flex_strncpy 2030,
+static int yy_flex_strlen 2039,
+void *NPortT_alloc NPortT_alloc2049,
+void *NPortT_realloc NPortT_realloc2054,
+void NPortT_free 2066,
+#define YYTABLES_NAME 2071,
+
+n/NPortT/src/NPortT.lex,234
+    NPortT* thisNPortT;6,
+    unsigned ncoeff;7,
+    unsigned coeffcount;8,
+    unsigned trcount;9,
+    unsigned linecount;10,
+    char serror[serror11,
+  } scan_NPortT;12,
+YY_RULE_SETUP39,
+case YY_STATE_EOF(125,
+ECHO;150,
+
+lex.Ymatrix_.c,6095
+#define  YY_INT_ALIGNED 4,
+#define yy_create_buffer 8,
+#define yy_delete_buffer 9,
+#define yy_flex_debug 10,
+#define yy_init_buffer 11,
+#define yy_flush_buffer 12,
+#define yy_load_buffer_state 13,
+#define yy_switch_to_buffer 14,
+#define yyin 15,
+#define yyleng 16,
+#define yylex 17,
+#define yylineno 18,
+#define yyout 19,
+#define yyrestart 20,
+#define yytext 21,
+#define yywrap 22,
+#define yyalloc 23,
+#define yyrealloc 24,
+#define yyfree 25,
+#define FLEX_SCANNER27,
+#define YY_FLEX_MAJOR_VERSION 28,
+#define YY_FLEX_MINOR_VERSION 29,
+#define YY_FLEX_SUBMINOR_VERSION 30,
+#define FLEX_BETA32,
+#define FLEXINT_H48,
+#define __STDC_LIMIT_MACROS 58,
+typedef int8_t flex_int8_t;62,
+typedef uint8_t flex_uint8_t;63,
+typedef int16_t flex_int16_t;64,
+typedef uint16_t flex_uint16_t;65,
+typedef int32_t flex_int32_t;66,
+typedef uint32_t flex_uint32_t;67,
+typedef signed char flex_int8_t;69,
+typedef short int flex_int16_t;70,
+typedef int flex_int32_t;71,
+typedef unsigned char flex_uint8_t;72,
+typedef unsigned short int flex_uint16_t;73,
+typedef unsigned int flex_uint32_t;74,
+#define INT8_MIN 78,
+#define INT16_MIN 81,
+#define INT32_MIN 84,
+#define INT8_MAX 87,
+#define INT16_MAX 90,
+#define INT32_MAX 93,
+#define UINT8_MAX 96,
+#define UINT16_MAX 99,
+#define UINT32_MAX 102,
+#define YY_USE_CONST112,
+#define YY_USE_CONST119,
+#define yyconst 125,
+#define yyconst127,
+#define YY_NULL 131,
+#define YY_SC_TO_UI(138,
+#define BEGIN 144,
+#define YY_START 150,
+#define YYSTATE 151,
+#define YY_STATE_EOF(154,
+#define YY_NEW_FILE 157,
+#define YY_END_OF_BUFFER_CHAR 159,
+#define YY_BUF_SIZE 168,
+#define YY_BUF_SIZE 170,
+#define YY_STATE_BUF_SIZE 176,
+#define YY_TYPEDEF_YY_BUFFER_STATE179,
+typedef struct yy_buffer_state *YY_BUFFER_STATE;YY_BUFFER_STATE180,
+#define EOB_ACT_CONTINUE_SCAN 187,
+#define EOB_ACT_END_OF_FILE 188,
+#define EOB_ACT_LAST_MATCH 189,
+    #define YY_LESS_LINENO(191,
+#define yyless(194,
+#define unput(207,
+#define YY_TYPEDEF_YY_SIZE_T210,
+typedef size_t yy_size_t;211,
+#define YY_STRUCT_YY_BUFFER_STATE215,
+struct yy_buffer_state216,
+	FILE *yy_input_file;yy_input_file218,
+	char *yy_ch_buf;yy_ch_buf220,
+	char *yy_buf_pos;yy_buf_pos221,
+	yy_size_t yy_buf_size;226,
+	int yy_n_chars;231,
+	int yy_is_our_buffer;237,
+	int yy_is_interactive;244,
+	int yy_at_bol;250,
+    int yy_bs_lineno;252,
+    int yy_bs_column;253,
+	int yy_fill_buffer;258,
+	int yy_buffer_status;260,
+#define YY_BUFFER_NEW 262,
+#define YY_BUFFER_NORMAL 263,
+#define YY_BUFFER_EOF_PENDING 274,
+static size_t yy_buffer_stack_top 280,
+static size_t yy_buffer_stack_max 281,
+static YY_BUFFER_STATE * yy_buffer_stack 282,
+#define YY_CURRENT_BUFFER 290,
+#define YY_CURRENT_BUFFER_LVALUE 297,
+static char yy_hold_char;300,
+static int yy_n_chars;301,
+int Ymatrix_leng;302,
+static char *yy_c_buf_p yy_c_buf_p305,
+static int yy_init 306,
+static int yy_start 307,
+static int yy_did_buffer_switch_on_eof;312,
+#define YY_FLUSH_BUFFER 326,
+#define yy_new_buffer 336,
+#define yy_set_interactive(338,
+#define yy_set_bol(348,
+#define YY_AT_BOL(358,
+#define Ymatrix_wrap(362,
+#define YY_SKIP_YYWRAP363,
+typedef unsigned char YY_CHAR;365,
+FILE *Ymatrix_in Ymatrix_in367,
+typedef int yy_state_type;369,
+int Ymatrix_lineno 373,
+#define yytext_ptr 376,
+#define YY_DO_BEFORE_ACTION 386,
+#define YY_NUM_RULES 393,
+#define YY_END_OF_BUFFER 394,
+struct yy_trans_info397,
+	flex_int32_t yy_verify;399,
+	flex_int32_t yy_nxt;400,
+static yyconst flex_int16_t yy_accept[yy_accept402,
+static yyconst flex_int32_t yy_ec[yy_ec419,
+static yyconst flex_int32_t yy_meta[yy_meta451,
+static yyconst flex_int16_t yy_base[yy_base459,
+static yyconst flex_int16_t yy_def[yy_def476,
+static yyconst flex_int16_t yy_nxt[yy_nxt493,
+static yyconst flex_int16_t yy_chk[yy_chk543,
+static yy_state_type yy_last_accepting_state;593,
+static char *yy_last_accepting_cpos;yy_last_accepting_cpos594,
+int Ymatrix__flex_debug 597,
+#define REJECT 602,
+#define yymore(603,
+#define YY_MORE_ADJ 604,
+#define YY_RESTORE_YY_MORE_OFFSET605,
+char *Ymatrix_text;Ymatrix_text606,
+#define INITIAL 627,
+#define PORT 628,
+#define SPECS 629,
+#define FREQ 630,
+#define ECOMPLEX 631,
+#define YY_EXTRA_TYPE 642,
+#define YY_READ_BUF_SIZE 712,
+#define YY_READ_BUF_SIZE 714,
+#define ECHO 723,
+#define YY_INPUT(730,
+#define yyterminate(767,
+#define YY_START_STACK_INCR 772,
+#define YY_FATAL_ERROR(777,
+#define YY_DECL_IS_OURS 786,
+#define YY_DECL 790,
+#define YY_USER_ACTION797,
+#define YY_BREAK 802,
+#define YY_RULE_SETUP 805,
+	case YY_END_OF_BUFFER:YY_END_OF_BUFFER1061,
+static int yy_get_next_buffer 1198,
+    static yy_state_type yy_get_previous_state 1332,
+    static yy_state_type yy_try_NUL_trans 1364,
+    static void yyunput 1387,
+    static int yyinput 1426,
+    void Ymatrix_restart 1503,
+    void Ymatrix__switch_to_buffer 1520,
+static void Ymatrix__load_buffer_state 1551,
+    YY_BUFFER_STATE Ymatrix__create_buffer 1565,
+    void Ymatrix__delete_buffer 1593,
+    static void Ymatrix__init_buffer 1612,
+    void Ymatrix__flush_buffer 1640,
+void Ymatrix_push_buffer_state 1669,
+void Ymatrix_pop_buffer_state 1699,
+static void Ymatrix_ensure_buffer_stack 1718,
+YY_BUFFER_STATE Ymatrix__scan_buffer 1767,
+YY_BUFFER_STATE Ymatrix__scan_string 1804,
+YY_BUFFER_STATE Ymatrix__scan_bytes 1817,
+#define YY_EXIT_FAILURE 1848,
+static void yy_fatal_error 1851,
+#undef yyless1859,
+#define yyless(1860,
+int Ymatrix_get_lineno 1879,
+FILE *Ymatrix_get_in Ymatrix_get_in1888,
+FILE *Ymatrix_get_out Ymatrix_get_out1896,
+int Ymatrix_get_leng 1904,
+char *Ymatrix_get_text Ymatrix_get_text1913,
+void Ymatrix_set_lineno 1922,
+void Ymatrix_set_in 1934,
+void Ymatrix_set_out 1939,
+int Ymatrix_get_debug 1944,
+void Ymatrix_set_debug 1949,
+static int yy_init_globals 1954,
+int Ymatrix_lex_destroy 1983,
+static void yy_flex_strncpy 2009,
+static int yy_flex_strlen 2018,
+void *Ymatrix_alloc Ymatrix_alloc2028,
+void *Ymatrix_realloc Ymatrix_realloc2033,
+void Ymatrix_free 2045,
+#define YYTABLES_NAME 2050,
+
+y/Ymatrix/src/Ymatrix.lex,340
+    Ymatrix* thisYM;6,
+    ComplexDenseMatrix* ymat_P;7,
+    double freq_factor;8,
+    double real_part;9,
+    unsigned row,10,
+    unsigned row, col;10,
+    unsigned linecount;11,
+    char serror[serror12,
+  } scan_YM;13,
+YY_RULE_SETUP37,
+YY_RULE_SETUP48,
+YY_RULE_SETUP77,
+YY_RULE_SETUP93,
+case YY_STATE_EOF(127,
+ECHO;145,
+
+lex.yy.c,5358
+#define  YY_INT_ALIGNED 4,
+#define FLEX_SCANNER8,
+#define YY_FLEX_MAJOR_VERSION 9,
+#define YY_FLEX_MINOR_VERSION 10,
+#define YY_FLEX_SUBMINOR_VERSION 11,
+#define FLEX_BETA13,
+#define FLEXINT_H29,
+#define __STDC_LIMIT_MACROS 39,
+typedef int8_t flex_int8_t;43,
+typedef uint8_t flex_uint8_t;44,
+typedef int16_t flex_int16_t;45,
+typedef uint16_t flex_uint16_t;46,
+typedef int32_t flex_int32_t;47,
+typedef uint32_t flex_uint32_t;48,
+typedef signed char flex_int8_t;50,
+typedef short int flex_int16_t;51,
+typedef int flex_int32_t;52,
+typedef unsigned char flex_uint8_t;53,
+typedef unsigned short int flex_uint16_t;54,
+typedef unsigned int flex_uint32_t;55,
+#define INT8_MIN 59,
+#define INT16_MIN 62,
+#define INT32_MIN 65,
+#define INT8_MAX 68,
+#define INT16_MAX 71,
+#define INT32_MAX 74,
+#define UINT8_MAX 77,
+#define UINT16_MAX 80,
+#define UINT32_MAX 83,
+#define YY_USE_CONST93,
+#define YY_USE_CONST100,
+#define yyconst 106,
+#define yyconst108,
+#define YY_NULL 112,
+#define YY_SC_TO_UI(119,
+#define BEGIN 125,
+#define YY_START 131,
+#define YYSTATE 132,
+#define YY_STATE_EOF(135,
+#define YY_NEW_FILE 138,
+#define YY_END_OF_BUFFER_CHAR 140,
+#define YY_BUF_SIZE 149,
+#define YY_BUF_SIZE 151,
+#define YY_STATE_BUF_SIZE 157,
+#define YY_TYPEDEF_YY_BUFFER_STATE160,
+typedef struct yy_buffer_state *YY_BUFFER_STATE;YY_BUFFER_STATE161,
+#define EOB_ACT_CONTINUE_SCAN 168,
+#define EOB_ACT_END_OF_FILE 169,
+#define EOB_ACT_LAST_MATCH 170,
+    #define YY_LESS_LINENO(172,
+#define yyless(175,
+#define unput(188,
+#define YY_TYPEDEF_YY_SIZE_T191,
+typedef size_t yy_size_t;192,
+#define YY_STRUCT_YY_BUFFER_STATE196,
+struct yy_buffer_state197,
+	FILE *yy_input_file;yy_input_file199,
+	char *yy_ch_buf;yy_ch_buf201,
+	char *yy_buf_pos;yy_buf_pos202,
+	yy_size_t yy_buf_size;207,
+	int yy_n_chars;212,
+	int yy_is_our_buffer;218,
+	int yy_is_interactive;225,
+	int yy_at_bol;231,
+    int yy_bs_lineno;233,
+    int yy_bs_column;234,
+	int yy_fill_buffer;239,
+	int yy_buffer_status;241,
+#define YY_BUFFER_NEW 243,
+#define YY_BUFFER_NORMAL 244,
+#define YY_BUFFER_EOF_PENDING 255,
+static size_t yy_buffer_stack_top 261,
+static size_t yy_buffer_stack_max 262,
+static YY_BUFFER_STATE * yy_buffer_stack 263,
+#define YY_CURRENT_BUFFER 271,
+#define YY_CURRENT_BUFFER_LVALUE 278,
+static char yy_hold_char;281,
+static int yy_n_chars;282,
+int yyleng;283,
+static char *yy_c_buf_p yy_c_buf_p286,
+static int yy_init 287,
+static int yy_start 288,
+static int yy_did_buffer_switch_on_eof;293,
+#define YY_FLUSH_BUFFER 307,
+#define yy_new_buffer 317,
+#define yy_set_interactive(319,
+#define yy_set_bol(329,
+#define YY_AT_BOL(339,
+typedef unsigned char YY_CHAR;343,
+FILE *yyin yyin345,
+typedef int yy_state_type;347,
+int yylineno 351,
+#define yytext_ptr 354,
+#define YY_DO_BEFORE_ACTION 364,
+#define YY_NUM_RULES 371,
+#define YY_END_OF_BUFFER 372,
+struct yy_trans_info375,
+	flex_int32_t yy_verify;377,
+	flex_int32_t yy_nxt;378,
+static yyconst flex_int16_t yy_accept[yy_accept380,
+static yyconst flex_int32_t yy_ec[yy_ec450,
+static yyconst flex_int32_t yy_meta[yy_meta482,
+static yyconst flex_int16_t yy_base[yy_base494,
+static yyconst flex_int16_t yy_def[yy_def583,
+static yyconst flex_int16_t yy_nxt[yy_nxt672,
+static yyconst flex_int16_t yy_chk[yy_chk1661,
+static yy_state_type yy_last_accepting_state;2650,
+static char *yy_last_accepting_cpos;yy_last_accepting_cpos2651,
+int yy_flex_debug 2654,
+#define REJECT 2659,
+#define yymore(2660,
+#define YY_MORE_ADJ 2661,
+#define YY_RESTORE_YY_MORE_OFFSET2662,
+char *yytext;yytext2663,
+#define INITIAL 2788,
+#define SPICE 2789,
+#define CONTINUATION 2790,
+#define INCLUDE 2791,
+#define LIBRARY 2792,
+#define YY_EXTRA_TYPE 2803,
+#define YY_READ_BUF_SIZE 2873,
+#define YY_READ_BUF_SIZE 2875,
+#define ECHO 2884,
+#define YY_INPUT(2891,
+#define yyterminate(2928,
+#define YY_START_STACK_INCR 2933,
+#define YY_FATAL_ERROR(2938,
+#define YY_DECL_IS_OURS 2947,
+#define YY_DECL 2951,
+#define YY_USER_ACTION2958,
+#define YY_BREAK 2963,
+#define YY_RULE_SETUP 2966,
+static int yy_get_next_buffer 3985,
+    static yy_state_type yy_get_previous_state 4119,
+    static yy_state_type yy_try_NUL_trans 4152,
+    static void yyunput 4175,
+    static int yyinput 4214,
+    void yyrestart 4293,
+    void yy_switch_to_buffer 4310,
+static void yy_load_buffer_state 4341,
+    YY_BUFFER_STATE yy_create_buffer 4355,
+    void yy_delete_buffer 4383,
+    static void yy_init_buffer 4406,
+    void yy_flush_buffer 4434,
+void yypush_buffer_state 4463,
+void yypop_buffer_state 4493,
+static void yyensure_buffer_stack 4512,
+YY_BUFFER_STATE yy_scan_buffer 4561,
+YY_BUFFER_STATE yy_scan_string 4598,
+YY_BUFFER_STATE yy_scan_bytes 4611,
+#define YY_EXIT_FAILURE 4642,
+static void yy_fatal_error 4645,
+#undef yyless4653,
+#define yyless(4654,
+int yyget_lineno 4673,
+FILE *yyget_in yyget_in4682,
+FILE *yyget_out yyget_out4690,
+int yyget_leng 4698,
+char *yyget_text yyget_text4707,
+void yyset_lineno 4716,
+void yyset_in 4728,
+void yyset_out 4733,
+int yyget_debug 4738,
+void yyset_debug 4743,
+static int yy_init_globals 4748,
+int yylex_destroy 4777,
+static void yy_flex_strncpy 4803,
+static int yy_flex_strlen 4812,
+void *yyalloc yyalloc4822,
+void *yyrealloc yyrealloc4827,
+void yyfree 4839,
+#define YYTABLES_NAME 4844,
+
+tr2_parse.lex,866
+#define	MAX_FILENAME_LEN 30,
+#define IMPL_NAME_LEN 31,
+#define MAX_SPICE_STRING_LEN 32,
+#define MAX_SPICE_LINE_LEN 33,
+#define SPICE_TITLE_LEN 34,
+#define MAX_INCLUDE_DEPTH 36,
+YY_BUFFER_STATE include_stack[include_stack37,
+FILE* include_files[include_files38,
+int include_stack_mylineno[include_stack_mylineno39,
+int include_stack_ptr 40,
+int no_print_line 41,
+#define RET(43,
+#define MIN(45,
+#undef RET48,
+#define RET(49,
+  static int	thisDepth 60,
+  int     	idIndex 62,
+#undef YY_INPUT97,
+#define YY_INPUT(98,
+#define PRINT_LINE 110,
+int yywrap(123,
+void copy_yytext(438,
+void copy_yytext_string(461,
+void copy_yytext_to_white(504,
+double copy_yytext_return_base(535,
+int PrintCurrentLine(572,
+int PrintTextPointer(612,
+int ParseMessage(639,
+void ParseWarning(656,
+int ParseError(667,
+int PCleanUpFLEX(681,
+void str2lower(688,
+
+inout/tr2_parse.tab.c,193
+#define YYBISON 46,2102
+#define YYBISON_VERSION 49,2143
+#define YYSKELETON_NAME 52,2198
+#define YYPURE 55,2253
+#define YYPUSH 58,2292
+#define YYPULL 61,2331
+#define YYLSP_NEEDED 64,2373
+
+tr2_parse.y,4670
+int noVectors 16,
+int modelflag=17,
+genericDoubleV_t doubleVector_P[doubleVector_P21,
+int ival;35,
+double dval;36,
+char *id;id37,
+    break;189,
+    break;191,
+    break;193,
+    break;199,
+gval.s s217,
+    break;227,
+    break;237,
+    break;243,
+  case 245,
+    break;248,
+    break;252,
+    break;256,
+  case 258,
+    break;258,
+    break;259,
+    break;263,
+    break;268,
+  case 270,
+    break;277,
+    break;283,
+  case 285,
+    break;293,
+thisTermList[thisTermList303,
+    break;305,
+    break;312,
+    break;318,
+    break;325,
+    break;327,
+    break;332,
+  case 334,
+    break;338,
+    break;343,
+    break;349,
+    break;353,
+    break;355,
+    break;358,
+    break;360,
+    break;363,
+    break;365,
+    break;368,
+    break;370,
+    break;373,
+    break;375,
+    break;378,
+    break;380,
+    break;383,
+    break;385,
+    break;388,
+    break;390,
+    break;393,
+    break;395,
+  case 397,
+    break;398,
+  case 400,
+    break;402,
+  case 404,
+    break;406,
+  case 408,
+    break;410,
+    break;428,
+    break;434,
+    break;436,
+  case 438,
+    break;445,
+  case 447,
+    break;448,
+  case 450,
+    break;451,
+    break;458,
+    break;461,
+    break;465,
+    break;468,
+    break;471,
+    break;474,
+    break;478,
+    break;481,
+    break;489,
+    break;491,
+    break;513,
+    break;524,
+outReq.type type532,
+outReq.obj.nid nid533,
+outReq.size size534,
+outReq.x x535,
+    break;538,
+    break;547,
+    break;550,
+    break;562,
+    break;564,
+    break;597,
+    break;599,
+  case 601,
+    break;602,
+  case 604,
+    break;603,
+  case 605,
+    break;604,
+  case 606,
+    break;605,
+    break;615,
+    break;625,
+    break;629,
+    break;631,
+  case 633,
+    break;644,
+  case 646,
+    break;654,
+  case 656,
+    break;664,
+  case 666,
+    break;674,
+  case 676,
+    break;688,
+    break;709,
+    break;721,
+  case 723,
+    break;734,
+    break;761,
+  case 763,
+    break;767,
+  case 769,
+    break;771,
+  case 773,
+    break;775,
+  case 777,
+    break;778,
+  case 780,
+    break;781,
+  case 783,
+    break;784,
+  case 786,
+    break;790,
+  case 792,
+    break;794,
+  case 796,
+    break;798,
+  case 800,
+    break;801,
+  case 803,
+    break;804,
+  case 806,
+    break;833,
+  case 835,
+    break;837,
+  case 839,
+    break;841,
+  case 843,
+    break;844,
+  case 846,
+    break;851,
+  case 853,
+    break;855,
+  case 857,
+    break;859,
+  case 861,
+    break;862,
+  case 864,
+    break;867,
+    break;875,
+    break;877,
+    break;879,
+    break;881,
+    break;883,
+    break;886,
+    break;889,
+    break;891,
+    break;896,
+    break;898,
+    break;900,
+    break;902,
+    break;904,
+    break;906,
+    break;908,
+    break;910,
+    break;913,
+    break;915,
+    break;931,
+    break;933,
+    break;935,
+    break;937,
+    break;939,
+    break;941,
+    break;979,
+    break;982,
+    break;984,
+    break;986,
+    break;988,
+    break;1000,
+    break;1003,
+    break;1005,
+    break;1007,
+    break;1009,
+    break;1011,
+    break;1013,
+    break;1015,
+    break;1018,
+    break;1020,
+    break;1022,
+thisTermList[thisTermList1032,
+    break;1034,
+    break;1036,
+    break;1038,
+    break;1040,
+    break;1056,
+    break;1065,
+    break;1073,
+    break;1080,
+    break;1091,
+    break;1095,
+    break;1115,
+    break;1142,
+    break;1164,
+    break;1186,
+    break;1197,
+    break;1217,
+    break;1227,
+    break;1231,
+    break;1251,
+    break;1278,
+    break;1300,
+    break;1322,
+    break;1333,
+    break;1348,
+    break;1381,
+    break;1387,
+thisElementName[thisElementName1395,
+thisTermCount 1396,
+thisModelName[thisModelName1397,
+    break;1399,
+    break;1402,
+thisTermList[thisTermList1448,
+    break;1450,
+    break;1462,
+    break;1473,
+    break;1479,
+    break;1483,
+    break;1509,
+    break;1514,
+    break;1519,
+    break;1523,
+    break;1530,
+    break;1535,
+    break;1556,
+    break;1574,
+    break;1580,
+    break;1585,
+    break;1595,
+    break;1614,
+break;1675,
+    break;1680,
+  case 1682,
+    break;1685,
+  case 1687,
+    break;1687,
+  case 1689,
+    break;1689,
+    break;1696,
+    break;1727,
+    break;1755,
+  case 1757,
+    break;1762,
+    break;1775,
+  case 1777,
+    break;1787,
+  case 1789,
+    break;1795,
+  case 1797,
+    break;1799,
+    break;1807,
+  case 1809,
+    break;1819,
+    break;1836,
+  case 1838,
+    break;1859,
+polyList[polyList1907,
+break;1910,
+    break;1916,
+  case 1918,
+    break;1933,
+    break;1995,
+
+tr2_parse.tab.c,6124
+# define YYDEBUG 97,
+# undef YYERROR_VERBOSE102,
+# define YYERROR_VERBOSE 103,
+# define YYERROR_VERBOSE 105,
+# define YYTOKEN_TABLE 110,
+# define YYTOKENTYPE116,
+   enum yytokentype 119,
+     NOECHO 120,
+     WRITE 121,
+     PLOT 122,
+     WATCH 123,
+     IN_ 124,
+     ELEMENT 125,
+     TERM 126,
+     ELEM 127,
+     FILE_ 128,
+     SYSTEM 129,
+     POLY_ 130,
+     VARIABLE_ 131,
+     END 132,
+     HB_ 133,
+     TRAN_ 134,
+     PARAMS_ 135,
+     NOISE_ 136,
+     DOT_AC 137,
+     DOT_DC 138,
+     DOT_END 139,
+     DOT_ENDS 140,
+     DOT_FOUR 141,
+     DOT_IC 142,
+     DOT_INC 143,
+     DOT_KEEP 144,
+     DOT_LIB 145,
+     DOT_MODEL 146,
+     DOT_NOISE 147,
+     DOT_NODESET 148,
+     DOT_OP 149,
+     DOT_OPTIONS 150,
+     DOT_PLOT 151,
+     DOT_PRINT 152,
+     DOT_PROBE 153,
+     DOT_SENS 154,
+     DOT_SUBCKT 155,
+     DOT_TF 156,
+     DOT_TRAN 157,
+     DOT_WIDTH 158,
+     DOT_TEMP 159,
+     DOT_OUT 160,
+     DOT_WATCH 161,
+     EOL 162,
+     WHITESPACE 163,
+     VARIABLE 164,
+     PARAMETER 165,
+     EXPRESSION 166,
+     DC 167,
+     TRAN 168,
+     AC 169,
+     PULSE 170,
+     SIN 171,
+     EXP 172,
+     PWL 173,
+     SFFM 174,
+     NOISE 175,
+     DOT_LOCATE 176,
+     DOT_REF 177,
+     DOT_SVHB 178,
+     DOT_TRAN2 179,
+     DOT_TRAN3 180,
+     DOT_SVTR 181,
+     DOT_WAVTRAN 182,
+     DOT_TRAN4 183,
+     DOT_TRANT 184,
+     PRINT_V 185,
+     PRINT_I 186,
+     A_ELEMENT 187,
+     B_ELEMENT 188,
+     C_ELEMENT 189,
+     D_ELEMENT 190,
+     E_ELEMENT 191,
+     F_ELEMENT 192,
+     G_ELEMENT 193,
+     H_ELEMENT 194,
+     I_ELEMENT 195,
+     J_ELEMENT 196,
+     K_ELEMENT 197,
+     L_ELEMENT 198,
+     M_ELEMENT 199,
+     N_ELEMENT 200,
+     O_ELEMENT 201,
+     P_ELEMENT 202,
+     Q_ELEMENT 203,
+     R_ELEMENT 204,
+     S_ELEMENT 205,
+     T_ELEMENT 206,
+     U_ELEMENT 207,
+     V_ELEMENT 208,
+     W_ELEMENT 209,
+     X_ELEMENT 210,
+     Y_ELEMENT 211,
+     Z_ELEMENT 212,
+     IDENTIFIER 213,
+     FLOAT_LIT 214,
+     INT_LIT 215,
+     STRING_LIT 216,
+     BOOL_LIT 217,
+typedef union YYSTYPE224,
+} YYSTYPE;238,
+# define YYSTYPE_IS_TRIVIAL 239,
+# define yystype 240,
+# define YYSTYPE_IS_DECLARED 241,
+# undef short252,
+typedef YYTYPE_UINT8 yytype_uint8;256,
+typedef unsigned char yytype_uint8;258,
+typedef YYTYPE_INT8 yytype_int8;262,
+typedef signed char yytype_int8;265,
+typedef short int yytype_int8;267,
+typedef YYTYPE_UINT16 yytype_uint16;271,
+typedef unsigned short int yytype_uint16;273,
+typedef YYTYPE_INT16 yytype_int16;277,
+typedef short int yytype_int16;279,
+#  define YYSIZE_T 284,
+#  define YYSIZE_T 286,
+#  define YYSIZE_T 290,
+#  define YYSIZE_T 292,
+#define YYSIZE_MAXIMUM 296,
+#   define YY_(302,
+#  define YY_(306,
+# define YYUSE(312,
+# define YYUSE(314,
+# define YYID(319,
+YYID 324,
+#    define YYSTACK_ALLOC 342,
+#    define YYSTACK_ALLOC 346,
+#    define alloca 349,
+#    define YYSTACK_ALLOC 351,
+#      define _STDLIB_H 356,
+#  define YYSTACK_FREE(365,
+#   define YYSTACK_ALLOC_MAXIMUM 371,
+#  define YYSTACK_ALLOC 374,
+#  define YYSTACK_FREE 375,
+#   define YYSTACK_ALLOC_MAXIMUM 377,
+#    define _STDLIB_H 384,
+#   define YYMALLOC 388,
+#   define YYFREE 395,
+union yyalloc410,
+  yytype_int16 yyss_alloc;412,
+  YYSTYPE yyvs_alloc;413,
+# define YYSTACK_GAP_MAXIMUM 417,
+# define YYSTACK_BYTES(421,
+#   define YYCOPY(429,
+#   define YYCOPY(432,
+# define YYSTACK_RELOCATE(448,
+#define YYFINAL 462,
+#define YYLAST 464,
+#define YYNTOKENS 467,
+#define YYNNTS 469,
+#define YYNRULES 471,
+#define YYNSTATES 473,
+#define YYUNDEFTOK 476,
+#define YYMAXUTOK 477,
+#define YYTRANSLATE(479,
+static const yytype_uint8 yytranslate[yytranslate483,
+static const yytype_uint16 yyprhs[yyprhs526,
+static const yytype_int16 yyrhs[yyrhs569,
+static const yytype_uint16 yyrline[yyrline673,
+static const char *const yytname[yytname719,
+static const yytype_uint16 yytoknum[yytoknum781,
+static const yytype_uint16 yyr1[yyr1799,
+static const yytype_uint8 yyr2[yyr2842,
+static const yytype_uint16 yydefact[yydefact887,
+static const yytype_int16 yydefgoto[yydefgoto948,
+#define YYPACT_NINF 973,
+static const yytype_int16 yypact[yypact974,
+static const yytype_int16 yypgoto[yypgoto1035,
+#define YYTABLE_NINF 1062,
+static const yytype_int16 yytable[yytable1063,
+static const yytype_int16 yycheck[yycheck1128,
+static const yytype_uint16 yystos[yystos1195,
+#define yyerrok	1255,
+#define yyclearin	1256,
+#define YYEMPTY	1257,
+#define YYEOF	1258,
+#define YYACCEPT	1260,
+#define YYABORT	1261,
+#define YYERROR	1262,
+#define YYFAIL	1269,
+#define YYRECOVERING(1271,
+#define YYBACKUP(1273,
+#define YYTERROR	1291,
+#define YYERRCODE	1292,
+#define YYRHSLOC(1299,
+# define YYLLOC_DEFAULT(1301,
+#  define YY_LOCATION_PRINT(1327,
+#  define YY_LOCATION_PRINT(1332,
+# define YYLEX 1340,
+# define YYLEX 1342,
+#  define YYFPRINTF 1350,
+# define YYDPRINTF(1353,
+# define YY_SYMBOL_PRINT(1359,
+yy_symbol_value_print 1379,
+yy_symbol_print 1411,
+yy_stack_print 1437,
+# define YY_STACK_PRINT(1454,
+yy_reduce_print 1468,
+# define YY_REDUCE_PRINT(1492,
+int yydebug;1500,
+# define YYDPRINTF(1502,
+# define YY_SYMBOL_PRINT(1503,
+# define YY_STACK_PRINT(1504,
+# define YY_REDUCE_PRINT(1505,
+# define YYINITDEPTH 1511,
+# define YYMAXDEPTH 1522,
+#   define yystrlen 1531,
+yystrlen 1537,
+#   define yystpcpy 1554,
+yystpcpy 1561,
+yytnamerr 1589,
+yysyntax_error 1636,
+      enum { YYERROR_VERBOSE_ARGS_MAXIMUM 1649,
+yydestruct 1746,
+int yychar;1786,
+YYSTYPE yylval;1789,
+int yynerrs;1792,
+yyparse 1804,
+#define YYPOPSTACK(1862,
+#  undef YYSTACK_RELOCATE1944,
+      default: break;4598,
+  yylen 4603,
+  *++yyvsp yyvsp4606,
+  yyn 4612,
+  yystate 4614,
+    yystate 4618,
+  goto yynewstate;4620,
+  goto yyerrlab1;4691,
+  yylen 4708,
+  yystate 4710,
+  goto yyerrlab1;4711,
+  yyerrstatus 4718,
+      yyn 4722,
+      yystate 4742,
+  *++yyvsp yyvsp4746,
+  yystate 4752,
+  goto yynewstate;4753,
+  yyresult 4760,
+  goto yyreturn;4761,
+  yyresult 4767,
+  goto yyreturn;4768,
+  yyresult 4776,
+
+inout/tr2_parse.tab.h,2329
+# define YYTOKENTYPE38,1615
+   enum yytokentype 41,1739
+     NOECHO 42,1761
+     WRITE 43,1780
+     PLOT 44,1798
+     WATCH 45,1815
+     IN_ 46,1833
+     ELEMENT 47,1849
+     TERM 48,1869
+     ELEM 49,1886
+     FILE_ 50,1903
+     SYSTEM 51,1921
+     POLY_ 52,1940
+     VARIABLE_ 53,1958
+     END 54,1980
+     HB_ 55,1996
+     TRAN_ 56,2012
+     PARAMS_ 57,2030
+     NOISE_ 58,2050
+     DOT_AC 59,2069
+     DOT_DC 60,2088
+     DOT_END 61,2107
+     DOT_ENDS 62,2127
+     DOT_FOUR 63,2148
+     DOT_IC 64,2169
+     DOT_INC 65,2188
+     DOT_KEEP 66,2208
+     DOT_LIB 67,2229
+     DOT_MODEL 68,2249
+     DOT_NOISE 69,2271
+     DOT_NODESET 70,2293
+     DOT_OP 71,2317
+     DOT_OPTIONS 72,2336
+     DOT_PLOT 73,2360
+     DOT_PRINT 74,2381
+     DOT_PROBE 75,2403
+     DOT_SENS 76,2425
+     DOT_SUBCKT 77,2446
+     DOT_TF 78,2469
+     DOT_TRAN 79,2488
+     DOT_WIDTH 80,2509
+     DOT_TEMP 81,2531
+     DOT_OUT 82,2552
+     DOT_WATCH 83,2572
+     EOL 84,2594
+     WHITESPACE 85,2610
+     VARIABLE 86,2633
+     PARAMETER 87,2654
+     EXPRESSION 88,2676
+     DC 89,2699
+     TRAN 90,2714
+     AC 91,2731
+     PULSE 92,2746
+     SIN 93,2764
+     EXP 94,2780
+     PWL 95,2796
+     SFFM 96,2812
+     NOISE 97,2829
+     DOT_LOCATE 98,2847
+     DOT_REF 99,2870
+     DOT_SVHB 100,2890
+     DOT_TRAN2 101,2911
+     DOT_TRAN3 102,2933
+     DOT_SVTR 103,2955
+     DOT_WAVTRAN 104,2976
+     DOT_TRAN4 105,3000
+     DOT_TRANT 106,3022
+     PRINT_V 107,3044
+     PRINT_I 108,3064
+     A_ELEMENT 109,3084
+     B_ELEMENT 110,3106
+     C_ELEMENT 111,3128
+     D_ELEMENT 112,3150
+     E_ELEMENT 113,3172
+     F_ELEMENT 114,3194
+     G_ELEMENT 115,3216
+     H_ELEMENT 116,3238
+     I_ELEMENT 117,3260
+     J_ELEMENT 118,3282
+     K_ELEMENT 119,3304
+     L_ELEMENT 120,3326
+     M_ELEMENT 121,3348
+     N_ELEMENT 122,3370
+     O_ELEMENT 123,3392
+     P_ELEMENT 124,3414
+     Q_ELEMENT 125,3436
+     R_ELEMENT 126,3458
+     S_ELEMENT 127,3480
+     T_ELEMENT 128,3502
+     U_ELEMENT 129,3524
+     V_ELEMENT 130,3546
+     W_ELEMENT 131,3568
+     X_ELEMENT 132,3590
+     Y_ELEMENT 133,3612
+     Z_ELEMENT 134,3634
+     IDENTIFIER 135,3656
+     FLOAT_LIT 136,3679
+     INT_LIT 137,3701
+     STRING_LIT 138,3721
+     BOOL_LIT 139,3744
+typedef union YYSTYPE146,3835
+
+tr2_parse.y,48
+int ival;35,
+double dval;36,
+char *id;id37,
+
+tr2_parse.tab.h,108
+} YYSTYPE;160,
+# define YYSTYPE_IS_TRIVIAL 161,
+# define yystype 162,
+# define YYSTYPE_IS_DECLARED 163,
+
+inout/tr2_parse.y,3102
+int noVectors 16,335
+int modelflag=17,354
+genericDoubleV_t doubleVector_P[doubleVector_P21,440
+int ival;35,658
+double dval;36,668
+char *id;id37,681
+netlist	114,2296
+maybe_comma 126,2511
+dotted_command	129,2537
+DOT_OUT_ANY	433,7644
+any_out_identifier 442,7819
+DOT_OUT_WRITE	455,8063
+DOT_OUT_PLOT 462,8257
+DOT_OUT_SYSTEM	469,8448
+DOT_OUT_WATCH	475,8596
+DOT_TRAN_REST	486,8820
+outreq_list	498,9052
+outreq	502,9097
+arith_op	601,11289
+outreq_string	613,11458
+outreq_int	617,11536
+file_dest	627,11696
+plotPrintLine	635,11837
+plotPrintSpecsV	678,12341
+plotPrintSpecV	683,12411
+print_outreq_literal_v 691,12520
+print_outreq_v	696,12606
+plotPrintSpecsI	724,13163
+plotPrintSpecI	729,13233
+print_outreq_literal_i 737,13342
+print_outreq_i	742,13428
+any_literal	763,13884
+any_literal_but_identifier 786,14369
+any_number	829,15226
+literal	847,15569
+any_identifier	864,15913
+spice_element	873,16034
+e_or_g_arguments:e_or_g_arguments1062,21137
+f_or_h_arguments:f_or_h_arguments1070,21250
+subname 1076,21361
+maybe_vdc	1086,21493
+maybe_vac	1099,21715
+maybe_vtransient	1118,22107
+maybe_idc	1222,24909
+maybe_iac	1235,25131
+maybe_itransient	1254,25523
+maybe_subckt_params	1370,28556
+additional_element 1378,28652
+special_element	1404,29160
+connections 1434,29560
+connection	1438,29604
+maybe_model	1452,29936
+need_model	1464,30241
+maybe_subname 1475,30540
+sym_assgn_list_1:sym_assgn_list_11502,31360
+sym_assgn_1	1506,31424
+maybe_bracketed_sym_assgn_list_2:maybe_bracketed_sym_assgn_list_21541,32173
+sym_assgn_list_2:sym_assgn_list_21546,32259
+sym_assgn_2	1550,32323
+maybe_bracketed_sym_assgn_list:maybe_bracketed_sym_assgn_list1566,32548
+maybe_area_sym_assgn_list 1572,32666
+maybe_area 1578,32783
+need_area 1583,32866
+sym_assgn_list	1588,32947
+sym_assgn	1592,32994
+sym_assgn_value 1599,33108
+sym_assgn_expression 1608,33251
+: 	any_literal_but_idensym_assgn_single_value1615,33503
+case 1620,33601
+case 1621,33615
+case 1626,33706
+case 1630,33800
+case 1641,33986
+default:default1676,34901
+sym_assgn_sweep 1682,34946
+: 	any_numbersym_assgn_sweep_value1699,35345
+case 1704,35417
+case 1705,35431
+case 1711,35555
+case 1714,35603
+default:default1723,35859
+number_as_double	1728,35903
+case 1735,35988
+case 1736,36002
+case 1742,36106
+case 1745,36154
+sym_assgn_vector_of_vectors:sym_assgn_vector_of_vectors1757,36456
+sym_assgn_vectors:sym_assgn_vectors1777,36894
+sym_assgn_vector:sym_assgn_vector1782,36992
+sym_assgn_vector_part:sym_assgn_vector_part1789,37154
+sym_assgn_vector_body:sym_assgn_vector_body1798,37306
+sym_assgn_vector_elements 1809,37582
+:	number_as_doublesym_assgn_vector_element1816,37736
+maybe_poly_1	1846,38245
+poly_1	1850,38286
+poly_list	1864,38624
+poly_lit	1868,38672
+case 1880,38909
+case 1881,38923
+case 1885,38999
+case 1889,39067
+case 1899,39229
+case 1900,39243
+case 1901,39258
+default:default1911,39430
+poly_2	1924,39575
+poly_2_list	1937,39894
+poly_2_lit	1941,39944
+case 1953,40183
+case 1954,40197
+case 1958,40273
+case 1962,40341
+case 1976,40652
+case 1977,40666
+case 1978,40681
+
+network/Terminal.o,0
+
+network/Polynomial.o,0
+
+network/NetListItem.o,0
+
+network/GraphNode.o,0
+
+network/ElementData.o,0
+
+network/constants.o,0
+
+network/CircuitManager.o,0
+
+network/ADInterface.o,0
+
+inout/vartypes.txt,0
+
+inout/variables.o,0
+
+inout/variables.h,0
+
+inout/tr2_parse.tab.o,0
+
+inout/report.o,0
+
+inout/oper_net.h,0
+
+inout/lex.yy.o,0
+
+inout/lex.yy.c,0
+
+inout/init_clean.h,0
+
+inout/gnuplot.o,0
+
+inout/ftvec.h,0
+
+inout/environment.h,0
+
+inout/an_output.o,0
+
+inout/an_op_util.o,0
+
+inout/an_optbl.o,0
+
+inout/an_net_op.o,0
+
+inout/an_misc_op.o,0
+
+inout/an_math_op.o,0
+
+inout/an_dsp_op.o,0
+
+inout/an_arith.o,0
+
+lib/librfftw.a,0
+
+lib/libfftw.a,0
+
+elements/lex.Ymatrix_.c,0
+
+elements/lex.NPortT_.c,0
+
+elements/lex.NPort_.c,0
+
+elements/create_element.cc,0
+
+compat/in_interp.h,0
+
+compat/equation.o,0
+
+compat/dsp.h,0
+
+analysis/Trapezoidal.o,0
+
+analysis/Tincidence.o,0
+
+analysis/TimeDomainSV.o,0
+
+analysis/SVTr.o,0
+
+analysis/SVTran.o,0
+
+analysis/SVHB_phys.o,0
+
+analysis/Nox_Interface.o,0
+
+analysis/FreqMNAM.o,0
+
+analysis/FreqDomainSV.o,0
+
+analysis/Euler.o,0
+
+analysis/DC.o,0
+
+analysis/CircVector.o,0
+
+analysis/Analysis.o,0
+
+analysis/AC.o,0

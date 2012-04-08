@@ -160,7 +160,15 @@ typedef unsigned int flex_uint32_t;
 
 /* Size of default input buffer. */
 #ifndef YY_BUF_SIZE
+#ifdef __ia64__
+/* On IA-64, the buffer size is 16k, not 8k.
+ * Moreover, YY_BUF_SIZE is 2*YY_READ_BUF_SIZE in the general case.
+ * Ditto for the __ia64__ case accordingly.
+ */
+#define YY_BUF_SIZE 32768
+#else
 #define YY_BUF_SIZE 16384
+#endif /* __ia64__ */
 #endif
 
 /* The state buf must be large enough to hold one state per character in the main buffer.
@@ -615,7 +623,7 @@ char *NPort_text;
 
 
 
-#line 619 "lex.NPort_.c"
+#line 627 "lex.NPort_.c"
 
 #define INITIAL 0
 #define PORT 1
@@ -700,7 +708,12 @@ static int input (void );
 
 /* Amount of stuff to slurp up with each read. */
 #ifndef YY_READ_BUF_SIZE
+#ifdef __ia64__
+/* On IA-64, the buffer size is 16k, not 8k */
+#define YY_READ_BUF_SIZE 16384
+#else
 #define YY_READ_BUF_SIZE 8192
+#endif /* __ia64__ */
 #endif
 
 /* Copy whatever the last rule matched to the standard output. */
@@ -804,7 +817,7 @@ YY_DECL
 #line 30 "n/NPort/src/NPort.lex"
 
 
-#line 808 "lex.NPort_.c"
+#line 821 "lex.NPort_.c"
 
 	if ( !(yy_init) )
 		{
@@ -1049,7 +1062,7 @@ YY_RULE_SETUP
 #line 151 "n/NPort/src/NPort.lex"
 ECHO;
 	YY_BREAK
-#line 1053 "lex.NPort_.c"
+#line 1066 "lex.NPort_.c"
 
 	case YY_END_OF_BUFFER:
 		{
@@ -1802,8 +1815,8 @@ YY_BUFFER_STATE NPort__scan_string (yyconst char * yystr )
 
 /** Setup the input buffer state to scan the given bytes. The next call to NPort_lex() will
  * scan from a @e copy of @a bytes.
- * @param bytes the byte buffer to scan
- * @param len the number of bytes in the buffer pointed to by @a bytes.
+ * @param yybytes the byte buffer to scan
+ * @param _yybytes_len the number of bytes in the buffer pointed to by @a bytes.
  * 
  * @return the newly allocated buffer state object.
  */

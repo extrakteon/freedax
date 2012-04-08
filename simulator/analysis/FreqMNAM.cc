@@ -513,7 +513,7 @@ void FreqMNAM::solve(const unsigned& findex, const DenseComplexVector& sourceV,
   Solver->SetUseTranspose(true);
   
   // perform symbolic factorization ...
-  int ierr = Solver->SymbolicFactorization();
+  ierr = Solver->SymbolicFactorization();
   if (ierr > 0)
   {
     cerr << "**Problem factoring the MNAM!**" << endl;
@@ -521,7 +521,7 @@ void FreqMNAM::solve(const unsigned& findex, const DenseComplexVector& sourceV,
   }
   
   // perform numeric factorization ...
-  int ierr = Solver->NumericFactorization();
+  ierr = Solver->NumericFactorization();
   if (ierr > 0)
   {
     cerr << "**Problem factoring the MNAM!**" << endl;

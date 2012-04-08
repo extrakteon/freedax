@@ -104,6 +104,7 @@ SRCS =  a/AbmButterbpf10/src/AbmButterbpf10.cc \
 	r/ResistorPhyP/src/ResistorPhyP.cc \
 	r/ResistorPhyPoly/src/ResistorPhyPoly.cc \
 	r/ResistorT/src/ResistorT.cc \
+	r/ResistorMesa/src/ResistorMesa.cc \
 	s/StrainGauge/src/StrainGauge.cc \
 	t/ThermalBlock/src/ThermalBlock.cc \
 	t/ThermalBlockBC1/src/ThermalBlockBC1.cc \
@@ -245,6 +246,7 @@ ELEMNAMES = a/AbmButterbpf10/src/AbmButterbpf10 \
 	r/ResistorPhyP/src/ResistorPhyP \
 	r/ResistorPhyPoly/src/ResistorPhyPoly \
 	r/ResistorT/src/ResistorT \
+	r/ResistorMesa/src/ResistorMesa \
 	s/StrainGauge/src/StrainGauge \
 	t/ThermalBlock/src/ThermalBlock \
 	t/ThermalBlockBC1/src/ThermalBlockBC1 \

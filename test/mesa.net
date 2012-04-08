@@ -1,0 +1,23 @@
+**** Test netlist for ResistorMesa, transient simulation****
+
+.options f0 = 3e9
+
+.tran2 tstop = 30e-9 tstep = 3e-12
+
+resistormesa:tr1 2 3 100 "tref" beta = 1 vk0 = 0.008 vk1 = 0.0 rcon = 0.0 rhf1 = 0.0
+resistor:r1 1 2 r = 50
+vsource:v1 1 0 f = f0 vac = 10 vdc = 0
+
+resistor:r2 3 0 r = 1e-3
+
+resistor:rth 100 101 r = 80
+capacitor:cth 100 101 c = 3e-10
+vsource:t1 101 "tref" vdc = 27
+
+.ref "tref"
+
+.out plot term 2 vt in "mesa.v"
+.out plot element "vsource:v1" 0 it in "mesa.i"
+.out plot term 100 vt in "mesa.t"
+
+.end

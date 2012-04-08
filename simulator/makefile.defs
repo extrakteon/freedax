@@ -1,16 +1,16 @@
 # The main Makefile definitions
 
-FRHOME = /home/e7koffe/freeda/freeda-2.0
+FRHOME = /home/e7koffe/git/freedax
 #TSRC = /opt/
 #TLIB = /usr/lib
-TSRC = /opt/trilinos-10.0.2-Source/packages
-TLIB = /opt/trilinos-10.0.2-Source/LINUX_SERIAL/packages
+TSRC = /home/e7koffe/src/trilinos-10.0.2-Source/packages
+TLIB = /home/e7koffe/src/trilinos-10.0.2-Source/LINUX_SERIAL/packages
 
 # Name of compilers and utilities
 MAKE = make
-CC = gcc
-CXX = g++
-FC = gfortran
+CC = gcc-4.4
+CXX = g++-4.4
+FC = gfortran-4.4
 LEX = flex
 YACC = bison
 AR = ar
@@ -24,20 +24,20 @@ BASH = bash
 FFTW_IP = -I $(FRHOME)/libs/fftw-2.1.5/fftw -I $(FRHOME)/libs/fftw-2.1.5/rfftw
 
 EPETRA_IP      = -I $(TSRC)/epetra/src -I $(TLIB)/epetra/src/
-EPETRAEXT_IP   = -I $(TSRC)/epetraext/src
-EPETRAEXTT_IP  = -I $(TSRC)/epetraext/src/transform
-TEUCHOS_IP     = -I $(TSRC)/teuchos/src
-AMESOS_IP      = -I $(TSRC)/amesos/src
+EPETRAEXT_IP   = -I $(TSRC)/epetraext/src -I $(TLIB)/epetraext/src
+EPETRAEXTT_IP  = -I $(TSRC)/epetraext/src/transform -I $(TLIB)/epetraext/src/transform
+TEUCHOS_IP     = -I $(TSRC)/teuchos/src -I $(TLIB)/teuchos/src
+AMESOS_IP      = -I $(TSRC)/amesos/src -I $(TLIB)/amesos/src
 AZTECOO_IP     = -I $(TSRC)/aztecoo/src -I $(TLIB)/aztecoo/src/
-NOX_IP         = -I $(TSRC)/nox/src -I $(TLIB)/nox/src/
+NOX_IP         = -I $(TSRC)/nox/src -I $(TLIB)/nox/src
 NOXEPETRA_IP   = -I $(TSRC)/nox/src-epetra -I $(TSRC)/epetraext/src/model_evaluator/
-IFPACK_IP      = -I $(TSRC)/ifpack/src
-DIDASKO_IP     = -I $(TSRC)/didasko/src
-ML_IP          = -I $(TSRC)/ml/src -I $(TLIB)/ml/src/
-COARSEN_IP     = -I $(TSRC)/ml/src/Coarsen
-COMM_IP        = -I $(TSRC)/ml/src/Comm
-FEGRID_IP      = -I $(TSRC)/ml/src/FEGrid
-INCLUDE_IP     = -I $(TSRC)/ml/src/Include
+IFPACK_IP      = -I $(TSRC)/ifpack/src -I $(TLIB)/ifpack/src
+DIDASKO_IP     = -I $(TSRC)/didasko/src -I $(TLIB)/didasko/src
+ML_IP          = -I $(TSRC)/ml/src -I $(TLIB)/ml/src
+COARSEN_IP     = -I $(TSRC)/ml/src/Coarsen -I $(TLIB)/ml/src/Coarsen
+COMM_IP        = -I $(TSRC)/ml/src/Comm -I $(TLIB)/ml/src/Comm
+FEGRID_IP      = -I $(TSRC)/ml/src/FEGrid -I $(TLIB)/ml/src/FEGrid
+INCLUDE_IP     = -I $(TSRC)/ml/src/Include -I $(TLIB)/ml/src/Include
 KRYLOV_IP      = -I $(TSRC)/ml/src/Krylov
 MAIN_IP        = -I $(TSRC)/ml/src/Main
 MATRIXFREE_IP  = -I $(TSRC)/ml/src/MatrixFree
@@ -46,7 +46,7 @@ OPERATOR_IP    = -I $(TSRC)/ml/src/Operator
 REFMAXWELL_IP  = -I $(TSRC)/ml/src/RefMaxwell
 SMOOTHER_IP    = -I $(TSRC)/ml/src/Smoother
 UTILS_IP       = -I $(TSRC)/ml/src/Utils
-SACADO_IP 		 = -I $(TSRC)/sacado/src/ -I $(TSRC)/sacado/src/mpl/
+SACADO_IP      = -I $(TSRC)/sacado/src/ -I $(TSRC)/sacado/src/mpl/ -I $(TLIB)/sacado/src/ -I $(TLIB)/sacado/src/mpl/
 
 # Path where the package libs are.
 PACKLIB = lib/
