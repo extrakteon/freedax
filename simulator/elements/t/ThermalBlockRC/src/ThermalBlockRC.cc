@@ -3,9 +3,11 @@
 #include "../../../../analysis/TimeMNAM.h"
 #include "ThermalBlockRC.h"
 #include <cstdio>
+#include <new>
+using namespace std;
 
 //Static members
-// Number of netlist paramenters (remember to update!)
+// Number of netlist parameters (remember to update!)
 
 const unsigned ThermalBlockRC::n_par = 20;
 

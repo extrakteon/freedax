@@ -1,20 +1,25 @@
 **** Test netlist for ResistorMesa, dc simulation****
 
-.dc sweep="vsource:v1" start=0 stop=10 step=0.2
+.options temp=300
 
-resistormesa:tr1 2 3 100 "tref" rlf0 = 4.0 vlf0 = 10.0 
-resistor:r1 1 2 r = 1e-3
+.dc sweep="vsource:v1" start=0 stop=1 step=10e-3
+
+
+resistort:tr1 2 3 100 "tref" r0 = 2.96 pdr = 1
+resistormesa:mr1 3 0 100 "tref" tn = 1.0 vk1 = 0.001 rlf0 = 0.05
+resistor:r1 1 2 r = 1
 vsource:v1 1 0
 
-resistor:r2 3 0 r = 1e-3
-
-resistor:rth 100 101 r = 1e-3
-vsource:t1 101 "tref" vdc = 27
+thermalheatsinkmmic1:test1 100 101 Tambient=temp nfingers=1
+vsource:t1 101 "tref" vdc=27
+resistor:r2 100 "tref" r = 1e6
 
 .ref "tref"
 
-.out plot term 2 vt in "mesa.v"
-.out plot element "vsource:v1" 0 it in "mesa.i"
-.out plot term 100 vt in "mesa.t"
+.out plot element "resistort:tr1" 0 it in "mesa.ic"
+.out plot element "resistort:tr1" 1 ut in "mesa.tc"
+
+.out plot element "resistormesa:mr1" 0 it in "mesa.i"
+.out plot element "resistormesa:mr1" 1 ut in "mesa.t"
 
 .end

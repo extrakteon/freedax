@@ -67,7 +67,7 @@ class ResistorMesa : public ADInterface
   static const unsigned n_par;
 
   // Parameter variables
-  double rlf0,rlf1,rhf0,rhf1,vlf0,vlf1,vhf0,vhf1;
+  double rlf0,rlf1,rhf0,rhf1,vk0,vk1,beta,rcon,tn;
 
   // Parameter information
   static ParmInfo pinfo[];

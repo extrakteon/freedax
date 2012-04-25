@@ -499,6 +499,21 @@ void ThermalTest::nrerror(const char *error_text)
 }
 
 /* Dynamic memory allocation and deallocation routines. */
+
+double* ThermalTest::newvector(int nl,int nh)	
+{ 
+  double *v;
+  v=(double *) malloc((size_t) ((nh-nl+1+NR_END)*sizeof(double)));
+  if (!v) nrerror("Allocation failure in newvector()"); 
+  return v-nl+NR_END;
+}
+
+void ThermalTest::free_vector(double *v,int nl,int nh)	
+{
+  free((void*) (v+nl-NR_END));
+}
+
+/*
 double* ThermalTest::newvector(int nl,int nh)
 {
   double *v;
@@ -511,4 +526,4 @@ void ThermalTest::free_vector(double *v,int nl,int nh)
 {
   free((char*) (v+nl-NR_END));
 }
-
+*/

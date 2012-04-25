@@ -38,9 +38,9 @@ resistor:rdummy 1000 1001 r=1e5
 
 .ref "tref"
 
-.out plot element "mesfetc:m1" 1 ut in "tran.vds"
+.out plot element "mesfetct:m1" 1 ut in "tran.vds"
 .out plot element "thermalheatsinkmmic1:test1" 0 ut in "tran.temp"
-.out plot element "mesfetc:m1" 1 it in "tran.ids"
-.out plot element "mesfetc:m1" 2 it in "tran.power"
+.out plot element "mesfetct:m1" 1 it in "tran.ids"
+.out plot element "mesfetct:m1" 2 it in "tran.power"
 
 .end

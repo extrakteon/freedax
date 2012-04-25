@@ -3,6 +3,8 @@
 #include "../../../../analysis/TimeDomainSV.h"
 #include "ThermalHeatsink1.h"
 #include <cstdio>
+#include <new>
+using namespace std;
 
 #define Np 6			
 // Number of terms used in Stehfest 
@@ -232,26 +234,26 @@ double ThermalHeatsink1::TimeIndependent(double Tambient)
 
   result = 0.0;
   for (m = 0; m <= mMAX; m++)
+    {
+      if (m == 0) delta_m0 = 1; else delta_m0 = 0;
+      lambda_m = m*pi/L;
+      for (n = 0; n <= nMAX; n++)
 	{
-    if (m == 0) delta_m0 = 1; else delta_m0 = 0;
-    lambda_m = m*pi/L;
-    for (n = 0; n <= nMAX; n++)
-		{
-      if (n == 0) delta_n0 = 1; else delta_n0 = 0;
-      mu_n = n*pi/W;
-      gamma_mn = sqrt(lambda_m*lambda_m + mu_n*mu_n);
+	  if (n == 0) delta_n0 = 1; else delta_n0 = 0;
+	  mu_n = n*pi/W;
+	  gamma_mn = sqrt(lambda_m*lambda_m + mu_n*mu_n);
 
-      /* Imn are area integrals over the heating element. */
+	  /* Imn are area integrals over the heating element. */
 
-      if (m != 0 && n != 0)
-				Imn = (sin(lambda_m*xL) - sin(lambda_m*xR))
-			*(sin(mu_n*yU) - sin(mu_n*yD))/(lambda_m*mu_n);
-      if (m == 0 && n != 0)
-				Imn = (xL - xR)*(sin(mu_n*yU) - sin(mu_n*yD))/mu_n;
-      if (m != 0 && n == 0)
-				Imn = (sin(lambda_m*xL) - sin(lambda_m*xR))*(yU - yD)/lambda_m;
-      if (m == 0 && n == 0)
-				Imn = (xL - xR)*(yU - yD);
+	  if (m != 0 && n != 0)
+	    Imn = (sin(lambda_m*xL) - sin(lambda_m*xR))
+	      *(sin(mu_n*yU) - sin(mu_n*yD))/(lambda_m*mu_n);
+	  if (m == 0 && n != 0)
+	    Imn = (xL - xR)*(sin(mu_n*yU) - sin(mu_n*yD))/mu_n;
+	  if (m != 0 && n == 0)
+	    Imn = (sin(lambda_m*xL) - sin(lambda_m*xR))*(yU - yD)/lambda_m;
+	  if (m == 0 && n == 0)
+	    Imn = (xL - xR)*(yU - yD);
 
       /* Insert into analytical expression for thermal impedance. */
 			if (!(m == 0 && n == 0))
@@ -458,17 +460,31 @@ void ThermalHeatsink1::nrerror(const char *error_text)
   exit(1);
 }
 
-/* Dynamic memory allocation and deallocation routines. */
+// Dynamic memory allocation and deallocation routines. 
 double* ThermalHeatsink1::newvector(int nl,int nh)
 {
   double *v;
-  v=(double *) malloc((size_t) ((nh-nl+1+NR_END)*sizeof(double)));
+  v = new (nothrow) double[nh-nl+1+NR_END];
   if (!v) nrerror("Allocation failure in newvector()");
-  return v-nl+NR_END;
+  return v;
 }
 
 void ThermalHeatsink1::free_vector(double *v,int nl,int nh)
 {
-  free((char*) (v+nl-NR_END));
+  delete [] v;
 }
 
+/*
+double* ThermalHeatsink1::newvector(int nl,int nh)	
+{ 
+  double *v;
+  v=(double *) malloc((size_t) ((nh-nl+1+NR_END)*sizeof(double)));
+  if (!v) nrerror("Allocation failure in newvector()"); 
+  return v-nl+NR_END;
+}
+
+void ThermalHeatsink1::free_vector(double *v,int nl,int nh)	
+{
+  free((void*) (v+nl-NR_END));
+}
+*/

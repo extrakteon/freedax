@@ -116,12 +116,16 @@ void ThermalHeatsinkMMIC1::init() throw(string&)
     else
       setFlags(NONLINEAR | ONE_REF | TR_TIME_DOMAIN);
 
-    Rth = newvector(0,Ntimesteps); /* Dynamically allocate storage for
+    Rth = newvector(0,Ntimesteps); 
+    /* Dynamically allocate storage for
 		thermal impedance Rth(t) evaluated
 		at specified times t. */
-    Rth[0] = 0.0; /* At t = 0 temperature rise is always 0. */
+    Rth[0] = 0.0; 
+    /* At t = 0 temperature rise is always 0. */
 
-    Pstore = newvector(1,Ntimesteps); /* Dynamically allocate storage
+    Pstore = newvector(1,Ntimesteps); 
+    
+    /* Dynamically allocate storage
 		for the self-consistently
 		calculated power dissipation
 		(Watts) at each timestep. */
@@ -525,18 +529,34 @@ void ThermalHeatsinkMMIC1::nrerror(const char *error_text)
   exit(1);
 }
 
-/* Dynamic memory allocation and deallocation routines. */
 
+// Dynamic memory allocation and deallocation routines.
 double* ThermalHeatsinkMMIC1::newvector(int nl,int nh)
 {
   double *v;
-  v=(double *) malloc((size_t) ((nh-nl+1+NR_END)*sizeof(double)));
+  v = new (nothrow) double[nh-nl+1+NR_END];
   if (!v) nrerror("Allocation failure in newvector()");
-  return v-nl+NR_END;
+  return v;
 }
 
 void ThermalHeatsinkMMIC1::free_vector(double *v,int nl,int nh)
 {
+  delete [] v;
+}
+
+/*
+
+double* ThermalHeatsinkMMIC1::newvector(int nl,int nh)	
+{ 
+  double *v;
+  v=(double *) malloc((size_t) ((nh-nl+1+NR_END)*sizeof(double)));
+  if (!v) nrerror("Allocation failure in newvector()"); 
+  return v-nl+NR_END;
+}
+
+void ThermalHeatsinkMMIC1::free_vector(double *v,int nl,int nh)	
+{
   free((char*) (v+nl-NR_END));
 }
 
+*/

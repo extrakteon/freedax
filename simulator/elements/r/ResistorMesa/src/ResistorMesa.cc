@@ -1,7 +1,7 @@
 #include "ResistorMesa.h"
 
 // Static members
-const unsigned ResistorMesa::n_par = 8;
+const unsigned ResistorMesa::n_par = 9;
 
 // Element information
 ItemInfo ResistorMesa::einfo =
@@ -20,34 +20,31 @@ ParmInfo ResistorMesa::pinfo[] =
   {"rlf1", "Low field temp coeff. (Ohms/Celsius)", TR_DOUBLE, false},
   {"rhf0", "High field resistance value (Ohms)", TR_DOUBLE, false},
   {"rhf1", "High field temp coeff. (Ohms/Celsius)", TR_DOUBLE, false},
-  {"vlf0", " ", TR_DOUBLE, false},
-  {"vlf1", " ", TR_DOUBLE, false},
-  {"vhf0", " ", TR_DOUBLE, false},
-  {"vhf1", " ", TR_DOUBLE, false}
+  {"vk0", " ", TR_DOUBLE, false},
+  {"vk1", " ", TR_DOUBLE, false},
+  {"beta", " ", TR_DOUBLE, false},
+  {"rcon", " ", TR_DOUBLE, false},
+  {"tn", " ", TR_DOUBLE, false}
+    
 };
 
 ResistorMesa::ResistorMesa(const string& iname) : ADInterface(&einfo, pinfo, n_par, iname)
 {
   // Set parameters
-  paramvalue[0] = &(rlf0 = 1.0);
-  paramvalue[1] = &(rlf1 = 1.2);
-  paramvalue[2] = &(rhf0 = 4.0);
-  paramvalue[3] = &(rhf1 = 1.2);
-  paramvalue[4] = &(vlf0 = 1.0);
-  paramvalue[5] = &(vlf1 = 1.2);
-  paramvalue[6] = &(vhf0 = 2.0);
-  paramvalue[7] = &(vhf1 = 1.2);
+  paramvalue[0] = &(rlf0 = 0.05);
+  paramvalue[1] = &(rlf1 = 2.3);
+  paramvalue[2] = &(rhf0 = 11.0);
+  paramvalue[3] = &(rhf1 = 1.8);
+  paramvalue[4] = &(vk0 = 0.775);
+  paramvalue[5] = &(vk1 = 0.019);
+  paramvalue[6] = &(beta = 1.5);
+  paramvalue[7] = &(rcon = 1.48);
+  paramvalue[8] = &(tn = 273.0);
+
 }
 
 void ResistorMesa::init() throw(string&)
 {
-
-  /*
-  if (!isSet(&w))
-    w = defw;
-  if (!isSet(&t))
-    t = tnom;
-  */
 
     // Set the number of terminals
     setNumTerms(4);
@@ -65,28 +62,34 @@ void ResistorMesa::init() throw(string&)
 
 void ResistorMesa::eval(AD * x, AD * effort, AD * flow)
 {
-  // x[0]: resistor voltage
+
+  // x[0]: vin
   // x[1]: temp in deg. Celsius
-
-  effort[0] = x[0];
-  effort[1] = x[1] + 273.0; //effort[1]==tp[1] in Kelvin
-
-  AD tnom,rlf_T,rhf_T,vlf_T,vhf_T;
-  AD absv;  
-
-  if (x[0] > zero)
-      absv = x[0] + zero;
-  else 
-    absv = -x[0] + zero;
-
-  tnom = effort[1] / 273.0;
-  rlf_T = rlf0;// * pow(tnom, rlf1);
-  rhf_T = rhf0;// * pow(tnom, rhf1);
-  vlf_T = vlf0;// * pow(tnom, vlf1);
-  vhf_T = vhf0;// * pow(tnom, vhf1);
   
-  flow[0] = x[0] / rlf_T * 1 / pow(1 + pow(absv,1.5), 1/1.5);
-  flow[1] = - x[0] * flow[0];
+  effort[0] = x[0];
+  effort[1] = x[1] + 273.0;
+
+  AD tnom,rlf_T,rhf_T,vk_T;
+  AD absv, alpha;  
+  
+
+  // abs(v)
+  if (x[0] >= zero)
+      absv = x[0];
+  else 
+    absv = -x[0];
+
+  double eps_fix = 1e-12; // small number to fix a strange bug in pow (or ADOL-C overload of it)
+
+  tnom = effort[1] / tn;
+  rlf_T = rlf0 * pow(eps_fix + tnom, rlf1);
+  rhf_T = rhf0 * pow(eps_fix + tnom, rhf1);
+  vk_T = vk0 + vk1 * (effort[1] - 273.0);
+
+  alpha = 1.0 / pow( pow(eps_fix + rhf_T / rlf_T, beta), 1.0 / beta ); 
+
+  flow[0] = (x[0] / rlf_T) / pow(1.0 + pow(eps_fix + absv / (vk_T + alpha * x[0]), beta), 1.0/beta); // current through mesa
+  flow[1] = - x[0] * flow[0]; // dissipated power
 
 }
 

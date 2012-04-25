@@ -3,6 +3,8 @@
 #include "../../../../analysis/TimeDomainSV.h"
 #include "ThermalHeatsink.h"
 #include <cstdio>
+#include <new>
+using namespace std;
 
 #define Np 6 /* Number of terms used in Stehfest algorithm for
                 numerical Laplace inversion. */
@@ -662,6 +664,22 @@ double** ThermalHeatsink::newmatrix(int nrl, int nrh, int ncl, int nch)
   return m;
 }
 
+
+double* ThermalHeatsink::newvector(int nl,int nh)	
+{ 
+  double *v;
+  v=(double *) malloc((size_t) ((nh-nl+1+NR_END)*sizeof(double)));
+  if (!v) nrerror("Allocation failure in newvector()"); 
+  return v-nl+NR_END;
+}
+
+void ThermalHeatsink::free_vector(double *v,int nl,int nh)	
+{
+  free((void*) (v+nl-NR_END));
+}
+
+/*
+
 double* ThermalHeatsink::newvector(int nl,int nh)	
 { 
   double *v;
@@ -674,3 +692,5 @@ void ThermalHeatsink::free_vector(double *v,int nl,int nh)
 {
   free((char*) (v+nl-NR_END));
 }
+
+*/
